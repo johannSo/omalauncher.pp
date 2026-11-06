@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A theme made from a picture or Android's colors, like matugen's (theme/ImageThemes.kt, ui/ThemeFromImageScreen.kt). -->
+<resources>
+    <!-- On the style menu's theme heading, beside browse and install. -->
+    <string name="style_from_image">from image</string>
+    <string name="theme_image_title">theme from image</string>
+    <string name="theme_image_intro">An Omarchy theme from a picture, as matugen makes one: the launcher and Linux\'s apps in its colors, with the picture as the background.</string>
+    <string name="theme_image_source">source</string>
+    <string name="theme_image_gallery">gallery</string>
+    <string name="theme_image_file">file</string>
+    <string name="theme_image_wallpaper">phone wallpaper</string>
+    <string name="theme_image_system">android\'s colors</string>
+    <string name="theme_image_pick">Pick a picture, or take the colors Android uses now (Material You).</string>
+    <string name="theme_image_working">working…</string>
+    <string name="theme_image_wallpaper_color">Android doesn\'t let apps read the wallpaper itself, only its main color: the theme is made from that, without a background.</string>
+    <string name="theme_image_no_wallpaper">Android has no wallpaper colors to give.</string>
+    <string name="theme_image_system_note">Material You\'s palette, as Android\'s own apps use it now. No background: add one under background once it\'s applied.</string>
+    <string name="theme_image_unreadable">This image can\'t be read.</string>
+    <string name="theme_image_name_taken">One of your own themes already has this name; rename it in ~/.config/omarchy/themes first.</string>
+    <string name="theme_image_theme">theme</string>
+    <string name="theme_image_mode">mode</string>
+    <string name="theme_image_dark">dark</string>
+    <string name="theme_image_light">light</string>
+    <!-- %1$s is the theme's folder name. -->
+    <string name="theme_image_saved_as">Saved as ~/.config/omarchy/themes/%1$s, to edit like any theme. Making another replaces it.</string>
+    <string name="theme_image_apply">apply</string>
+</resources>

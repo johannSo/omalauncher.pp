@@ -31,6 +31,9 @@ enum class SettingsPage {
 
     /** The community themes, over the style screen or from the home menu's theme strip. */
     Themes,
+
+    /** A theme made from a picture or Android's colors, from the style screen's theme heading. */
+    ThemeFromImage,
     Agents,
     Store,
 
@@ -136,7 +139,14 @@ private fun SettingsPage(
                 onQuickTiles = { stack.push(SettingsPage.QuickTiles) },
                 onFocus = { stack.push(SettingsPage.Focus) },
             )
-        SettingsPage.Style -> StyleScreen(runtime, onDismiss = close, onBrowse = { stack.push(SettingsPage.Themes) }, onAgent = ::agent)
+        SettingsPage.Style ->
+            StyleScreen(
+                runtime,
+                onDismiss = close,
+                onBrowse = { stack.push(SettingsPage.Themes) },
+                onFromImage = { stack.push(SettingsPage.ThemeFromImage) },
+                onAgent = ::agent,
+            )
         SettingsPage.Pages -> {
             var sharing by remember { mutableStateOf<WidgetSpec?>(null) }
             PagesScreen(runtime, onDismiss = close, onAgent = ::agent, onShare = { sharing = it })
@@ -162,6 +172,7 @@ private fun SettingsPage(
             }
         }
         SettingsPage.Themes -> ThemeCatalogScreen(runtime.themes, onDismiss = close)
+        SettingsPage.ThemeFromImage -> ThemeFromImageScreen(runtime.themes, onDismiss = close)
         // Agents install into Linux: every way here (a widget's edit, gestures, open("agents")) offers Linux first.
         SettingsPage.Agents ->
             if (!linuxInstalled) {

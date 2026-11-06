@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A theme made from a picture or Android's colors, like matugen's (theme/ImageThemes.kt, ui/ThemeFromImageScreen.kt). -->
+<resources>
+    <string name="style_from_image">desde imagen</string>
+    <string name="theme_image_title">tema desde imagen</string>
+    <string name="theme_image_intro">Un tema de Omarchy a partir de una imagen, como lo hace matugen: el launcher y las apps de Linux en sus colores, con la imagen de fondo.</string>
+    <string name="theme_image_source">origen</string>
+    <string name="theme_image_gallery">galería</string>
+    <string name="theme_image_file">archivo</string>
+    <string name="theme_image_wallpaper">fondo del móvil</string>
+    <string name="theme_image_system">colores de android</string>
+    <string name="theme_image_pick">Elige una imagen, o usa los colores que Android usa ahora (Material You).</string>
+    <string name="theme_image_working">trabajando…</string>
+    <string name="theme_image_wallpaper_color">Android no deja a las apps leer el fondo en sí, solo su color principal: el tema se hace con él, sin imagen de fondo.</string>
+    <string name="theme_image_no_wallpaper">Android no tiene colores del fondo que dar.</string>
+    <string name="theme_image_system_note">La paleta de Material You, como la usan ahora las apps de Android. Sin fondo: añade uno en fondo una vez aplicado.</string>
+    <string name="theme_image_unreadable">No se puede leer esta imagen.</string>
+    <string name="theme_image_name_taken">Uno de tus propios temas ya tiene este nombre; cámbialo primero en ~/.config/omarchy/themes.</string>
+    <string name="theme_image_theme">tema</string>
+    <string name="theme_image_mode">modo</string>
+    <string name="theme_image_dark">oscuro</string>
+    <string name="theme_image_light">claro</string>
+    <string name="theme_image_saved_as">Guardado como ~/.config/omarchy/themes/%1$s, editable como cualquier tema. Hacer otro lo reemplaza.</string>
+    <string name="theme_image_apply">aplicar</string>
+</resources>

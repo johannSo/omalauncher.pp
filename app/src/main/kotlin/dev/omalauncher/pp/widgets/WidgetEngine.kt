@@ -1130,8 +1130,8 @@ class WidgetEngine(
                 "docs/home.md in the widgets folder explains it.\n\n" +
                 "The launcher is also an MCP server, `omalauncher-mcp` (already added to Claude Code, Codex, OpenCode, Copilot, " +
                 "Crush and Cursor's configs), with tools that check a change before applying it: get_home_layout, " +
-                "set_home_layout and list_pages; list_widgets, read_widget, write_widget and check_owl; list_themes, get_theme " +
-                "and set_theme; get_style and set_style_value; list_apps and open_app; show_toast. Prefer them to editing " +
+                "set_home_layout and list_pages; list_widgets, read_widget, write_widget and check_owl; list_themes, get_theme, " +
+                "set_theme and theme_from_image; get_style and set_style_value; list_apps and open_app; show_toast. Prefer them to editing " +
                 "the files when they're available.\n" +
                 "Scheduled agent jobs (a prompt run by a coding agent, headless, daily at 07:00 or on any schedule) are " +
                 "~/${Jobs.GUEST_DIR}/${JobsFile.NAME}; README.md next to it explains the file, the permissions a job runs " +

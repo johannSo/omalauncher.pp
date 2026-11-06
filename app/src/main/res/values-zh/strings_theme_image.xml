@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A theme made from a picture or Android's colors, like matugen's (theme/ImageThemes.kt, ui/ThemeFromImageScreen.kt). -->
+<resources>
+    <string name="style_from_image">从图片</string>
+    <string name="theme_image_title">从图片生成主题</string>
+    <string name="theme_image_intro">像 matugen 一样，从一张图片生成 Omarchy 主题：启动器和 Linux 应用都使用它的颜色，并以这张图片作为背景。</string>
+    <string name="theme_image_source">来源</string>
+    <string name="theme_image_gallery">图库</string>
+    <string name="theme_image_file">文件</string>
+    <string name="theme_image_wallpaper">手机壁纸</string>
+    <string name="theme_image_system">Android 配色</string>
+    <string name="theme_image_pick">选择一张图片，或使用 Android 当前的配色（Material You）。</string>
+    <string name="theme_image_working">处理中…</string>
+    <string name="theme_image_wallpaper_color">Android 不允许应用读取壁纸本身，只能读取它的主色：主题由此生成，没有背景图。</string>
+    <string name="theme_image_no_wallpaper">Android 没有可提供的壁纸颜色。</string>
+    <string name="theme_image_system_note">Material You 的调色板，与 Android 自带应用当前所用的一致。没有背景：应用后可在“背景”中添加。</string>
+    <string name="theme_image_unreadable">无法读取这张图片。</string>
+    <string name="theme_image_name_taken">你自己的某个主题已使用这个名称；请先在 ~/.config/omarchy/themes 中将其重命名。</string>
+    <string name="theme_image_theme">主题</string>
+    <string name="theme_image_mode">模式</string>
+    <string name="theme_image_dark">深色</string>
+    <string name="theme_image_light">浅色</string>
+    <string name="theme_image_saved_as">保存为 ~/.config/omarchy/themes/%1$s，可像其他主题一样编辑。再次生成会替换它。</string>
+    <string name="theme_image_apply">应用</string>
+</resources>

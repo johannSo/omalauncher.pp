@@ -1,6 +1,7 @@
 package dev.omalauncher.pp.mcp
 
 import android.content.Context
+import android.os.Build
 import android.widget.Toast
 import dev.omalauncher.pp.AppTweakStore
 import dev.omalauncher.pp.LauncherData
@@ -12,6 +13,8 @@ import dev.omalauncher.pp.linux.Proot
 import dev.omalauncher.pp.theme.Style
 import dev.omalauncher.pp.theme.StyleFile
 import dev.omalauncher.pp.theme.StyleStore
+import dev.omalauncher.pp.theme.ThemeFailure
+import dev.omalauncher.pp.theme.ThemeGenerator
 import dev.omalauncher.pp.theme.Toml
 import dev.omalauncher.pp.upgrade.writeAtomically
 import dev.omalauncher.pp.widgets.AndroidWidget
@@ -129,6 +132,17 @@ class LauncherTools(
                     required = listOf("name"),
                 ),
             ) { setTheme(it.getString("name"), it.optString("background").takeIf(String::isNotEmpty)) },
+            McpTool(
+                "theme_from_image",
+                "Makes an Omarchy theme from a picture, as matugen does, and applies it like set_theme: the launcher and Linux's " +
+                    "apps in its colors, the picture as the background. Without a path, from Android's own Material You colors " +
+                    "(Android 12 and up). Saved as ~/.config/omarchy/themes/${ThemeGenerator.IMAGE_THEME} " +
+                    "(${ThemeGenerator.SYSTEM_THEME} without a path), replacing the one made before; copy it to keep it.",
+                schema(
+                    "path" to prop("string", "An image in Linux, as an absolute path (like /root/Pictures/sunset.jpg); left out, Android's colors."),
+                    "light" to prop("boolean", "A light theme rather than a dark one (default false)."),
+                ),
+            ) { themeFromImage(it.optString("path").takeIf(String::isNotEmpty), it.optBoolean("light")) },
             McpTool(
                 "get_style",
                 "The launcher's style (~/${StyleStore.GUEST_DIR}/${StyleStore.FILE}): every setting with its value, default and what " +
@@ -466,6 +480,34 @@ class LauncherTools(
             if (store.style != old) store.onExternalChange(old, store.style)
         }
         return JSONObject().put("theme", name).put("background", background ?: "the theme's first")
+    }
+
+    private fun themeFromImage(
+        path: String?,
+        light: Boolean,
+    ): JSONObject {
+        val images = runtime.themes.images
+        // Like any path an agent names: inside the guest, links followed there, never the launcher's own files.
+        val file = path?.let { p -> runtime.proot.guestFile(p)?.takeIf { it.isFile } ?: throw ToolError("$p: no such file in Linux") }
+        return try {
+            main {
+                val image = file?.let { images.stage(it) }
+                val source =
+                    when {
+                        image != null -> images.sourceOf(image)
+                        Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> images.systemSource()
+                        else -> throw ToolError("Android's colors need Android 12 or later; give the path of an image")
+                    }
+                val colors = ThemeGenerator.colors(source, dark = !light)
+                images.save(colors, image, system = image == null)
+                JSONObject()
+                    .put("theme", if (image == null) ThemeGenerator.SYSTEM_THEME else ThemeGenerator.IMAGE_THEME)
+                    .put("dir", guest(".config/omarchy/themes", if (image == null) ThemeGenerator.SYSTEM_THEME else ThemeGenerator.IMAGE_THEME))
+                    .put("colors", JSONObject(colors.toMap()))
+            }
+        } catch (e: ThemeFailure) {
+            throw ToolError(context.getString(e.reason))
+        }
     }
 
     private fun getStyle(): JSONObject =

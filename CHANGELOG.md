@@ -25,6 +25,13 @@ when they were uploaded to Play.
   metered, with internet or not, the Wi-Fi signal's bars and dBm, band and link speed, and the phone's addresses
   (Omalauncher issue #235). The Wi-Fi network's name stays hidden, as it needs the precise location. The launcher
   now holds ACCESS_WIFI_STATE, granted at install without asking.
+- A theme from any picture, as matugen makes one on Omarchy (style › theme › from image, after
+  [Omalauncher's issue 249](https://github.com/SimonSchubert/omalauncher/issues/249)): an image from the gallery, a
+  file or the phone's wallpaper, or Android's own Material You colors (Android 12 and up), made into a dark or light
+  Omarchy theme, previewed before it's applied. The launcher and Linux's apps take its colors, text with at least 7:1
+  contrast and the rest 4.5:1, terminal colors keep their hues and lean towards the picture's, and the picture is the
+  background. It's saved as `~/.config/omarchy/themes/from-image` (or `material-you`), which making another replaces;
+  agents can make one with the MCP server's `theme_from_image`.
 
 ## 2.4.0 (versionCode 35) – 2026-11-05
 

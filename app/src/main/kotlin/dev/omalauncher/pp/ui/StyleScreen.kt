@@ -110,6 +110,8 @@ fun StyleScreen(
     onDismiss: () -> Unit,
     /** Opens the community themes over this screen. */
     onBrowse: () -> Unit,
+    /** Opens the theme made from a picture over this screen. */
+    onFromImage: () -> Unit,
     /** Opens the agent on keybar.owl. */
     onAgent: (title: String, command: (bin: String) -> String) -> Unit,
 ) {
@@ -124,6 +126,7 @@ fun StyleScreen(
             ThemeSection(
                 store,
                 onBrowse = onBrowse,
+                onFromImage = onFromImage,
                 onInstall = {
                     store.clearInstallError()
                     installOpen = true
@@ -287,11 +290,15 @@ private enum class KeybarAction(@StringRes val label: Int) {
     Stock(R.string.style_keybar_back_to_stock),
 }
 
-/** The installed themes in a row, starting at the current one; browse has Omarchy's whole catalog. */
+/**
+ * The installed themes in a row, starting at the current one; browse has Omarchy's whole catalog, from image makes
+ * one from a picture as matugen would.
+ */
 @Composable
 private fun ThemeSection(
     store: ThemeStore,
     onBrowse: () -> Unit,
+    onFromImage: () -> Unit,
     onInstall: () -> Unit,
     onRemove: (OmarchyTheme) -> Unit,
 ) {
@@ -299,6 +306,7 @@ private fun ThemeSection(
     val current = store.current
     Heading(R.string.style_theme) {
         BracketAction(stringResource(R.string.style_browse), Palette.accent, onClick = onBrowse)
+        BracketAction(stringResource(R.string.style_from_image), Palette.accent, onClick = onFromImage)
         BracketAction(stringResource(R.string.style_install), Palette.accent, onClick = onInstall)
     }
     InstallStatus(store)

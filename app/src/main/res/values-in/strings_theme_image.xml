@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A theme made from a picture or Android's colors, like matugen's (theme/ImageThemes.kt, ui/ThemeFromImageScreen.kt). -->
+<resources>
+    <string name="style_from_image">dari gambar</string>
+    <string name="theme_image_title">tema dari gambar</string>
+    <string name="theme_image_intro">Tema Omarchy dari sebuah gambar, seperti buatan matugen: launcher dan aplikasi Linux memakai warnanya, dengan gambar itu sebagai latar.</string>
+    <string name="theme_image_source">sumber</string>
+    <string name="theme_image_gallery">galeri</string>
+    <string name="theme_image_file">file</string>
+    <string name="theme_image_wallpaper">wallpaper ponsel</string>
+    <string name="theme_image_system">warna android</string>
+    <string name="theme_image_pick">Pilih gambar, atau pakai warna yang sedang dipakai Android (Material You).</string>
+    <string name="theme_image_working">memproses…</string>
+    <string name="theme_image_wallpaper_color">Android tidak mengizinkan aplikasi membaca wallpaper itu sendiri, hanya warna utamanya: tema dibuat dari warna itu, tanpa gambar latar.</string>
+    <string name="theme_image_no_wallpaper">Android tidak punya warna wallpaper untuk diberikan.</string>
+    <string name="theme_image_system_note">Palet Material You, seperti yang dipakai aplikasi bawaan Android sekarang. Tanpa latar: tambahkan di latar belakang setelah diterapkan.</string>
+    <string name="theme_image_unreadable">Gambar ini tidak bisa dibaca.</string>
+    <string name="theme_image_name_taken">Salah satu tema milikmu sudah memakai nama ini; ganti namanya dulu di ~/.config/omarchy/themes.</string>
+    <string name="theme_image_theme">tema</string>
+    <string name="theme_image_mode">mode</string>
+    <string name="theme_image_dark">gelap</string>
+    <string name="theme_image_light">terang</string>
+    <string name="theme_image_saved_as">Disimpan sebagai ~/.config/omarchy/themes/%1$s, bisa diedit seperti tema lain. Membuat yang baru akan menggantinya.</string>
+    <string name="theme_image_apply">terapkan</string>
+</resources>
