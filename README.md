@@ -107,6 +107,10 @@ has the themes, wallpapers, Android apps and the widgets that don't run commands
   keys only by default, with the `ssh` command and a QR code for each of the
   phone's addresses. The same page lists the servers Linux listens on, to open
   in the phone's browser or share on the LAN
+- **The connection for widgets**: `android.network` gives Wi-Fi or mobile
+  data, VPN, metered and whether there's internet, the Wi-Fi signal's bars,
+  dBm, band and speed, and the phone's addresses, as they change; the network
+  widget in the store's official tab shows them
 - **Share to Linux**: "Linux" in any app's share sheet puts photos, files, links
   and text into `~/Inbox`, or hands them to your coding agent with what you ask
   it ("make this smaller", "what's wrong in this log?"), which opens in a
