@@ -334,7 +334,10 @@ val SPEECH_ANYWHERE = setOf("stop", "cancel")
  */
 val ASKS = setOf("location", "calendar", "airpods")
 
-/** Data from the phone and the launcher; device is fixed, system, network and power are polled, the rest update as they change. */
+/**
+ * Data from the phone and the launcher; device is fixed, system and power are polled, the rest update as they change.
+ * network is both: its byte counters are read on the source's `every`, and in OmaLauncher++ its connection as it changes.
+ */
 internal val ANDROID = setOf("battery", "device", "media", "notifications", "volume", "system", "network", "power", "sim", "alarm", "modes", "apps", "agents", "recent", "drawer", "modifiers", "speech", "location", "steps", "usage", "focus", "airpods", "calendar", "ssh")
 
 /**

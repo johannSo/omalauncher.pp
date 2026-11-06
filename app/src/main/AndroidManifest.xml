@@ -59,6 +59,10 @@
          jobs that wait for it. -->
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- Widgets' android.network (widgets/runtime/Connectivity.kt): the Wi-Fi signal, band and speed, and Wi-Fi's RSSI
+         broadcast. A normal permission, granted at install; without the precise location Android leaves out the
+         network's name and where it is, and this launcher asks for the coarse one only. -->
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <uses-permission android:name="android.permission.WAKE_LOCK" />
 

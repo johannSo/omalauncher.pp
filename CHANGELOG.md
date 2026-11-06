@@ -4,6 +4,15 @@ The most important changes in each release. From 1.0.0 on they're OmaLauncher++'
 dated when they were released on GitHub. The ones before are Omalauncher's, dated
 when they were uploaded to Play.
 
+## Unreleased
+
+- A network widget (in the store's official tab): Wi-Fi or mobile signal bars as the status bar draws them, the
+  Wi-Fi band and speed, the phone's address, whether there's internet, and a VPN badge.
+- Widgets read the connection with `android.network`, updated as it changes: Wi-Fi, mobile data or Ethernet, VPN,
+  metered, with internet or not, the Wi-Fi signal's bars and dBm, band and link speed, and the phone's addresses
+  (Omalauncher issue #235). The Wi-Fi network's name stays hidden, as it needs the precise location. The launcher
+  now holds ACCESS_WIFI_STATE, granted at install without asking.
+
 ## 2.4.0 (versionCode 35) – 2026-11-05
 
 - The widget store has an official tab: the widgets that come with OmaLauncher++, ssh among them, installed straight

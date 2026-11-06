@@ -31,7 +31,6 @@ import androidx.compose.ui.graphics.ImageBitmap
 import dev.omalauncher.pp.AppTweakStore
 import dev.omalauncher.pp.BuildConfig
 import android.os.Process
-import android.net.TrafficStats
 import android.os.SystemClock
 import android.os.UserHandle
 import android.os.UserManager
@@ -106,6 +105,7 @@ import dev.omalauncher.pp.widgets.runtime.Modes
 import dev.omalauncher.pp.widgets.runtime.Notifications
 import dev.omalauncher.pp.widgets.runtime.Services
 import dev.omalauncher.pp.widgets.runtime.Sim
+import dev.omalauncher.pp.widgets.runtime.Connectivity
 import dev.omalauncher.pp.widgets.runtime.SshSource
 import dev.omalauncher.pp.widgets.runtime.Steps
 import dev.omalauncher.pp.widgets.runtime.Streams
@@ -197,6 +197,8 @@ class WidgetServices(
     private val alarm = Alarm(context)
     private val modes = Modes(context)
     private val sim = Sim(context)
+    /** android.network: the byte counters, and in OmaLauncher++ the connection they go over. */
+    private val connectivity = Connectivity(context, sim)
     /** android.airpods and airpods(...); each activity that shows widgets lets it ask for Bluetooth while it's in front. */
     val airpods = AirPods(context, scope)
     private val panels = SystemPanels(context)
@@ -242,7 +244,7 @@ class WidgetServices(
             "power" -> power()
             "device" -> device()
             "system" -> system()
-            "network" -> network()
+            "network" -> connectivity.value()
             "media" -> media.value()
             "notifications" -> notifications.value()
             "volume" -> volume.value()
@@ -269,6 +271,14 @@ class WidgetServices(
     override fun androidUpdates(name: String): Flow<Value>? =
         shared.getOrPut(name) { updatesOf(name)?.shareIn(scope, SharingStarted.WhileSubscribed(0, 0), replay = 1) }
 
+    /** android.network's connection, shared by every widget that reads it; each adds the counters on its own interval. */
+    private val links by lazy { connectivity.links(androidUpdates("sim")!!).shareIn(scope, SharingStarted.WhileSubscribed(0, 0), replay = 1) }
+
+    override fun androidUpdates(
+        name: String,
+        every: Double,
+    ): Flow<Value>? = if (name == "network") connectivity.updates(links, every) else androidUpdates(name)
+
     private fun updatesOf(name: String): Flow<Value>? =
         when (name) {
             "media" -> media.updates()
@@ -277,6 +287,8 @@ class WidgetServices(
             "alarm" -> alarm.updates()
             "modes" -> modes.updates()
             "sim" -> sim.updates()
+            // What a widget gets without an interval of its own, as `every` is for a polled source: a minute.
+            "network" -> connectivity.updates(links, 60.0)
             "location" -> location.updates()
             "steps" -> steps.updates()
             "calendar" -> runtime.calendar.updates()
@@ -439,24 +451,6 @@ class WidgetServices(
         (0 until java.lang.Runtime.getRuntime().availableProcessors()).mapNotNull { i ->
             runCatching { File("/sys/devices/system/cpu/cpu$i/cpufreq/cpuinfo_max_freq").readText().trim().toLong() }.getOrNull()
         }.maxOrNull()
-    }
-
-    /**
-     * Bytes sent and received since boot, as Android counts them for every app (no permission needed), with when they
-     * were read: a widget's rate is the change in bytes over the change in [SystemClock.elapsedRealtime], whatever the
-     * gap. A phone that doesn't keep a counter answers -1 for it, null here.
-     */
-    private fun network(): Value {
-        fun bytes(v: Long) = if (v == TrafficStats.UNSUPPORTED.toLong()) Null else Num(v.toDouble())
-        return Obj(
-            mapOf(
-                "rx" to bytes(TrafficStats.getTotalRxBytes()),
-                "tx" to bytes(TrafficStats.getTotalTxBytes()),
-                "mobileRx" to bytes(TrafficStats.getMobileRxBytes()),
-                "mobileTx" to bytes(TrafficStats.getMobileTxBytes()),
-                "uptime" to Num(SystemClock.elapsedRealtime() / 1000.0),
-            ),
-        )
     }
 
     private fun system(): Value {
