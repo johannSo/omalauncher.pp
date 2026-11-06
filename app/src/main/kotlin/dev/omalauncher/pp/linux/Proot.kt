@@ -61,8 +61,23 @@ class Proot(
      */
     private val cjkFont = File("/system/fonts/NotoSansCJK-Regular.ttc")
 
-    /** Host directories bound over guest paths by [command]. */
-    private val binds = listOf("/tmp" to tmpDir, "/dev/shm" to tmpDir, GUEST_RUNTIME_DIR to runtimeDir) + dataBinds
+    /**
+     * The phone's shared storage (/storage/emulated/0), bound at /sdcard for the commands started while it's set;
+     * [PhoneStorage] sets it while the user has it on and Android allows it.
+     */
+    @Volatile var sharedStorage: File? = null
+        set(value) {
+            field = value
+            storageVisible = value?.let { runCatching { it.canonicalFile }.getOrNull() }
+        }
+
+    @Volatile private var storageVisible: File? = null
+
+    private val fixedBinds = listOf("/tmp" to tmpDir, "/dev/shm" to tmpDir, GUEST_RUNTIME_DIR to runtimeDir) + dataBinds
+
+    /** Host directories bound over guest paths by [command]: the fixed ones, and the phone's storage while it's on. */
+    private val binds: List<Pair<String, File>>
+        get() = sharedStorage?.let { fixedBinds + (PhoneStorage.GUEST_MOUNT to it) } ?: fixedBinds
 
     /**
      * Where an absolute guest path lives on the Android side, following the
@@ -75,11 +90,11 @@ class Proot(
         return File(rootfs, guestPath.removePrefix("/"))
     }
 
-    /** Where the guest can see: the rootfs and the binds, as real paths. */
-    private val visible by lazy { (listOf(rootfs) + binds.map { it.second }).map { it.canonicalFile } }
+    /** Where the guest can always see: the rootfs and the fixed binds, as real paths. */
+    private val visible by lazy { (listOf(rootfs) + fixedBinds.map { it.second }).map { it.canonicalFile } }
 
     /** Whether [real], a canonical host file, is one the guest can see, rather than the launcher's own. */
-    fun guestVisible(real: File) = visible.any { real.startsWith(it) }
+    fun guestVisible(real: File) = visible.any { real.startsWith(it) } || storageVisible?.let { real.startsWith(it) } == true
 
     /** The guest's files as it sees them; see [GuestFs]. */
     val guestFs by lazy { GuestFs(::hostFile, ::guestVisible) }

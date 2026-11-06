@@ -4,6 +4,8 @@ import android.content.Context
 import android.widget.Toast
 import dev.omalauncher.pp.AppTweakStore
 import dev.omalauncher.pp.LauncherData
+import dev.omalauncher.pp.PhoneActions
+import dev.omalauncher.pp.PhoneError
 import dev.omalauncher.pp.Runtime
 import dev.omalauncher.pp.focus.FocusRules
 import dev.omalauncher.pp.linux.Proot
@@ -171,6 +173,106 @@ class LauncherTools(
                 main { Toast.makeText(context, text, if (args.optBoolean("long")) Toast.LENGTH_LONG else Toast.LENGTH_SHORT).show() }
                 "shown"
             },
+        ) + phoneTools()
+
+    /** Errors from the phone come back as the tool's, for the agent to read. */
+    private fun <T> phone(block: PhoneActions.() -> T): T =
+        try {
+            runtime.phone.block()
+        } catch (e: PhoneError) {
+            throw ToolError(e.message ?: "the phone couldn't do it")
+        }
+
+    /** The phone itself, as Linux's `android` command has it ([PhoneActions]). */
+    private fun phoneTools(): List<McpTool> =
+        listOf(
+            McpTool(
+                "notify",
+                "Posts an Android notification on the phone, to tell the user something is done or needs them (a build " +
+                    "finished, tests failed). Posting again with the same id replaces it.",
+                schema(
+                    "text" to prop("string", "What it says."),
+                    "title" to prop("string", "Its title; Linux if left out."),
+                    "id" to prop("string", "Replaces the notification posted before with this id."),
+                    required = listOf("text"),
+                ),
+            ) { args ->
+                phone { notify(args.optString("title").takeIf(String::isNotEmpty), args.getString("text"), args.optString("id").takeIf(String::isNotEmpty)) }
+                "posted"
+            },
+            McpTool(
+                "read_clipboard",
+                "The text on the phone's clipboard. Android lets only the app in front read it, so it works while the user is " +
+                    "in a Linux window or terminal on the phone, and fails over another app.",
+                schema(),
+                readOnly = true,
+            ) { phone { clipboard() } },
+            McpTool(
+                "write_clipboard",
+                "Puts text on the phone's clipboard, for the user to paste into another app.",
+                schema("text" to prop("string", "The text."), required = listOf("text")),
+            ) { args ->
+                phone { setClipboard(args.getString("text")) }
+                "copied"
+            },
+            McpTool(
+                "phone_status",
+                "The phone: its battery (percentage, charging, temperature), model, Android version, screen, language, and " +
+                    "whether its shared storage is at /sdcard in Linux.",
+                schema(),
+                readOnly = true,
+            ) { phone { info().put("battery", battery()) } },
+            McpTool(
+                "open_on_phone",
+                "Opens a file from Linux in the phone's app for its type (a PDF in the PDF viewer, a video in the player), or an " +
+                    "http(s) link in the phone's browser. The user sees it at once.",
+                schema("target" to prop("string", "An absolute path in Linux, or an http(s) URL."), required = listOf("target")),
+            ) { args ->
+                phone { open(args.getString("target")) }
+                "opened"
+            },
+            McpTool(
+                "share_from_phone",
+                "Opens Android's share sheet with files from Linux and/or text, for the user to send them on (a chat, mail, " +
+                    "a cloud drive). The user picks where.",
+                schema(
+                    "files" to JSONObject().put("type", "array").put("items", JSONObject().put("type", "string")).put("description", "Absolute paths in Linux."),
+                    "text" to prop("string", "Text to share, alone or with the files."),
+                ),
+            ) { args ->
+                val files = args.optJSONArray("files")?.let { a -> (0 until a.length()).map(a::getString) }.orEmpty()
+                phone { share(files, args.optString("text").takeIf(String::isNotEmpty)) }
+                "the share sheet is open"
+            },
+            McpTool(
+                "speak",
+                "Says text aloud on the phone, with its text-to-speech.",
+                schema("text" to prop("string", "What to say."), required = listOf("text")),
+            ) { args ->
+                phone { speak(args.getString("text").take(2000)) }
+                "speaking"
+            },
+            McpTool(
+                "vibrate",
+                "Vibrates the phone, to get the user's attention.",
+                schema("ms" to prop("integer", "How long, in milliseconds (default 300, at most ${PhoneActions.MAX_VIBRATE_MS}).")),
+            ) { args ->
+                phone { vibrate(args.optLong("ms", 300)) }
+                "vibrated"
+            },
+            McpTool(
+                "media_control",
+                "Plays, pauses or skips what's playing on the phone, in whichever app plays it.",
+                schema("action" to prop("string", "What to press.").put("enum", JSONArray(PhoneActions.mediaActions.toList())), required = listOf("action")),
+            ) { args ->
+                phone { media(args.getString("action")) }
+                "pressed ${args.getString("action")}"
+            },
+            McpTool(
+                "flashlight",
+                "Turns the phone's flashlight on or off.",
+                schema("on" to prop("boolean", "On or off; left out, it turns over."), required = emptyList()),
+            ) { args -> if (phone { torch(if (args.has("on")) args.getBoolean("on") else null) }) "on" else "off" },
         )
 
     private fun listWidgets(): JSONObject {

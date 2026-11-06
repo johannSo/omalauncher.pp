@@ -4,6 +4,22 @@ The most important changes in each release. From 1.0.0 on they're OmaLauncher++'
 dated when they were released on GitHub. The ones before are Omalauncher's, dated
 when they were uploaded to Play.
 
+## Unreleased
+
+- Share to Linux: "Linux" in the share sheet saves photos, files, links and text to `~/Inbox`, or asks the coding
+  agent about them, opening it in a terminal with the files' paths in its prompt. It's offered while Linux is
+  installed.
+- The phone's files in Linux (settings › linux › phone storage): once turned on and all files access is allowed, the
+  shared storage is at `/sdcard`, with `~/storage/downloads`, `dcim`, `pictures`, `music`, `movies`, `documents` and
+  `shared` leading into it. Terminals and apps opened from then on see it. Files can go from there to Android's
+  apps, like the rest of Linux's.
+- `android` in Linux: the clipboard, notifications, toasts, speech, the battery and the phone's details, vibration,
+  the flashlight, media keys, and opening or sharing a file in Android's apps (`android help`). Termux:API's
+  simplest commands (`termux-clipboard-get`/`-set`, `termux-battery-status`, `termux-open`, `termux-open-url`,
+  `termux-toast`, `termux-torch`, `termux-tts-speak`, `termux-vibrate`) work through it. The MCP server has the same
+  as tools for coding agents: `notify`, `read_clipboard`, `write_clipboard`, `phone_status`, `open_on_phone`,
+  `share_from_phone`, `speak`, `vibrate`, `media_control` and `flashlight`.
+
 ## 2.4.0 (versionCode 35) – 2026-11-05
 
 - The widget store has an official tab: the widgets that come with OmaLauncher++, ssh among them, installed straight

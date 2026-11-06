@@ -27,6 +27,8 @@ class OpenBridge(
     private val onEdit: (String, String) -> Unit,
     /** The host path of an omalauncher-mcp session's folder of FIFOs (see McpBridge). */
     private val onMcp: (File) -> Unit = {},
+    /** The host path of an `android` command's folder (see AndroidBridge). */
+    private val onAndroid: (File) -> Unit = {},
 ) {
     private val fifo = File(proot.runtimeDir, "open.fifo")
     val guestFifo = "${Proot.GUEST_RUNTIME_DIR}/${fifo.name}"
@@ -64,6 +66,7 @@ class OpenBridge(
             return onEdit(path, proot.guestFile(reply)?.path ?: return)
         }
         if (url.startsWith(McpBridge.PREFIX)) return onMcp(proot.guestFile(url.removePrefix(McpBridge.PREFIX)) ?: return)
+        if (url.startsWith(AndroidBridge.PREFIX)) return onAndroid(proot.guestFile(url.removePrefix(AndroidBridge.PREFIX)) ?: return)
         if (!url.startsWith("http://") && !url.startsWith("https://")) {
             Log.i(TAG, "ignoring non-URL $url")
             return

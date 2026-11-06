@@ -20,6 +20,7 @@ import dev.omalauncher.pp.jobs.Jobs
 import dev.omalauncher.pp.linux.AGENTS
 import dev.omalauncher.pp.linux.Agent
 import dev.omalauncher.pp.linux.AgentStore
+import dev.omalauncher.pp.linux.AndroidBridge
 import dev.omalauncher.pp.linux.AudioBridge
 import dev.omalauncher.pp.linux.Bootstrap
 import dev.omalauncher.pp.linux.EDIT_COMMAND
@@ -27,9 +28,11 @@ import dev.omalauncher.pp.linux.FILES_COMMAND
 import dev.omalauncher.pp.linux.VOICE_COMMAND
 import dev.omalauncher.pp.linux.Gpu
 import dev.omalauncher.pp.linux.LinuxApp
+import dev.omalauncher.pp.linux.LinuxInbox
 import dev.omalauncher.pp.linux.LinuxState
 import dev.omalauncher.pp.linux.OpenBridge
 import dev.omalauncher.pp.linux.Pacman
+import dev.omalauncher.pp.linux.PhoneStorage
 import dev.omalauncher.pp.linux.Proot
 import dev.omalauncher.pp.linux.Snapshots
 import dev.omalauncher.pp.linux.Ssh
@@ -80,7 +83,10 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.drop
+import kotlinx.coroutines.flow.filter
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
@@ -119,7 +125,12 @@ class Runtime(
     val focus = dev.omalauncher.pp.focus.Focus(context, androidApps)
     val themes = ThemeStore(context, proot, style, isLinux = { linux }, onConfigChanged = ::syncGuest)
     private val audio = AudioBridge(proot)
-    private val openBridge = OpenBridge(context, proot, onOpenFiles = ::openFiles, onOpenVoice = ::openVoice, onEdit = ::edit, onMcp = { mcp.serve(it) })
+    private val openBridge =
+        OpenBridge(context, proot, onOpenFiles = ::openFiles, onOpenVoice = ::openVoice, onEdit = ::edit, onMcp = { mcp.serve(it) }, onAndroid = { androidBridge.serve(it) })
+
+    /** What Linux's `android` command and the MCP server's phone tools do on the phone. */
+    val phone by lazy { PhoneActions(context, this) }
+    private val androidBridge = AndroidBridge(proot) { phone }
     private val mcp = McpBridge(context, proot, this)
     val agents: AgentStore =
         AgentStore(proot) {
@@ -158,6 +169,9 @@ class Runtime(
     /** The SSH server into Linux and its local servers on the LAN; settings › linux › ssh. */
     val ssh = Ssh(context, proot, pacman)
 
+    /** The phone's files in Linux, at /sdcard and ~/storage; settings › linux › phone storage. */
+    val storage = PhoneStorage(context, proot)
+
     /** The launcher's own provided files (default widgets, their docs); see [Provisioner]. */
     private val launcherFiles = Provisioner(proot.filesDir, LauncherData.LAUNCHER_MANIFEST, listOf(widgets::managed, style::managed, { jobs.managed() }))
 
@@ -178,6 +192,7 @@ class Runtime(
                 themes::managed,
                 widgets::guestManaged,
                 { mcp.managed(openBridge.guestFifo) },
+                { androidBridge.managed(openBridge.guestFifo) },
             ),
         )
     val bootstrap = Bootstrap(context, proot, agents, pacman, provisioner)
@@ -221,6 +236,12 @@ class Runtime(
         style.onExternalChange = { old, new ->
             val changed = new.changed(old)
             if (Style.THEME.key in changed || Style.BACKGROUND.key in changed) scope.launch { themes.followStyle() }
+        }
+        // The share sheet's "Linux" only while there is one; what's shared goes into its home, running or not.
+        scope.launch {
+            bootstrap.state.filter { it != LinuxState.Checking }.map { it == LinuxState.Installed || it == LinuxState.Off }.distinctUntilChanged().collect {
+                LinuxInbox.shareTarget(context, it)
+            }
         }
         // foot.ini follows the terminal settings, from the Style menu or the file alike.
         scope.launch {

@@ -7,6 +7,9 @@
     <files-path name="xdg" path="xdg/" />
     <files-path name="omarchy" path="omarchy/" />
     <files-path name="widgets" path="widgets/" />
+    <!-- The phone's shared storage, which Linux sees at /sdcard while settings › linux › phone storage is on
+         (linux/PhoneStorage.kt): its files go back to Android's apps as the rest do. -->
+    <external-path name="storage" path="." />
     <!-- QR codes of widgets, for sharing as an image. -->
     <cache-path name="share" path="share/" />
 </paths>

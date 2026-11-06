@@ -23,6 +23,9 @@
         android:name="android.permission.BLUETOOTH"
         android:maxSdkVersion="30" />
 
+    <!-- `android vibrate` from Linux and the MCP server's vibrate tool (PhoneActions.kt). A normal permission, no prompt. -->
+    <uses-permission android:name="android.permission.VIBRATE" />
+
     <!-- Uninstall from the app drawer's long-press menu (ACTION_DELETE). -->
     <uses-permission android:name="android.permission.REQUEST_DELETE_PACKAGES" />
 
@@ -34,6 +37,19 @@
          the default home app, which must keep its apps out of sight, search included, while it's
          locked. -->
     <uses-permission android:name="android.permission.ACCESS_HIDDEN_PROFILES" />
+
+    <!-- The phone's files in Linux, at /sdcard and ~/storage (linux/PhoneStorage.kt): off until turned on in settings ›
+         linux › phone storage, which then sends the user to Android's all files access page (11+), or asks for the
+         storage permission (10). OmaLauncher++ isn't on Play, whose policy this would need a declaration for. -->
+    <uses-permission
+        android:name="android.permission.MANAGE_EXTERNAL_STORAGE"
+        tools:ignore="ScopedStorage" />
+    <uses-permission
+        android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+        android:maxSdkVersion="29" />
+    <uses-permission
+        android:name="android.permission.READ_EXTERNAL_STORAGE"
+        android:maxSdkVersion="29" />
 
     <!-- Widgets' android.location and android.steps, each asked for only from a tap on a widget that
          uses it (permission(...) in owl, WidgetPermissions.kt). Coarse only: a city for the weather. -->
@@ -164,6 +180,7 @@
         android:fullBackupContent="@xml/backup_rules"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
+        android:requestLegacyExternalStorage="true"
         android:theme="@style/Theme.Omalauncher"
         android:usesCleartextTraffic="true">
 
@@ -243,6 +260,30 @@
                 <data android:mimeType="text/*" />
                 <data android:mimeType="application/octet-stream" />
                 <data android:mimeType="application/x-pem-file" />
+            </intent-filter>
+        </activity>
+
+        <!-- "Linux" in the share sheet: files and text from other apps into ~/Inbox, or to the coding agent
+             (ShareToLinuxActivity.kt). Enabled only while Linux is installed (linux/LinuxInbox.kt). -->
+        <activity
+            android:name=".ShareToLinuxActivity"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation|density|uiMode"
+            android:enabled="false"
+            android:excludeFromRecents="true"
+            android:exported="true"
+            android:label="@string/share_linux_label"
+            android:taskAffinity=""
+            android:theme="@style/Theme.Omalauncher.Dialog"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="*/*" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.SEND_MULTIPLE" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="*/*" />
             </intent-filter>
         </activity>
 

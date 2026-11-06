@@ -143,6 +143,11 @@ private fun Installed(
         Spacer(Modifier.height(8.dp))
         SnapshotsRow(runtime, onSnapshots)
     }
+    // Settings only (where snapshots is offered): the agents screen's Linux has no use for it.
+    if (onSnapshots != null) {
+        Spacer(Modifier.height(8.dp))
+        PhoneStorageRow(runtime)
+    }
     Spacer(Modifier.height(16.dp))
     // Keys go between remove linux and its cancel as they swap, and wait out the removal for the install it ends with.
     val ask = remember { FocusRequester() }

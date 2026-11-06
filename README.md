@@ -100,6 +100,21 @@ has the themes, wallpapers, Android apps and the widgets that don't run commands
   keys only by default, with the `ssh` command and a QR code for each of the
   phone's addresses. The same page lists the servers Linux listens on, to open
   in the phone's browser or share on the LAN
+- **Share to Linux**: "Linux" in any app's share sheet puts photos, files, links
+  and text into `~/Inbox`, or hands them to your coding agent with what you ask
+  it ("make this smaller", "what's wrong in this log?"), which opens in a
+  terminal with the saved files' paths in its prompt
+- **The phone's files in Linux** (settings › linux › phone storage): with all
+  files access allowed, the shared storage is at `/sdcard`, and
+  `~/storage/downloads`, `dcim`, `pictures`, `music`, `movies`, `documents` and
+  `shared` lead into it, as in Termux, for ffmpeg, yt-dlp or an agent to work on
+- **The phone from the shell**: `android clipboard`, `android notify -t Build
+  "done"`, `android battery`, `android open report.pdf`, `android share`,
+  `android torch`, `android say`, `android vibrate` and `android media next`
+  (`android help` lists them), plus Termux:API's `termux-clipboard-get`,
+  `termux-battery-status`, `termux-open` and the like. Coding agents get the
+  same as MCP tools: notify, the clipboard, the phone's status, opening and
+  sharing files on it
 - **Coding agent status**: Claude Code and Codex sessions each get a
   notification showing whether they're working, waiting for you or asking
   permission; Allow and Deny answer from the notification, and a tap opens the

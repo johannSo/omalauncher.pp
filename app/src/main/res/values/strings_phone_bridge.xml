@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The phone's storage in Linux (linux/PhoneStorage.kt, ui/PhoneStorageRow.kt), sharing to Linux
+     (ShareToLinuxActivity.kt, ui/ShareToLinuxDialog.kt) and the android command (linux/AndroidBridge.kt). -->
+<resources>
+    <string name="phone_storage_title">phone storage</string>
+    <string name="phone_storage_offer">let Linux use the phone\'s downloads, photos and documents</string>
+    <string name="phone_storage_on">on · /sdcard and ~/storage</string>
+    <string name="phone_storage_waiting">waiting for all files access</string>
+    <string name="phone_storage_turn_on">turn on</string>
+    <string name="phone_storage_turn_off">turn off</string>
+    <string name="phone_storage_allow">allow</string>
+    <string name="phone_storage_on_body">~/storage/downloads, dcim, pictures, music, movies, documents and shared lead into the phone\'s files. Terminals and apps opened from now on see them. Linux, and the agents working in it, can change and delete these files.</string>
+    <string name="phone_storage_waiting_body">Android asks for all files access: allow it for OmaLauncher++, then come back here.</string>
+    <string name="share_linux_label">Linux</string>
+    <string name="share_linux_title">share to linux</string>
+    <string name="share_linux_no_linux">Linux isn\'t installed: settings › linux installs it.</string>
+    <string name="share_linux_where">goes into %1$s</string>
+    <string name="share_linux_ask_hint">ask %1$s about it…</string>
+    <string name="share_linux_saving">copying…</string>
+    <string name="share_linux_starting">starting %1$s…</string>
+    <string name="share_linux_failed">couldn\'t read what was shared</string>
+    <string name="share_linux_cancel">cancel</string>
+    <string name="share_linux_save">save</string>
+    <string name="share_linux_ask">ask %1$s</string>
+    <string name="share_linux_saved">saved to %1$s</string>
+    <plurals name="share_linux_more">
+        <item quantity="one">and %d more</item>
+        <item quantity="other">and %d more</item>
+    </plurals>
+    <string name="android_command_channel">android command</string>
+</resources>

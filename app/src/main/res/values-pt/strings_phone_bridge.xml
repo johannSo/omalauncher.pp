@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The phone's storage in Linux (linux/PhoneStorage.kt, ui/PhoneStorageRow.kt), sharing to Linux
+     (ShareToLinuxActivity.kt, ui/ShareToLinuxDialog.kt) and the android command (linux/AndroidBridge.kt). -->
+<resources>
+    <string name="phone_storage_title">armazenamento do telefone</string>
+    <string name="phone_storage_offer">deixe o Linux usar os downloads, fotos e documentos do telefone</string>
+    <string name="phone_storage_on">ligado · /sdcard e ~/storage</string>
+    <string name="phone_storage_waiting">aguardando acesso a todos os arquivos</string>
+    <string name="phone_storage_turn_on">ligar</string>
+    <string name="phone_storage_turn_off">desligar</string>
+    <string name="phone_storage_allow">permitir</string>
+    <string name="phone_storage_on_body">~/storage/downloads, dcim, pictures, music, movies, documents e shared levam aos arquivos do telefone. Terminais e apps abertos a partir de agora os veem. O Linux, e os agentes que trabalham nele, podem alterar e apagar esses arquivos.</string>
+    <string name="phone_storage_waiting_body">O Android pede acesso a todos os arquivos: permita-o para o OmaLauncher++ e volte aqui.</string>
+    <string name="share_linux_label">Linux</string>
+    <string name="share_linux_title">compartilhar com o linux</string>
+    <string name="share_linux_no_linux">O Linux não está instalado: configurações › linux o instala.</string>
+    <string name="share_linux_where">vai para %1$s</string>
+    <string name="share_linux_ask_hint">pergunte a %1$s sobre isto…</string>
+    <string name="share_linux_saving">copiando…</string>
+    <string name="share_linux_starting">iniciando %1$s…</string>
+    <string name="share_linux_failed">não foi possível ler o que foi compartilhado</string>
+    <string name="share_linux_cancel">cancelar</string>
+    <string name="share_linux_save">salvar</string>
+    <string name="share_linux_ask">perguntar a %1$s</string>
+    <string name="share_linux_saved">salvo em %1$s</string>
+    <plurals name="share_linux_more">
+        <item quantity="one">e mais %d</item>
+        <item quantity="many">e mais %d</item>
+        <item quantity="other">e mais %d</item>
+    </plurals>
+    <string name="android_command_channel">comando android</string>
+</resources>

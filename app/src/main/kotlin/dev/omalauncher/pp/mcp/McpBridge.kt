@@ -180,7 +180,8 @@ class McpBridge(
 
         private val INSTRUCTIONS =
             "Tools for OmaLauncher++, the Android launcher this Linux runs in: home's pages and tiles, owl widgets and apps, " +
-                "the Omarchy theme, the launcher's style, and the phone's apps. Each write is checked first and refused with " +
+                "the Omarchy theme, the launcher's style, the phone's apps, and the phone itself (notifications, the clipboard, " +
+                "its battery, opening and sharing files on it). Each write is checked first and refused with " +
                 "the reason if the launcher couldn't take it. They work on the files in ~/.config/omalauncher " +
                 "(~/${WidgetEngine.GUEST_DIR}, ~/${HomeStore.GUEST_DIR}/${HomeStore.FILE}, style/style.toml), which can also " +
                 "be edited directly; ~/${WidgetEngine.GUEST_DIR}/README.md documents the owl language."

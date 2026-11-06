@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The phone's storage in Linux (linux/PhoneStorage.kt, ui/PhoneStorageRow.kt), sharing to Linux
+     (ShareToLinuxActivity.kt, ui/ShareToLinuxDialog.kt) and the android command (linux/AndroidBridge.kt). -->
+<resources>
+    <string name="phone_storage_title">手机存储</string>
+    <string name="phone_storage_offer">让 Linux 使用手机的下载、照片和文档</string>
+    <string name="phone_storage_on">已开启 · /sdcard 和 ~/storage</string>
+    <string name="phone_storage_waiting">正在等待所有文件访问权限</string>
+    <string name="phone_storage_turn_on">开启</string>
+    <string name="phone_storage_turn_off">关闭</string>
+    <string name="phone_storage_allow">允许</string>
+    <string name="phone_storage_on_body">~/storage/downloads、dcim、pictures、music、movies、documents 和 shared 指向手机的文件。从现在起打开的终端和应用都能看到它们。Linux 及其中运行的代理可以修改和删除这些文件。</string>
+    <string name="phone_storage_waiting_body">Android 需要所有文件访问权限：为 OmaLauncher++ 允许后再回到这里。</string>
+    <string name="share_linux_label">Linux</string>
+    <string name="share_linux_title">分享到 linux</string>
+    <string name="share_linux_no_linux">未安装 Linux：在设置 › linux 中安装。</string>
+    <string name="share_linux_where">保存到 %1$s</string>
+    <string name="share_linux_ask_hint">向 %1$s 询问…</string>
+    <string name="share_linux_saving">正在复制…</string>
+    <string name="share_linux_starting">正在启动 %1$s…</string>
+    <string name="share_linux_failed">无法读取分享的内容</string>
+    <string name="share_linux_cancel">取消</string>
+    <string name="share_linux_save">保存</string>
+    <string name="share_linux_ask">询问 %1$s</string>
+    <string name="share_linux_saved">已保存到 %1$s</string>
+    <plurals name="share_linux_more">
+        <item quantity="other">还有 %d 个</item>
+    </plurals>
+    <string name="android_command_channel">android 命令</string>
+</resources>

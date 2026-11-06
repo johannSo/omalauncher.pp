@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The phone's storage in Linux (linux/PhoneStorage.kt, ui/PhoneStorageRow.kt), sharing to Linux
+     (ShareToLinuxActivity.kt, ui/ShareToLinuxDialog.kt) and the android command (linux/AndroidBridge.kt). -->
+<resources>
+    <string name="phone_storage_title">penyimpanan ponsel</string>
+    <string name="phone_storage_offer">izinkan Linux memakai unduhan, foto, dan dokumen ponsel</string>
+    <string name="phone_storage_on">aktif · /sdcard dan ~/storage</string>
+    <string name="phone_storage_waiting">menunggu akses semua file</string>
+    <string name="phone_storage_turn_on">aktifkan</string>
+    <string name="phone_storage_turn_off">nonaktifkan</string>
+    <string name="phone_storage_allow">izinkan</string>
+    <string name="phone_storage_on_body">~/storage/downloads, dcim, pictures, music, movies, documents, dan shared mengarah ke file ponsel. Terminal dan aplikasi yang dibuka mulai sekarang melihatnya. Linux, dan agen yang bekerja di dalamnya, dapat mengubah dan menghapus file ini.</string>
+    <string name="phone_storage_waiting_body">Android meminta akses semua file: izinkan untuk OmaLauncher++, lalu kembali ke sini.</string>
+    <string name="share_linux_label">Linux</string>
+    <string name="share_linux_title">bagikan ke linux</string>
+    <string name="share_linux_no_linux">Linux belum terpasang: setelan › linux memasangnya.</string>
+    <string name="share_linux_where">masuk ke %1$s</string>
+    <string name="share_linux_ask_hint">tanya %1$s tentang ini…</string>
+    <string name="share_linux_saving">menyalin…</string>
+    <string name="share_linux_starting">memulai %1$s…</string>
+    <string name="share_linux_failed">yang dibagikan tidak dapat dibaca</string>
+    <string name="share_linux_cancel">batal</string>
+    <string name="share_linux_save">simpan</string>
+    <string name="share_linux_ask">tanya %1$s</string>
+    <string name="share_linux_saved">disimpan ke %1$s</string>
+    <plurals name="share_linux_more">
+        <item quantity="other">dan %d lainnya</item>
+    </plurals>
+    <string name="android_command_channel">perintah android</string>
+</resources>
