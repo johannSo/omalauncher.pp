@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A theme made from a picture or Android's colors, like matugen's (theme/ImageThemes.kt, ui/ThemeFromImageScreen.kt). -->
+<resources>
+    <string name="style_from_image">de imagem</string>
+    <string name="theme_image_title">tema de imagem</string>
+    <string name="theme_image_intro">Um tema do Omarchy a partir de uma imagem, como o matugen faz: o launcher e os apps do Linux nas cores dela, com a imagem como fundo.</string>
+    <string name="theme_image_source">origem</string>
+    <string name="theme_image_gallery">galeria</string>
+    <string name="theme_image_file">arquivo</string>
+    <string name="theme_image_wallpaper">papel de parede</string>
+    <string name="theme_image_system">cores do android</string>
+    <string name="theme_image_pick">Escolha uma imagem, ou use as cores que o Android usa agora (Material You).</string>
+    <string name="theme_image_working">processando…</string>
+    <string name="theme_image_wallpaper_color">O Android não deixa os apps lerem o papel de parede em si, só a cor principal dele: o tema é feito com ela, sem imagem de fundo.</string>
+    <string name="theme_image_no_wallpaper">O Android não tem cores de papel de parede para dar.</string>
+    <string name="theme_image_system_note">A paleta do Material You, como os apps do próprio Android a usam agora. Sem fundo: adicione um em fundo depois de aplicar.</string>
+    <string name="theme_image_unreadable">Não foi possível ler esta imagem.</string>
+    <string name="theme_image_name_taken">Um dos seus próprios temas já tem este nome; renomeie-o primeiro em ~/.config/omarchy/themes.</string>
+    <string name="theme_image_theme">tema</string>
+    <string name="theme_image_mode">modo</string>
+    <string name="theme_image_dark">escuro</string>
+    <string name="theme_image_light">claro</string>
+    <string name="theme_image_saved_as">Salvo como ~/.config/omarchy/themes/%1$s, editável como qualquer tema. Fazer outro o substitui.</string>
+    <string name="theme_image_apply">aplicar</string>
+</resources>

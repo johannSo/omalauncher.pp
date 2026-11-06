@@ -191,7 +191,7 @@ internal fun InstallStatus(store: ThemeStore) {
 
 /** What [ThemeError] says, in words. */
 @Composable
-private fun ThemeError.text() = reason?.let { if (detail.isEmpty()) stringResource(it) else stringResource(it, detail) } ?: detail
+internal fun ThemeError.text() = reason?.let { if (detail.isEmpty()) stringResource(it) else stringResource(it, detail) } ?: detail
 
 /** Picks up themes added or removed in Linux since the launcher started, when the calling screen opens. */
 @Composable

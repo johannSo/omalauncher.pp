@@ -58,6 +58,13 @@ has the themes, wallpapers, Android apps and the widgets that don't run commands
   icon packs made for Nova, ADW, Apex, GO and the like, plus size, circle or
   squircle shape, the logo without its backdrop, grayscale, a tint from the
   theme or a gradient, and labels on or off for home and the drawer
+- **A theme from any picture** (style › theme › from image), as matugen makes
+  one: pick an image from the gallery, a file or the phone's wallpaper, or take
+  Android's Material You colors, dark or light. The launcher and Linux's apps
+  take its colors, with readable contrast and terminal colors that stay red,
+  green and blue, and the picture becomes the background. It's an ordinary
+  theme in `~/.config/omarchy/themes`, to edit, and agents can make one with
+  the MCP server's `theme_from_image`
 - **Swipe down** can pull down Android's notification shade (settings ›
   gestures › swipe down)
 - **Shut down Linux** in settings › linux: it ends every guest process and the

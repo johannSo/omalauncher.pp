@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A theme made from a picture or Android's colors, like matugen's (theme/ImageThemes.kt, ui/ThemeFromImageScreen.kt). -->
+<resources>
+    <string name="style_from_image">aus bild</string>
+    <string name="theme_image_title">theme aus bild</string>
+    <string name="theme_image_intro">Ein Omarchy-Theme aus einem Bild, wie matugen es macht: der Launcher und die Linux-Apps in seinen Farben, mit dem Bild als Hintergrund.</string>
+    <string name="theme_image_source">quelle</string>
+    <string name="theme_image_gallery">galerie</string>
+    <string name="theme_image_file">datei</string>
+    <string name="theme_image_wallpaper">handy-hintergrund</string>
+    <string name="theme_image_system">android-farben</string>
+    <string name="theme_image_pick">Wähle ein Bild oder nimm die Farben, die Android gerade nutzt (Material You).</string>
+    <string name="theme_image_working">arbeitet…</string>
+    <string name="theme_image_wallpaper_color">Android lässt Apps den Hintergrund selbst nicht lesen, nur seine Hauptfarbe: Das Theme entsteht daraus, ohne Hintergrundbild.</string>
+    <string name="theme_image_no_wallpaper">Android liefert keine Hintergrundfarben.</string>
+    <string name="theme_image_system_note">Die Palette von Material You, wie Androids eigene Apps sie gerade nutzen. Kein Hintergrund: Füge nach dem Anwenden unter Hintergrund einen hinzu.</string>
+    <string name="theme_image_unreadable">Dieses Bild lässt sich nicht lesen.</string>
+    <string name="theme_image_name_taken">Eines deiner eigenen Themes hat schon diesen Namen; benenne es zuerst in ~/.config/omarchy/themes um.</string>
+    <string name="theme_image_theme">theme</string>
+    <string name="theme_image_mode">modus</string>
+    <string name="theme_image_dark">dunkel</string>
+    <string name="theme_image_light">hell</string>
+    <string name="theme_image_saved_as">Gespeichert als ~/.config/omarchy/themes/%1$s, bearbeitbar wie jedes Theme. Ein neues ersetzt es.</string>
+    <string name="theme_image_apply">anwenden</string>
+</resources>

@@ -4,8 +4,6 @@ import android.app.WallpaperManager
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
-import android.graphics.Bitmap
-import android.graphics.BitmapFactory
 import android.net.Uri
 import android.util.Log
 import androidx.annotation.StringRes
@@ -329,6 +327,9 @@ class ThemeStore(
             }
         }
 
+    /** Themes made from an image or Android's colors, as matugen makes them; see [ImageThemes]. */
+    val images by lazy { ImageThemes(context, this) }
+
     /** The community themes on omarchy.org/themes, to [install] from. */
     val catalog = ThemeCatalog(context.cacheDir)
 
@@ -496,30 +497,12 @@ class ThemeStore(
      */
     suspend fun addBackground(uri: Uri) {
         val theme = current ?: return
-        val file = withContext(Dispatchers.IO) {
-            val dir = File(dirs.backgrounds, theme.name)
-            val type = context.contentResolver.getType(uri)
-            val ext = when (type) {
-                "image/png" -> "png"
-                "image/webp" -> "webp"
-                else -> "jpg"
-            }
-            val out = File(dir, "image-${System.currentTimeMillis()}.$ext")
-            runCatching {
-                dir.mkdirs()
-                val input = context.contentResolver.openInputStream(uri) ?: throw FileNotFoundException(uri.toString())
-                if (type in listOf("image/png", "image/webp", "image/jpeg")) {
-                    input.use { i -> out.outputStream().use { i.copyTo(it) } }
-                } else {
-                    val bmp = input.use(BitmapFactory::decodeStream) ?: error("can't decode $type")
-                    out.outputStream().use { bmp.compress(Bitmap.CompressFormat.JPEG, 92, it) }
-                }
-                out
-            }.onFailure {
-                out.delete()
-                Log.e(TAG, "background not added", it)
-            }.getOrNull()
-        } ?: return
+        val file =
+            withContext(Dispatchers.IO) {
+                runCatching { copyImage(context, uri) { ext -> File(dirs.backgrounds, "${theme.name}/image-${System.currentTimeMillis()}.$ext") } }
+                    .onFailure { Log.e(TAG, "background not added", it) }
+                    .getOrNull()
+            } ?: return
         setBackground(file)
     }
 
