@@ -157,6 +157,16 @@ interface Services {
     /** Updates for Android data that changes on its own (battery, media); null means poll [android]. */
     fun androidUpdates(name: String): Flow<Value>? = null
 
+    /**
+     * [androidUpdates] for a source declared with `every` [every] seconds (60 without): what's pushed as it changes,
+     * with what's read on the widget's own interval besides, as android.network's byte counters, which change with every
+     * packet. A flow shared by every widget can't keep each one's interval.
+     */
+    fun androidUpdates(
+        name: String,
+        every: Double,
+    ): Flow<Value>? = androidUpdates(name)
+
     /** android.speech for [owner], a widget: its own dictation, which stops as it stops collecting. See [Dictation]. */
     fun speechUpdates(owner: Any): Flow<Value>? = null
 
@@ -844,7 +854,7 @@ class WidgetInstance(
                         val pushed =
                             when {
                                 g.kind == "android.speech" -> services.speechUpdates(this@WidgetInstance)
-                                g.kind.startsWith("android.") -> services.androidUpdates(g.kind.removePrefix("android."))?.map { forLevel(g.kind, it) }
+                                g.kind.startsWith("android.") -> services.androidUpdates(g.kind.removePrefix("android."), g.every)?.map { forLevel(g.kind, it) }
                                 else -> null
                             }
                         if (pushed != null) {

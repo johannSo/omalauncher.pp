@@ -29,7 +29,7 @@ class ExamplesTest {
         for (f in examples) compile(f.name, f.readText())
     }
 
-    /** The store's official tab lists the examples that pass its review, as Market does: ssh among them. */
+    /** The store's official tab lists the examples that pass its review, as Market does: ssh and network among them. */
     @Test fun officialWidgetsPassReview() {
         val passing =
             File("src/main/assets/widgets/examples").listFiles { f -> f.extension == "owl" }.orEmpty().filter { f ->
@@ -37,6 +37,7 @@ class ExamplesTest {
                 dev.omalauncher.pp.widgets.market.Review("widgets/${Market.OFFICIAL_AUTHOR}/$name/widget.owl", f.readText()).errors.isEmpty()
             }.map { it.nameWithoutExtension }
         assertTrue("ssh isn't official: $passing", "ssh" in passing)
+        assertTrue("network isn't official: $passing", "network" in passing)
         assertTrue(passing.size >= 10)
     }
 

@@ -1,0 +1,107 @@
+widget "network" {
+  size: 2x2
+  minSize: 1x1
+
+  meta { owl: 18; description: "The phone's connection at a glance: Wi-Fi or mobile bars as the status bar draws them, the band and speed, the address, internet or not, and a VPN badge. Tap for Android's internet panel."; version: "1.0"; license: "MIT"; category: "system" }
+
+  // The connection, pushed as it changes (the Wi-Fi signal too); the byte counters every 3 seconds, for the speed.
+  source n = android.network every 3s
+  state down = 0
+  state up = 0
+
+  // A rate is the bytes moved over the time between two readings, not over `every`: a change of network brings one early.
+  on n {
+    if old != null && value.uptime > old.uptime {
+      let secs = value.uptime - old.uptime
+      if value.rx != null && old.rx != null && value.rx >= old.rx { down = (value.rx - old.rx) / secs }
+      if value.tx != null && old.tx != null && value.tx >= old.tx { up = (value.tx - old.tx) / secs }
+    }
+  }
+
+  let type = n.type ?? "none"
+  let wifi = n.wifi
+  let cell = n.cellular
+  // Ethernet has no signal to measure: all four, as for a perfect one.
+  let level = wifi != null ? wifi.level : cell != null ? cell.level : type == "ethernet" ? 4 : null
+  let word = type == "wifi" ? "wi-fi" : type == "cellular" ? "mobile" : type == "ethernet" ? "ethernet" : type == "none" ? "offline" : "online"
+  // Green with internet, yellow on a network without it (or one that wants a sign-in), muted with none.
+  let tint = type == "none" ? muted : n.validated == true && n.captive != true ? green : yellow
+  let status = type == "none" ? "no connection" : n.captive == true ? "sign in to the network" : n.validated == true ? "internet" : "no internet"
+  // Wi-Fi's band and signal, else the carrier: what the status bar's icon alone doesn't say.
+  let detail = wifi != null ? join([wifi.band, wifi.rssi != null ? "${wifi.rssi} dBm" : null].filter(x => x != null), " · ") : cell != null ? cell.carrier ?? "" : ""
+  let speed = wifi != null && wifi.linkMbps != null ? "${wifi.linkMbps} Mbps" : n.downKbps != null ? (n.downKbps >= 1000 ? "~${round(n.downKbps / 1000)} Mbps" : "~${n.downKbps} kbps") : null
+  let ip = n.host
+  let w = tileWidth ?? 200
+  let h = tileHeight ?? 200
+  let narrow = w < 130
+  let short = h < 130
+
+  onTap: settings("internet")
+
+  // Four bars, lit up to the level: the status bar's look, in the theme's colors.
+  component Bars(lv, k = 1) {
+    Row {
+      gap: 2 * k; align: bottom
+      for i in [1, 2, 3, 4] {
+        Box { width: 4 * k; height: (2 + i * 3) * k; radius: 1 * k; background: lv != null && lv >= i ? tint : alpha(muted, 0.35) }
+      }
+    }
+  }
+
+  component Badge(t, c) {
+    Box {
+      padding: [5, 1]; radius: 4 * corners; background: alpha(c, 0.18)
+      Text { text: t; style: small; bold: true; color: c }
+    }
+  }
+
+  if narrow && short {
+    // 1x1: the bars and what they're for.
+    Column {
+      fill: true; align: center; justify: center; gap: 4
+      Bars { lv: level; k: 1.4 }
+      Text { text: n.vpn == true ? "${word} · vpn" : word; style: small; color: tint; maxLines: 1 }
+    }
+  } else if narrow {
+    Column {
+      fill: true; align: center; justify: spaceEvenly
+      Bars { lv: level; k: 1.4 }
+      Text { text: word; bold: true; color: tint; maxLines: 1 }
+      Text { text: ip == null ? "no ip" : last(split(ip, ".")); font: mono; fontSize: 11; color: muted; align: center; maxLines: 1 }
+      if n.vpn == true { Badge { t: "vpn"; c: accent } }
+    }
+  } else if short {
+    // One row: the bars, the network and its address, and the VPN badge.
+    Row {
+      fill: true; align: center; gap: 10
+      Bars { lv: level; k: 1.3 }
+      Column { weight: 1; gap: 0
+        Text { text: detail != "" ? "${word} · ${detail}" : word; bold: true; color: tint; maxLines: 1 }
+        Text { text: ip ?? status; font: mono; fontSize: 12; color: muted; maxLines: 1 }
+      }
+      if n.vpn == true { Badge { t: "vpn"; c: accent } }
+    }
+  } else {
+    Column {
+      fill: true; gap: 6
+      Row { align: center; gap: 8
+        Bars { lv: level; k: 1.3 }
+        Text { text: word; bold: true; color: tint; weight: 1; maxLines: 1 }
+        if n.vpn == true { Badge { t: "vpn"; c: accent } }
+        if n.metered == true && type == "wifi" { Badge { t: "metered"; c: yellow } }
+      }
+      Column { weight: 1; gap: 2; justify: center
+        Text { text: ip ?? (type == "cellular" ? "carrier's address" : "no address"); font: mono; fontSize: w < 200 ? 14 : 18; bold: true; maxLines: 1 }
+        if detail != "" { Text { text: detail; style: small; color: muted; maxLines: 1 } }
+        if speed != null { Text { text: wifi != null && wifi.standard != null ? "${wifi.standard} · ${speed}" : speed; style: small; color: muted; maxLines: 1 } }
+      }
+      Row { align: center; gap: 6
+        Box { size: 6; radius: 3; background: tint }
+        Text { text: status; style: small; color: tint; weight: 1; maxLines: 1 }
+        if type != "none" && w >= 180 {
+          Text { text: "↓${fmtBytes(down)}/s ↑${fmtBytes(up)}/s"; font: mono; fontSize: 10; color: muted; maxLines: 1 }
+        }
+      }
+    }
+  }
+}
