@@ -4,6 +4,44 @@ The most important changes in each release. From 1.0.0 on they're OmaLauncher++'
 dated when they were released on GitHub. The ones before are Omalauncher's, dated
 when they were uploaded to Play.
 
+## 2.7.0-beta.1 (versionCode 42) – 2026-11-29
+
+A pre-release with Omalauncher 1.8.1 to 1.13.0, and what its main branch has since, merged in.
+
+- OmaLauncher++'s own text comes in Arabic, Persian, Italian, Turkish and Vietnamese too, with the
+  launcher.
+- The today widget keeps its "use my location" switch and the town the phone's geocoder names, next
+  to Omalauncher's new choice of wttr.in or Open-Meteo.
+- Linux's D-Bus session bus stays the one OmaLauncher++ runs for Linux notifications. Omalauncher's
+  own session bus isn't taken over: both would listen on the same socket.
+
+### From Omalauncher 1.8.1 to 1.13.0 and since
+
+- Connected devices: other phones and Omarchy computers (the Omalauncher plugin) keep widgets, their
+  values, the theme and the background in sync with this phone, over SSH to its Linux on the same
+  network (settings › connected devices). It runs its own sshd on port 8122, beside OmaLauncher++'s
+  SSH server.
+- omaterminal, the launcher's own terminal, can open terminals instead of foot (style › terminal),
+  and the ⌨ button in the corner of terminals and Linux apps can be hidden.
+- Voice reads replies aloud with Supertonic, natural voices that run on the phone (145 MB download),
+  and takes pictures and the clipboard. Widgets and owl apps can be changed by voice: "edit by
+  voice" beside edit (`appAction("voice")`, owl 26).
+- The launcher comes in Arabic and Persian, running right to left (owl 27), and in Vietnamese,
+  Turkish and Italian.
+- Linux runs on proot 5.1.107.102: cp -al of a folder with symlinks works, and Linux commands no
+  longer keep running at full CPU after Android's phantom process killer. Chromium and VS Code open
+  from their icons, and Linux comes with hostname and sudo.
+- A Linux window that keeps changing takes about half the CPU to draw; frosted widgets, monochrome
+  icons, 3D scenes and btop/top cost less, worked out in C.
+- A Canvas draws 4000 calls per frame and a widget shows 64 images at once (owl 28).
+- The community themes store sorts by newest and stars right away, and the store shows each
+  widget's and app's AI rating as stars.
+- A release's log no longer holds dictated text, agent output, a Linux app's command line and
+  output, or the full URLs opened from Linux.
+- Fix: checking widgets crashed Android 17 after some 700 previews; the today widget showed -0°
+  just below freezing; a Galaxy Z Fold8's inner screen shows two pages; Linux setup no longer
+  stops at pacman-key on kernels such as crDroid 4.14; and more, listed in Omalauncher's changelog.
+
 ## 2.6.0 (versionCode 41) – 2026-11-20
 
 The first stable release since 2.5.0: everything from the 2.6.0 betas below, and Omalauncher 1.6.0 to
