@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Hiding and renaming apps (AppTweakStore, ui/HiddenAppsScreen.kt): settings › hidden apps, and the apps' long-press menus. -->
+<resources>
+    <!-- Long-press menu entries of an app in the drawer, the recent apps and on home. -->
+    <string name="app_tweaks_rename">إعادة تسمية</string>
+    <string name="app_tweaks_hide">إخفاء</string>
+    <string name="app_tweaks_unhide">إظهار</string>
+
+    <string name="app_tweaks_settings">التطبيقات المخفية</string>
+    <plurals name="app_tweaks_settings_subtitle">
+        <item quantity="zero">لا تطبيقات مخفية · إخفاء التطبيقات وإعادة تسميتها</item>
+        <item quantity="one">تطبيق واحد مخفي · إخفاء التطبيقات وإعادة تسميتها</item>
+        <item quantity="two">تطبيقان مخفيان · إخفاء التطبيقات وإعادة تسميتها</item>
+        <item quantity="few">%1$d تطبيقات مخفية · إخفاء التطبيقات وإعادة تسميتها</item>
+        <item quantity="many">%1$d تطبيقا مخفيا · إخفاء التطبيقات وإعادة تسميتها</item>
+        <item quantity="other">%1$d تطبيق مخفي · إخفاء التطبيقات وإعادة تسميتها</item>
+    </plurals>
+    <string name="app_tweaks_settings_none">إخفاء التطبيقات وإعادة تسميتها</string>
+
+    <string name="app_tweaks_title">التطبيقات المخفية</string>
+    <string name="app_tweaks_search">ابحث في التطبيقات</string>
+    <string name="app_tweaks_intro">تبقى التطبيقات المخفية خارج الدرج والتطبيقات الأخيرة وبحث الشريط؛ أما الموجود منها على الشاشة الرئيسية فيبقى هناك. التطبيق المعاد تسميته يظهر باسمه الجديد في كل مكان. يمكن للوكلاء تغيير الأمرين في ⁨~/.config/omalauncher/apps/apps.toml⁩.</string>
+    <!-- Whether typing a hidden app's whole name in the bar still finds it. -->
+    <string name="app_tweaks_find_hidden">إيجاد المخفي بالاسم الكامل</string>
+    <string name="app_tweaks_on">مفعّل</string>
+    <string name="app_tweaks_off">غير مفعّل</string>
+    <string name="app_tweaks_hidden_section">مخفية</string>
+    <string name="app_tweaks_shown_section">ظاهرة</string>
+    <string name="app_tweaks_show">إظهار</string>
+    <string name="app_tweaks_none">لا توجد تطبيقات مطابقة</string>
+    <!-- Under a renamed app's name: the name it has of its own. -->
+    <string name="app_tweaks_own_name">كان ⁨%1$s⁩</string>
+    <string name="app_tweaks_kind_linux">linux</string>
+    <string name="app_tweaks_kind_owl">تطبيق owl</string>
+    <string name="app_tweaks_kind_shortcut">اختصار</string>
+    <string name="app_tweaks_kind_work">العمل</string>
+    <string name="app_tweaks_kind_clone">نسخة</string>
+
+    <!-- %1$s is the app's own name. -->
+    <string name="app_tweaks_rename_title">إعادة تسمية ⁨%1$s⁩</string>
+    <string name="app_tweaks_rename_hint">يُستخدم في كل مكان: الشاشة الرئيسية والدرج والتطبيقات الأخيرة والبحث</string>
+    <string name="app_tweaks_rename_confirm">إعادة تسمية</string>
+    <string name="app_tweaks_rename_reset">الاسم الأصلي</string>
+</resources>

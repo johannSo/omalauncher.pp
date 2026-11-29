@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Linux apps' notifications (LinuxNotifications.kt, linux/NotificationServer.kt). -->
+<resources>
+    <!-- Android's notification channels, as its notification settings list them. -->
+    <string name="linux_notifications_channel">برنامه‌های Linux</string>
+    <string name="linux_notifications_channel_urgent">برنامه‌های Linux: فوری</string>
+    <string name="linux_notifications_channel_quiet">برنامه‌های Linux: اولویت پایین</string>
+    <!-- A setup step; D-Bus is the message bus Linux apps send notifications on. -->
+    <string name="linux_step_dbus">نصب D-Bus</string>
+</resources>

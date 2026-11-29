@@ -27,6 +27,7 @@ import dev.omalauncher.pp.ui.ImagePicker
 import dev.omalauncher.pp.ui.Palette
 import dev.omalauncher.pp.theme.Style
 import dev.omalauncher.pp.ui.KeyIndicated
+import dev.omalauncher.pp.ui.LauncherDirection
 import dev.omalauncher.pp.ui.keyPressed
 import dev.omalauncher.pp.ui.keysFocused
 import dev.omalauncher.pp.ui.keysStartAgain
@@ -70,7 +71,7 @@ class MainActivity : ComponentActivity() {
         runtime.start()
         state.onSettings = { page, homePage -> runtime.openSettings(page, homePage) }
         setContent {
-            KeyIndicated { LauncherRoot(runtime, state) }
+            KeyIndicated { LauncherDirection { LauncherRoot(runtime, state) } }
             SystemBarsEffect(this@MainActivity)
             // A face whose statusBar is false takes the status bar's room too.
             val fullScreen by remember { derivedStateOf { state.fullScreen && runtime.widgets.openScreen == null } }
@@ -105,7 +106,7 @@ class MainActivity : ComponentActivity() {
      */
     private fun handleDebugExec(intent: Intent) {
         if (!BuildConfig.DEBUG) return
-        intent.getStringExtra("exec")?.let(runtime::launch)
+        intent.getStringExtra("exec")?.let(runtime::launchApp)
         intent.getStringExtra("theme")?.let { name ->
             lifecycleScope.launch {
                 snapshotFlow { runtime.themes.loaded }.first { it }

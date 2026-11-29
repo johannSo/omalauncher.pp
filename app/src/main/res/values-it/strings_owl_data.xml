@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Toast as the app's settings open after a widget's permission("location") was refused twice, when Android won't ask again. -->
+    <string name="owl_data_allow_location">per mostrare dove sei, consenti la posizione in autorizzazioni</string>
+    <!-- Toast as the app's settings open after a widget's permission("steps") was refused twice, when Android won't ask again. -->
+    <string name="owl_data_allow_steps">per contare i tuoi passi, consenti l’attività fisica in autorizzazioni</string>
+</resources>

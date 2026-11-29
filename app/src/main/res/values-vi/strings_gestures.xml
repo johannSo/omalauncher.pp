@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Home's gestures beyond swiping up and down, their actions, and the accessibility service (ui/GesturesScreen.kt, ui/HomeGestures.kt, GestureAccessibility.kt). -->
+<resources>
+    <string name="gesture_double_tap">chạm hai lần</string>
+    <string name="gesture_two_finger_up">hai ngón lên</string>
+    <string name="gesture_two_finger_down">hai ngón xuống</string>
+    <string name="gesture_pinch_in">chụm vào</string>
+    <string name="gesture_pinch_out">mở rộng ra</string>
+    <!-- Home's error banner, while the panel a gesture opens doesn't compile; %1$s is the gesture (pinch in). -->
+    <string name="gesture_opens_nothing">%1$s không mở gì</string>
+
+    <string name="gesture_action_drawer">danh sách ứng dụng</string>
+    <string name="gesture_action_quick_settings">cài đặt nhanh</string>
+    <string name="gesture_action_pages">trang</string>
+    <string name="gesture_action_lock">khóa màn hình</string>
+    <string name="gesture_action_recents">ứng dụng gần đây</string>
+    <!-- What a gesture does, in its row; %1$s is the command or the prompt. -->
+    <string name="gesture_action_linux_label">chạy: %1$s</string>
+    <string name="gesture_action_terminal_label">terminal: %1$s</string>
+    <string name="gesture_action_agent_label">hỏi: %1$s</string>
+
+    <string name="gesture_ask_app">một ứng dụng…</string>
+    <string name="gesture_ask_linux">một lệnh Linux…</string>
+    <string name="gesture_ask_terminal">một lệnh trong terminal…</string>
+    <string name="gesture_ask_agent">một câu lệnh cho tác nhân…</string>
+    <!-- %1$s is the gesture (double tap). -->
+    <string name="gesture_linux_title">lệnh cho %1$s</string>
+    <string name="gesture_linux_hint">chạy trong Linux mà không có cửa sổ riêng; ứng dụng GUI mà nó khởi chạy vẫn mở như thường</string>
+    <string name="gesture_terminal_title">lệnh terminal cho %1$s</string>
+    <string name="gesture_terminal_hint">mở trong một terminal riêng, terminal sẽ đóng khi lệnh kết thúc: thêm ; exec bash để giữ nó mở</string>
+    <string name="gesture_agent_title">câu lệnh cho %1$s</string>
+    <string name="gesture_agent_hint">gửi tới tác nhân lập trình mặc định, giống như thanh nhập gửi</string>
+    <string name="gesture_save">lưu</string>
+    <string name="gesture_pick_app_title">ứng dụng cho %1$s</string>
+    <string name="gesture_search_apps">tìm ứng dụng</string>
+    <string name="gesture_app_android">android</string>
+    <string name="gesture_app_linux">linux</string>
+    <string name="gesture_no_apps">không có ứng dụng nào khớp</string>
+    <string name="gesture_hint_more">chạm hai lần hoạt động trên chỗ trống; vuốt hai ngón và chụm ở bất kỳ đâu trên các trang của màn hình chính. style.toml nhận các thiết lập tương tự trong [gestures], cho cả tác nhân: defaults.toml liệt kê mọi hành động</string>
+
+    <!-- Toasts when a gesture can't do what it's set to. -->
+    <string name="gesture_panel_missing">%1$s không phải là bảng chạy được</string>
+    <string name="gesture_app_missing">%1$s chưa được cài đặt</string>
+    <string name="gesture_needs_accessibility">hãy bật dịch vụ hỗ trợ tiếp cận cho việc này</string>
+
+    <string name="gesture_accessibility_off">khóa màn hình và ứng dụng gần đây cần dịch vụ hỗ trợ tiếp cận, hiện đang tắt</string>
+    <string name="gesture_accessibility_turn_on">bật</string>
+    <string name="gesture_accessibility_title">dịch vụ hỗ trợ tiếp cận</string>
+    <string name="gesture_accessibility_on">● bật: khóa màn hình và ứng dụng gần đây hoạt động</string>
+    <string name="gesture_accessibility_is_off">○ tắt</string>
+    <string name="gesture_accessibility_what">Android chỉ cho ứng dụng khóa màn hình hoặc hiện ứng dụng gần đây thông qua một dịch vụ hỗ trợ tiếp cận. OmaLauncher++ có một dịch vụ chỉ làm đúng việc đó: khi bạn thực hiện cử chỉ được đặt để khóa màn hình hoặc mở ứng dụng gần đây, nó yêu cầu Android làm việc đó, như nút nguồn hoặc nút ứng dụng gần đây.</string>
+    <string name="gesture_accessibility_not">Nó không yêu cầu Android gửi sự kiện nào và không thể đọc nội dung trên màn hình hay những gì bạn gõ. Android sẽ cảnh báo rằng dịch vụ hỗ trợ tiếp cận có thể xem và điều khiển màn hình của bạn: đó là điều một dịch vụ có thể yêu cầu, không phải điều dịch vụ này làm. Dịch vụ vẫn tắt cho đến khi bạn bật, và bạn có thể tắt nó ở đó bất cứ lúc nào.</string>
+    <string name="gesture_accessibility_steps">Để bật, hãy mở cài đặt hỗ trợ tiếp cận, tìm OmaLauncher++ gestures trong các ứng dụng đã cài và bật nó lên. Nếu Android báo đây là cài đặt bị hạn chế, hãy mở thông tin ứng dụng, chạm ⋮, cho phép cài đặt bị hạn chế rồi thử lại.</string>
+    <string name="gesture_accessibility_open">mở cài đặt hỗ trợ tiếp cận</string>
+    <string name="gesture_accessibility_app_info">thông tin ứng dụng</string>
+    <string name="gesture_accessibility_done">xong</string>
+    <!-- Android's accessibility settings list the service with these. -->
+    <string name="gesture_accessibility_label">OmaLauncher++ gestures</string>
+    <string name="gesture_accessibility_description">Cho phép cử chỉ của màn hình chính khóa màn hình và hiện ứng dụng gần đây, ngoài ra không làm gì khác. Nó không đọc gì trên màn hình và không thấy gì bạn gõ.</string>
+</resources>

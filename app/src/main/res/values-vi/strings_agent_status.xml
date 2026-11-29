@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Coding agents reporting to Android (AgentStatus.kt): their notifications, and the switch in settings › agents. -->
+<resources>
+    <string name="agent_status_channel">Tác nhân lập trình</string>
+    <string name="agent_status_channel_description">Mỗi tác nhân lập trình trong terminal đang làm gì: đã xong, đang chờ bạn, hoặc đang xin quyền</string>
+    <!-- A notification's title: the agent, then the folder it works in. -->
+    <string name="agent_status_title">%1$s · %2$s</string>
+    <!-- A notification's text: the status, then what it's about (the prompt, the tool, the last message). -->
+    <string name="agent_status_line">%1$s · %2$s</string>
+    <string name="agent_status_running">Đang làm việc</string>
+    <string name="agent_status_input">Đang chờ bạn</string>
+    <string name="agent_status_permission">Xin quyền</string>
+    <string name="agent_status_permission_terminal">Xin quyền trong terminal</string>
+    <string name="agent_status_done">Đã xong</string>
+    <string name="agent_status_allow">Cho phép</string>
+    <string name="agent_status_deny">Từ chối</string>
+    <string name="agent_status_setting">thông báo</string>
+    <string name="agent_status_setting_description">Mỗi phiên trong terminal có một thông báo cho biết khi nào nó đã xong hoặc đang chờ bạn; có thể trả lời yêu cầu cấp quyền ngay tại đó. Cài đặt thông báo của bạn quyết định âm thanh của chúng.</string>
+    <string name="agent_status_on">bật</string>
+    <string name="agent_status_off">tắt</string>
+</resources>

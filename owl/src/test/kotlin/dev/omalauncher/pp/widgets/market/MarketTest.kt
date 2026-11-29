@@ -33,6 +33,16 @@ class MarketTest {
         assertTrue(Review("widgets/simon/disk/widget.owl", shader(20)).errors.single().contains("2,000 turns"))
     }
 
+    @Test fun aHeavyShaderIsRefusedInAPanelAndAStripToo() {
+        val heavy =
+            "Shader { code: \"half4 main(float2 p) { float a = 0.0; for (int j = 0; j < 100; j++) for (int i = 0; i < 20; i++) a += p.x; return half4(a); }\" }"
+        for (kind in listOf("panel", "strip", "keybar")) {
+            val source = "$kind \"x\" {\n  meta { owl: ${Compiler.LEVEL}; description: \"d\"; version: \"1.0\"; license: \"MIT\" }\n  $heavy\n}"
+            val errors = Review("${kind}s/simon/x/$kind.owl", source).errors
+            assertTrue("$kind: $errors", errors.any { it.startsWith("a Shader: ") && it.contains("2,000 turns") })
+        }
+    }
+
     @Test fun aGoodWidgetPasses() {
         val r = Review("widgets/simon/disk/widget.owl", good)
         assertEquals(emptyList<String>(), r.errors)
@@ -166,6 +176,31 @@ class MarketTest {
         assertEquals("widgets/simon/disk/previews/nord.webp", parsed.previewFor("nord"))
         assertEquals("widgets/simon/disk/preview.png", parsed.previewFor("my-own-theme"))
         assertEquals("widgets/simon/disk/preview.png", parsed.previewFor(null))
+    }
+
+    @Test fun eloComesFromTheRankFileAndRoundTrips() {
+        val rank = "# The store's apps, best first, with their Elo\nsimon/disk  # 2204\nsimon/clock  # 1388\nsimon/plain\n\n"
+        assertEquals(mapOf("simon/disk" to 2204, "simon/clock" to 1388), Catalog.elos(rank))
+        val e = Review("widgets/simon/disk/widget.owl", good).entry(null).copy(elo = 2204, stars = 4.5)
+        assertEquals(listOf(e), Catalog.parse(Catalog.write(listOf(e), "2026-09-30T00:00:00Z")))
+        val unrated = Catalog.parse(Catalog.write(listOf(e.copy(elo = null, stars = null)), "2026-09-30T00:00:00Z")).single()
+        assertEquals(null, unrated.elo)
+        assertEquals(null, unrated.stars)
+    }
+
+    @Test fun starsGoByPlaceNotPoints() {
+        // 13 rated, best first: 5.0 down to 3.8 in even steps of 0.1.
+        val stars = Catalog.stars((1..13).associate { "simon/w$it" to 2500 - it * 10 })
+        assertEquals((50 downTo 38).map { it / 10.0 }, (1..13).map { stars["simon/w$it"] })
+        // More of them than tenths: neighbours share one, still from 5.0 to 3.8.
+        val many = Catalog.stars((1..340).associate { "simon/w$it" to 3000 - it })
+        assertEquals(5.0, many["simon/w1"])
+        assertEquals(3.8, many["simon/w340"])
+        assertEquals(13, many.values.toSet().size)
+        // The same order on a wider spread gets the same stars.
+        assertEquals(stars.values.toList(), Catalog.stars((1..13).associate { "simon/w$it" to 3000 - it * 90 }).values.toList())
+        assertEquals(mapOf("simon/one" to 5.0), Catalog.stars(mapOf("simon/one" to 1500)))
+        assertEquals(emptyMap<String, Double>(), Catalog.stars(emptyMap()))
     }
 
     @Test fun orderTxtPutsWidgetsFirstAndLast() {

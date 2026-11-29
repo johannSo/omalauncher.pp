@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Home's gestures beyond swiping up and down, their actions, and the accessibility service (ui/GesturesScreen.kt, ui/HomeGestures.kt, GestureAccessibility.kt). -->
+<resources>
+    <string name="gesture_double_tap">çift dokunma</string>
+    <string name="gesture_two_finger_up">iki parmakla yukarı</string>
+    <string name="gesture_two_finger_down">iki parmakla aşağı</string>
+    <string name="gesture_pinch_in">içe kıstırma</string>
+    <string name="gesture_pinch_out">dışa açma</string>
+    <!-- Home's error banner, while the panel a gesture opens doesn't compile; %1$s is the gesture (pinch in). -->
+    <string name="gesture_opens_nothing">%1$s hiçbir şey açmıyor</string>
+
+    <string name="gesture_action_drawer">uygulama çekmecesi</string>
+    <string name="gesture_action_quick_settings">hızlı ayarlar</string>
+    <string name="gesture_action_pages">sayfalar</string>
+    <string name="gesture_action_lock">ekranı kilitle</string>
+    <string name="gesture_action_recents">son uygulamalar</string>
+    <!-- What a gesture does, in its row; %1$s is the command or the prompt. -->
+    <string name="gesture_action_linux_label">çalıştır: %1$s</string>
+    <string name="gesture_action_terminal_label">terminal: %1$s</string>
+    <string name="gesture_action_agent_label">sor: %1$s</string>
+
+    <string name="gesture_ask_app">bir uygulama…</string>
+    <string name="gesture_ask_linux">bir Linux komutu…</string>
+    <string name="gesture_ask_terminal">terminalde bir komut…</string>
+    <string name="gesture_ask_agent">ajan için bir istem…</string>
+    <!-- %1$s is the gesture (double tap). -->
+    <string name="gesture_linux_title">%1$s için komut</string>
+    <string name="gesture_linux_hint">Linux’ta kendi penceresi olmadan çalışır; başlattığı bir GUI uygulaması her zamanki gibi açılır</string>
+    <string name="gesture_terminal_title">%1$s için terminal komutu</string>
+    <string name="gesture_terminal_hint">komut bitince kapanan kendi terminalinde açılır: açık tutmak için ; exec bash ekle</string>
+    <string name="gesture_agent_title">%1$s için istem</string>
+    <string name="gesture_agent_hint">çubuğun yaptığı gibi varsayılan kodlama ajanına gönderilir</string>
+    <string name="gesture_save">kaydet</string>
+    <string name="gesture_pick_app_title">%1$s için uygulama</string>
+    <string name="gesture_search_apps">uygulama ara</string>
+    <string name="gesture_app_android">android</string>
+    <string name="gesture_app_linux">linux</string>
+    <string name="gesture_no_apps">eşleşen uygulama yok</string>
+    <string name="gesture_hint_more">çift dokunma boş alanda çalışır; iki parmakla kaydırma ve kıstırma ana ekran sayfalarının her yerinde. style.toml da aynısını [gestures] altında alır, ajanlar için de: defaults.toml tüm eylemleri listeler</string>
+
+    <!-- Toasts when a gesture can't do what it's set to. -->
+    <string name="gesture_panel_missing">%1$s çalışan bir panel değil</string>
+    <string name="gesture_app_missing">%1$s yüklü değil</string>
+    <string name="gesture_needs_accessibility">bunun için erişilebilirlik hizmetini aç</string>
+
+    <string name="gesture_accessibility_off">ekranı kilitleme ve son uygulamalar, kapalı olan erişilebilirlik hizmetine ihtiyaç duyar</string>
+    <string name="gesture_accessibility_turn_on">aç</string>
+    <string name="gesture_accessibility_title">erişilebilirlik hizmeti</string>
+    <string name="gesture_accessibility_on">● açık: ekranı kilitleme ve son uygulamalar çalışır</string>
+    <string name="gesture_accessibility_is_off">○ kapalı</string>
+    <string name="gesture_accessibility_what">Android, bir uygulamanın ekranı kilitlemesine ya da son uygulamaları göstermesine yalnızca bir erişilebilirlik hizmeti üzerinden izin verir. OmaLauncher++’ın tam olarak bunu yapan bir hizmeti var: ekranı kilitlemeye ya da son uygulamalara atanmış bir hareket yaptığında, güç tuşu ya da son uygulamalar tuşu gibi Android’den bunu ister.</string>
+    <string name="gesture_accessibility_not">Android’den hiçbir olay istemez; ekranda ne olduğunu ya da ne yazdığını okuyamaz. Android, erişilebilirlik hizmetlerinin ekranını görebileceği ve kontrol edebileceği konusunda uyarır: bu, bir hizmetin isteyebileceği şeydir, bu hizmetin yaptığı değil. Sen açana kadar kapalı kalır ve istediğin zaman oradan kapatabilirsin.</string>
+    <string name="gesture_accessibility_steps">Açmak için erişilebilirlik ayarlarını aç, yüklü uygulamalar arasında OmaLauncher++ hareketleri’ni bul ve aç. Android bunun kısıtlanmış bir ayar olduğunu söylerse uygulama bilgilerini aç, ⋮ simgesine dokun, kısıtlanmış ayarlara izin ver ve tekrar dene.</string>
+    <string name="gesture_accessibility_open">erişilebilirlik ayarlarını aç</string>
+    <string name="gesture_accessibility_app_info">uygulama bilgileri</string>
+    <string name="gesture_accessibility_done">tamam</string>
+    <!-- Android's accessibility settings list the service with these. -->
+    <string name="gesture_accessibility_label">OmaLauncher++ hareketleri</string>
+    <string name="gesture_accessibility_description">Ana ekran hareketlerinin ekranı kilitlemesini ve son uygulamaları göstermesini sağlar, başka hiçbir şey yapmaz. Ekranda hiçbir şey okumaz ve yazdığın hiçbir şeyi görmez.</string>
+</resources>

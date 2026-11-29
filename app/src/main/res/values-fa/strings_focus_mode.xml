@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Focus mode and app timers (focus/): settings › focus, the time's-up screen, the bar's "focus …" and FocusGuard. -->
+<resources>
+    <string name="focus_title">تمرکز</string>
+    <!-- Settings' row: the profile that's on. -->
+    <string name="focus_subtitle_on">روشن: ⁨%1$s⁩</string>
+    <plurals name="focus_timers_count">
+        <item quantity="one">%1$d زمان‌سنج برنامه</item>
+        <item quantity="other">%1$d زمان‌سنج برنامه</item>
+    </plurals>
+
+    <string name="focus_profiles">حالت تمرکز</string>
+    <string name="focus_profiles_hint">تا وقتی یک نمایه روشن است، برنامه‌هایی که کنار می‌گذارد از کشو، جستجو، برنامه‌های اخیر و صفحه اصلی پنهان می‌شوند. در نوار هم می‌توانید focus و نام یک نمایه، یا focus off را تایپ کنید؛ focus work 25m آن را ۲۵ دقیقه روشن نگه می‌دارد.</string>
+    <string name="focus_new_profile">نمایه جدید</string>
+    <string name="focus_create">ساختن</string>
+    <string name="focus_name_taken">نمایه دیگری این نام را دارد، یا واژه‌ای است که نوار برای خودش نگه می‌دارد (off)</string>
+    <string name="focus_turn_on">روشن کردن</string>
+    <string name="focus_turn_off">خاموش کردن</string>
+    <string name="focus_edit">ویرایش</string>
+    <string name="focus_delete">حذف</string>
+    <string name="focus_delete_title">⁨%1$s⁩ حذف شود؟</string>
+    <string name="focus_delete_message">نمایه همراه با برنامه‌ها و زمان‌بندی‌اش حذف می‌شود. برنامه‌های شما همان‌طور که هستند می‌مانند.</string>
+    <string name="focus_until_off">تا خاموش کردن</string>
+    <!-- How long a profile is turned on for: "for 25m". -->
+    <string name="focus_for">به مدت ⁨%1$s⁩</string>
+    <string name="focus_status_off">خاموش</string>
+    <string name="focus_status_on">روشن</string>
+    <string name="focus_status_until">روشن تا ⁨%1$s⁩</string>
+    <string name="focus_status_scheduled">با زمان‌بندی روشن تا ⁨%1$s⁩</string>
+    <plurals name="focus_allows_apps">
+        <item quantity="one">%1$d برنامه را راه می‌دهد</item>
+        <item quantity="other">%1$d برنامه را راه می‌دهد</item>
+    </plurals>
+    <plurals name="focus_blocks_apps">
+        <item quantity="one">%1$d برنامه را پنهان می‌کند</item>
+        <item quantity="other">%1$d برنامه را پنهان می‌کند</item>
+    </plurals>
+
+    <string name="focus_rename">تغییر نام</string>
+    <string name="focus_apps_mode">برنامه‌ها</string>
+    <string name="focus_apps_only">فقط این‌ها</string>
+    <string name="focus_apps_except">همه جز این‌ها</string>
+    <string name="focus_dnd">مزاحم نشوید</string>
+    <string name="focus_yes">روشن</string>
+    <string name="focus_no">خاموش</string>
+    <string name="focus_dnd_needed">اول Android باید اجازه دهد لانچر «مزاحم نشوید» را روشن و خاموش کند.</string>
+    <string name="focus_schedule">زمان‌بندی</string>
+    <string name="focus_schedule_none">هیچ</string>
+    <string name="focus_schedule_weekly">هفتگی</string>
+    <string name="focus_schedule_from">از</string>
+    <string name="focus_schedule_to">تا</string>
+    <string name="focus_schedule_no_days">روزهایی را که روشن شود انتخاب کنید.</string>
+    <string name="focus_apps">برنامه‌ها</string>
+    <string name="focus_search_apps">پیدا کردن برنامه</string>
+    <string name="focus_kind_linux">linux</string>
+    <string name="focus_kind_owl">owl</string>
+    <string name="focus_kind_shortcut">میان‌بر</string>
+
+    <string name="focus_timers">زمان‌سنج‌های برنامه</string>
+    <string name="focus_timers_hint">محدودیت روزانه برای هر برنامه Android. وقتی تمام شود، باز کردن آن برنامه از لانچر اول صفحه «وقت تمام شد» را نشان می‌دهد. با فشار طولانی روی یک برنامه هم به زمان‌سنجش می‌رسید.</string>
+    <string name="focus_add_timer">افزودن زمان‌سنج</string>
+    <string name="focus_pick_app">انتخاب برنامه</string>
+    <string name="focus_limit_title">⁨%1$s⁩ در روز</string>
+    <string name="focus_no_limit">بدون محدودیت</string>
+    <string name="focus_remove">برداشتن</string>
+    <!-- Used today, of the app's limit: "12m of 30m today". -->
+    <string name="focus_timer_used">امروز ⁨%1$s⁩ از ⁨%2$s⁩</string>
+    <string name="focus_usage_needed">زمان‌سنج‌ها زمان صفحه هر برنامه را می‌شمارند که Android فقط با «دسترسی به داده‌های استفاده» در اختیار می‌گذارد.</string>
+    <string name="focus_allow">اجازه</string>
+    <string name="focus_action_timer">زمان‌سنج برنامه</string>
+
+    <string name="focus_outside">بیرون از لانچر</string>
+    <string name="focus_guard_explain">زمان‌سنج‌ها و حالت تمرکز جلوی برنامه‌هایی را می‌گیرند که از OmaLauncher++ باز می‌شوند. برای اینکه هر جا باز شوند جلویشان گرفته شود، از اعلان، برنامه‌ای دیگر یا «اخیر»، «OmaLauncher++ focus» را در تنظیمات دسترس‌پذیری Android روشن کنید. فقط می‌خواند کدام برنامه جلو می‌آید، هرگز آنچه روی صفحه است یا آنچه تایپ می‌کنید را نمی‌خواند، و جلوی تنظیمات، برنامه تلفن و صفحه‌کلید هرگز گرفته نمی‌شود. ممکن است Android اول بخواهد در اطلاعات برنامه لانچر «تنظیمات محدودشده» را مجاز کنید، همان‌طور که برای برنامه‌های بیرون از فروشگاه می‌خواهد. تا خودتان روشنش نکنید خاموش است.</string>
+    <string name="focus_guard_on">روشن</string>
+    <string name="focus_guard_off">خاموش</string>
+    <string name="focus_guard_open">تنظیمات دسترس‌پذیری</string>
+    <string name="focus_file_hint">عامل‌ها می‌توانند همه این‌ها را در ⁨~/.config/omalauncher/focus/focus.toml⁩ ویرایش کنند.</string>
+
+    <string name="focus_guard_label">OmaLauncher++ focus</string>
+    <string name="focus_guard_summary">حالت تمرکز و زمان‌سنج‌های برنامه برای برنامه‌هایی که بیرون از لانچر باز می‌شوند</string>
+    <string name="focus_guard_description">به حالت تمرکز و زمان‌سنج‌های برنامه OmaLauncher++ اجازه می‌دهد جلوی برنامه‌هایی را بگیرند که بیرون از لانچر باز می‌شوند: از اعلان، برنامه‌ای دیگر یا «اخیر». فقط می‌خواند کدام برنامه جلو می‌آید، هرگز آنچه روی صفحه است یا آنچه تایپ می‌کنید را نمی‌خواند، و چیزی از تلفن بیرون نمی‌رود. جلوی تنظیمات، برنامه تلفن و صفحه‌کلید هرگز گرفته نمی‌شود.</string>
+
+    <string name="focus_times_up_title">وقت تمام شد</string>
+    <!-- The app, how long it was used today, its daily limit. -->
+    <string name="focus_times_up_message">⁨%1$s⁩: امروز ⁨%2$s⁩، از ⁨%3$s⁩ در روز</string>
+    <string name="focus_times_up_hint">«در هر حال باز کن» تا آخر امروز کاری به آن ندارد</string>
+    <string name="focus_hidden_title">الان نه</string>
+    <string name="focus_hidden_message">⁨%1$s⁩ در نمایه تمرکز ⁨%2$s⁩ نیست</string>
+    <string name="focus_one_more_minute">۱ دقیقه دیگر</string>
+    <string name="focus_open_anyway">در هر حال باز کن</string>
+    <string name="focus_close">بستن</string>
+    <string name="focus_duration_hours">%1$d ساعت %2$d دقیقه</string>
+    <string name="focus_duration_minutes">%1$d دقیقه</string>
+
+    <string name="focus_toast_on">تمرکز: ⁨%1$s⁩</string>
+    <string name="focus_toast_until">تمرکز: ⁨%1$s⁩ تا ⁨%2$s⁩</string>
+    <string name="focus_toast_off">تمرکز خاموش</string>
+</resources>

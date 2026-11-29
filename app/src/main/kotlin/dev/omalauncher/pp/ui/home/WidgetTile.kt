@@ -44,6 +44,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import dev.omalauncher.pp.widgets.runtime.WidgetInstance
 import dev.omalauncher.pp.ui.BackTitle
 import dev.omalauncher.pp.ui.LauncherStyle
+import dev.omalauncher.pp.ui.LauncherDirection
 import dev.omalauncher.pp.ui.Mono
 import dev.omalauncher.pp.ui.OverlayPanel
 import dev.omalauncher.pp.ui.Palette
@@ -90,6 +91,8 @@ internal fun WidgetTile(
                 LinuxPlaceholder(spec.name, waitsForLinux, onInstallLinux)
             }
         } else if (instance != null && needs.isNotEmpty()) {
+            // What the launcher says on a tile is in its own direction; the widget's nodes below are in theirs.
+            LauncherDirection {
             Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 BasicText(spec.name, style = Mono.copy(color = Palette.muted))
                 BasicText(stringResource(R.string.home_widget_needs, needs.joinToString(", ")), style = Mono)
@@ -104,6 +107,7 @@ internal fun WidgetTile(
                     }
                     null -> TileButton(stringResource(R.string.home_install), Palette.accent, onInstall)
                 }
+            }
             }
         } else if (instance == null) {
             Column(Modifier.padding(12.dp)) {
@@ -135,6 +139,7 @@ private fun LinuxPlaceholder(
     onInstall: () -> Unit,
 ) {
     val stopped = linux == LinuxPhase.Off
+    LauncherDirection {
     Column(Modifier.fillMaxSize().padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
         BasicText(name, style = Mono.copy(color = Palette.muted), maxLines = 1)
         Spacer(Modifier.weight(1f))
@@ -156,6 +161,7 @@ private fun LinuxPlaceholder(
             Palette.accent,
             onInstall,
         )
+    }
     }
 }
 

@@ -171,6 +171,8 @@ internal class AppHandlers(
     val shortcuts: (AndroidApp) -> ShortcutMenu,
     /** Opens the default agent on an owl app's file. */
     val edit: (WidgetSpec) -> Unit,
+    /** Opens Voice on an owl app's file, to say what to change. */
+    val voice: (WidgetSpec) -> Unit,
     /** Shares an owl app as a link or QR code, as a widget is shared. */
     val share: (WidgetSpec) -> Unit,
     /** Removes an owl app's file, and its icon from home. */
@@ -218,16 +220,17 @@ internal fun profileWord(
     }
 
 /**
- * The long-press menu's entries, as the words `appAction(word, key)` takes: pin to home, for owl apps editing,
- * sharing and removing, for Android apps their widgets, info and uninstall, and for shortcuts removing them; and
- * renaming and hiding any of them (unhiding, for a hidden one found by its name). The private space's apps can't go
- * on home, which shows while it's locked too, and keep their names and the space's own hiding.
+ * The long-press menu's entries, as the words `appAction(word, key)` takes: pin to home, for owl apps editing (with
+ * an agent in a terminal, or by [voice] while Voice can talk), sharing and removing, for Android apps their widgets,
+ * info and uninstall, and for shortcuts removing them; and renaming and hiding any of them (unhiding, for a hidden one
+ * found by its name). The private space's apps can't go on home, which shows while it's locked too, and keep their
+ * names and the space's own hiding.
  */
-internal fun AppHit.actionWords(): List<String> {
+internal fun AppHit.actionWords(voice: Boolean = true): List<String> {
     val tweaks = if (privateSpace) emptyList() else listOf("rename", if (hidden) "unhide" else "hide")
     return when (this) {
         is AppHit.Linux -> listOf("pin") + tweaks
-        is AppHit.Owl -> listOf("pin", "edit", "share") + tweaks + "remove"
+        is AppHit.Owl -> listOfNotNull("pin", "edit", if (voice) "voice" else null, "share") + tweaks + "remove"
         is AppHit.Android -> listOfNotNull(if (app.privateSpace) null else "pin", if (widgets) "widgets" else null) + tweaks + listOfNotNull("info", if (app.privateSpace) null else "timer", if (app.system) null else "uninstall")
         is AppHit.Shortcut -> listOfNotNull(if (shortcut.privateSpace) null else "pin") + tweaks + "remove"
     }
@@ -252,6 +255,7 @@ internal fun AppHit.act(
                 else -> {}
             }
         "edit" -> (this as? AppHit.Owl)?.let { handlers.edit(it.spec) }
+        "voice" -> (this as? AppHit.Owl)?.let { handlers.voice(it.spec) }
         "share" -> (this as? AppHit.Owl)?.let { handlers.share(it.spec) }
         "rename" -> handlers.rename(this)
         "hide", "unhide" -> handlers.hide(this, word == "hide")

@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings › linux › snapshots: snapshots of the Linux system to roll back to. -->
+<resources>
+    <string name="snapshots_title">snapshot</string>
+    <string name="snapshots_row_none">ancora nessuno · annulla un aggiornamento che ha rotto qualcosa</string>
+    <plurals name="snapshots_row">
+        <item quantity="one">%d snapshot a cui tornare</item>
+        <item quantity="many">%d snapshot a cui tornare</item>
+        <item quantity="other">%d snapshot a cui tornare</item>
+    </plurals>
+    <string name="snapshots_body">Uno snapshot conserva il sistema Linux così com’è: i suoi pacchetti e tutto ciò che c’è in /etc, /usr, /var e /opt. Ripristinarne uno annulla un aggiornamento che ha rotto qualcosa. /root e /home, i tuoi file, restano come sono, a meno che tu non scelga diversamente. Gli snapshot condividono ciò che non è cambiato tra l’uno e l’altro, quindi uno fatto dopo un aggiornamento occupa solo lo spazio di ciò che è cambiato.</string>
+    <string name="snapshots_storage">%1$s liberi · gli snapshot usano %2$s</string>
+    <string name="snapshots_take">crea snapshot</string>
+    <string name="snapshots_low_space">spazio quasi esaurito: lo snapshot prima di un aggiornamento viene saltato se non c’è posto</string>
+    <string name="snapshots_list">snapshot</string>
+    <string name="snapshots_none">ancora nessuno</string>
+    <string name="snapshots_options">opzioni</string>
+    <string name="snapshots_option_before_update">prima degli aggiornamenti</string>
+    <string name="snapshots_option_on">snapshot</string>
+    <string name="snapshots_option_off">niente</string>
+    <string name="snapshots_option_keep">conserva</string>
+    <string name="snapshots_option_keep_hint">i più recenti; lo snapshot successivo elimina quelli più vecchi</string>
+    <string name="snapshots_option_home">/root, /home</string>
+    <string name="snapshots_option_home_in">negli snapshot</string>
+    <string name="snapshots_option_home_out">esclusi</string>
+    <string name="snapshots_reason_update">prima di un aggiornamento</string>
+    <string name="snapshots_reason_manual">creato a mano</string>
+    <!-- Why it was taken, what deleting it frees, how big the system it holds is. -->
+    <string name="snapshots_details">%1$s · %2$s propri · sistema di %3$s</string>
+    <string name="snapshots_restore">ripristina</string>
+    <string name="snapshots_delete">elimina</string>
+    <string name="snapshots_restore_ask">riportare Linux a questo snapshot?</string>
+    <string name="snapshots_restore_body">Linux si spegne, torna com’era allora e si riavvia: anche i pacchetti installati o aggiornati da allora tornano indietro. /root e /home restano come sono.</string>
+    <string name="snapshots_restore_body_home">Linux si spegne, torna com’era allora e si riavvia: anche i pacchetti installati o aggiornati da allora tornano indietro, e così /root e /home. I file cambiati lì da allora vanno persi.</string>
+    <string name="snapshots_restore_home">/root, /home</string>
+    <string name="snapshots_restore_home_keep">conserva</string>
+    <string name="snapshots_restore_home_back">riporta indietro</string>
+    <string name="snapshots_delete_ask">eliminare questo snapshot?</string>
+    <string name="snapshots_job_taking">creazione di uno snapshot</string>
+    <string name="snapshots_job_restoring">ripristino di uno snapshot</string>
+    <string name="snapshots_step_scanning">lettura del sistema…</string>
+    <string name="snapshots_step_storing">%1$s di %2$s salvati</string>
+    <string name="snapshots_step_saving">salvataggio…</string>
+    <string name="snapshots_step_unpacking">%1$d di %2$d file</string>
+    <string name="snapshots_step_swapping">messa in posizione…</string>
+    <string name="snapshots_no_room">nessuno snapshot: servono %1$s liberi, e ce ne sono %2$s</string>
+    <string name="snapshots_no_room_restore">spazio insufficiente per il ripristino: servono %1$s liberi, e ce ne sono %2$s</string>
+    <string name="snapshots_ran_out">lo spazio stava finendo, quindi lo snapshot si è interrotto</string>
+    <string name="snapshots_gone">questo snapshot non c’è più</string>
+    <string name="snapshots_damaged">un file dello snapshot è danneggiato (%1$s); non è stato cambiato niente</string>
+</resources>

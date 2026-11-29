@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Coding agents reporting to Android (AgentStatus.kt): their notifications, and the switch in settings › agents. -->
+<resources>
+    <string name="agent_status_channel">Kodlama ajanları</string>
+    <string name="agent_status_channel_description">Terminaldeki her kodlama ajanının ne yaptığı: bitti, seni bekliyor ya da izin istiyor</string>
+    <!-- A notification's title: the agent, then the folder it works in. -->
+    <string name="agent_status_title">%1$s · %2$s</string>
+    <!-- A notification's text: the status, then what it's about (the prompt, the tool, the last message). -->
+    <string name="agent_status_line">%1$s · %2$s</string>
+    <string name="agent_status_running">Çalışıyor</string>
+    <string name="agent_status_input">Seni bekliyor</string>
+    <string name="agent_status_permission">İzin istiyor</string>
+    <string name="agent_status_permission_terminal">Terminalde izin istiyor</string>
+    <string name="agent_status_done">Bitti</string>
+    <string name="agent_status_allow">İzin ver</string>
+    <string name="agent_status_deny">Reddet</string>
+    <string name="agent_status_setting">bildirimler</string>
+    <string name="agent_status_setting_description">Terminaldeki her oturum, bittiğinde ya da seni beklediğinde bir bildirim alır; izin isteklerine oradan yanıt verebilirsin. Nasıl ses çıkaracaklarını bildirim ayarların belirler.</string>
+    <string name="agent_status_on">açık</string>
+    <string name="agent_status_off">kapalı</string>
+</resources>

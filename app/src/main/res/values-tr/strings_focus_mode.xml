@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Focus mode and app timers (focus/): settings › focus, the time's-up screen, the bar's "focus …" and FocusGuard. -->
+<resources>
+    <string name="focus_title">odak</string>
+    <!-- Settings' row: the profile that's on. -->
+    <string name="focus_subtitle_on">açık: %1$s</string>
+    <plurals name="focus_timers_count">
+        <item quantity="one">%1$d uygulama zamanlayıcısı</item>
+        <item quantity="other">%1$d uygulama zamanlayıcısı</item>
+    </plurals>
+
+    <string name="focus_profiles">odak modu</string>
+    <string name="focus_profiles_hint">Bir profil açıkken, dışarıda bıraktığı uygulamalar çekmeceden, aramadan, son uygulamalardan ve ana ekrandan gizlenir. Çubuğa da focus ve bir profilin adını ya da focus off yazabilirsin; focus work 25m onu 25 dakika açık tutar.</string>
+    <string name="focus_new_profile">yeni profil</string>
+    <string name="focus_create">oluştur</string>
+    <string name="focus_name_taken">başka bir profil bu adı taşıyor ya da bu, çubuğun kendine ayırdığı bir kelime (off)</string>
+    <string name="focus_turn_on">aç</string>
+    <string name="focus_turn_off">kapat</string>
+    <string name="focus_edit">düzenle</string>
+    <string name="focus_delete">sil</string>
+    <string name="focus_delete_title">%1$s silinsin mi?</string>
+    <string name="focus_delete_message">Profil, uygulamaları ve zamanlamasıyla birlikte silinir. Uygulamaların olduğu gibi kalır.</string>
+    <string name="focus_until_off">kapatılana kadar</string>
+    <!-- How long a profile is turned on for: "for 25m". -->
+    <string name="focus_for">%1$s boyunca</string>
+    <string name="focus_status_off">kapalı</string>
+    <string name="focus_status_on">açık</string>
+    <string name="focus_status_until">%1$s saatine kadar açık</string>
+    <string name="focus_status_scheduled">zamanlamasıyla %1$s saatine kadar açık</string>
+    <plurals name="focus_allows_apps">
+        <item quantity="one">%1$d uygulamaya izin verir</item>
+        <item quantity="other">%1$d uygulamaya izin verir</item>
+    </plurals>
+    <plurals name="focus_blocks_apps">
+        <item quantity="one">%1$d uygulamayı gizler</item>
+        <item quantity="other">%1$d uygulamayı gizler</item>
+    </plurals>
+
+    <string name="focus_rename">yeniden adlandır</string>
+    <string name="focus_apps_mode">uygulamalar</string>
+    <string name="focus_apps_only">yalnızca bunlar</string>
+    <string name="focus_apps_except">bunlar dışında hepsi</string>
+    <string name="focus_dnd">rahatsız etmeyin</string>
+    <string name="focus_yes">açık</string>
+    <string name="focus_no">kapalı</string>
+    <string name="focus_dnd_needed">Önce Android’in, başlatıcının Rahatsız Etmeyin’i açıp kapatmasına izin vermesi gerekir.</string>
+    <string name="focus_schedule">zamanlama</string>
+    <string name="focus_schedule_none">yok</string>
+    <string name="focus_schedule_weekly">haftalık</string>
+    <string name="focus_schedule_from">başlangıç</string>
+    <string name="focus_schedule_to">bitiş</string>
+    <string name="focus_schedule_no_days">Açılacağı günleri seç.</string>
+    <string name="focus_apps">uygulamalar</string>
+    <string name="focus_search_apps">uygulama bul</string>
+    <string name="focus_kind_linux">linux</string>
+    <string name="focus_kind_owl">owl</string>
+    <string name="focus_kind_shortcut">kısayol</string>
+
+    <string name="focus_timers">uygulama zamanlayıcıları</string>
+    <string name="focus_timers_hint">Her Android uygulaması için günlük bir sınır. Sınır dolunca, uygulamayı başlatıcıdan açmak önce bir süre doldu ekranı gösterir. Zamanlayıcısı için bir uygulamaya uzun da basabilirsin.</string>
+    <string name="focus_add_timer">zamanlayıcı ekle</string>
+    <string name="focus_pick_app">uygulama seç</string>
+    <string name="focus_limit_title">günde %1$s</string>
+    <string name="focus_no_limit">sınır yok</string>
+    <string name="focus_remove">kaldır</string>
+    <!-- Used today, of the app's limit: "12m of 30m today". -->
+    <string name="focus_timer_used">bugün %1$s / %2$s</string>
+    <string name="focus_usage_needed">Zamanlayıcılar her uygulamanın ekran süresini sayar; Android bunu yalnızca kullanım erişimiyle paylaşır.</string>
+    <string name="focus_allow">izin ver</string>
+    <string name="focus_action_timer">uygulama zamanlayıcısı</string>
+
+    <string name="focus_outside">başlatıcının dışında</string>
+    <string name="focus_guard_explain">Zamanlayıcılar ve odak modu, OmaLauncher++’tan açılan uygulamaları durdurur. Nereden açılırsa açılsın (bir bildirimden, başka bir uygulamadan ya da Son uygulamalar’dan) durdurmak için Android’in erişilebilirlik ayarlarında OmaLauncher++ odak’ı aç. Yalnızca hangi uygulamanın öne geldiğini okur, ekranda ne olduğunu ya da ne yazdığını asla okumaz; Ayarlar, telefon uygulaması ve klavye asla durdurulmaz. Android, mağaza dışından gelen uygulamalarda yaptığı gibi, önce başlatıcının uygulama bilgilerinde kısıtlanmış ayarlara izin vermeni isteyebilir. Sen açmadıkça kapalıdır.</string>
+    <string name="focus_guard_on">açık</string>
+    <string name="focus_guard_off">kapalı</string>
+    <string name="focus_guard_open">erişilebilirlik ayarları</string>
+    <string name="focus_file_hint">Ajanlar bunların hepsini ~/.config/omalauncher/focus/focus.toml içinde düzenleyebilir.</string>
+
+    <string name="focus_guard_label">OmaLauncher++ odak</string>
+    <string name="focus_guard_summary">Başlatıcının dışında açılan uygulamalar için odak modu ve uygulama zamanlayıcıları</string>
+    <string name="focus_guard_description">OmaLauncher++’ın odak modunun ve uygulama zamanlayıcılarının, başlatıcının dışında (bir bildirimden, başka bir uygulamadan ya da Son uygulamalar’dan) açılan uygulamaları durdurmasını sağlar. Yalnızca hangi uygulamanın öne geldiğini okur, ekranda ne olduğunu ya da ne yazdığını asla okumaz ve hiçbir şey telefondan çıkmaz. Ayarlar, telefon uygulaması ve klavye asla durdurulmaz.</string>
+
+    <string name="focus_times_up_title">süre doldu</string>
+    <!-- The app, how long it was used today, its daily limit. -->
+    <string name="focus_times_up_message">%1$s: bugün %2$s, günlük sınır %3$s</string>
+    <string name="focus_times_up_hint">yine de aç, bugünün geri kalanında ona dokunmaz</string>
+    <string name="focus_hidden_title">şimdi değil</string>
+    <string name="focus_hidden_message">%1$s, %2$s odak profilinde yok</string>
+    <string name="focus_one_more_minute">1 dakika daha</string>
+    <string name="focus_open_anyway">yine de aç</string>
+    <string name="focus_close">kapat</string>
+    <string name="focus_duration_hours">%1$d sa %2$d dk</string>
+    <string name="focus_duration_minutes">%1$d dk</string>
+
+    <string name="focus_toast_on">odak: %1$s</string>
+    <string name="focus_toast_until">odak: %1$s, %2$s saatine kadar</string>
+    <string name="focus_toast_off">odak kapalı</string>
+</resources>

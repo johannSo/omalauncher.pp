@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Focus mode and app timers (focus/): settings › focus, the time's-up screen, the bar's "focus …" and FocusGuard. -->
+<resources>
+    <string name="focus_title">tập trung</string>
+    <!-- Settings' row: the profile that's on. -->
+    <string name="focus_subtitle_on">bật: %1$s</string>
+    <plurals name="focus_timers_count">
+        <item quantity="other">%1$d hẹn giờ ứng dụng</item>
+    </plurals>
+
+    <string name="focus_profiles">chế độ tập trung</string>
+    <string name="focus_profiles_hint">Khi một hồ sơ đang bật, các ứng dụng nằm ngoài hồ sơ sẽ bị ẩn khỏi danh sách ứng dụng, tìm kiếm, ứng dụng gần đây và màn hình chính. Bạn cũng có thể gõ focus và tên một hồ sơ, hoặc focus off, vào thanh nhập; focus work 25m giữ hồ sơ bật trong 25 phút.</string>
+    <string name="focus_new_profile">hồ sơ mới</string>
+    <string name="focus_create">tạo</string>
+    <string name="focus_name_taken">đã có hồ sơ khác mang tên này, hoặc đó là từ mà thanh nhập dành riêng (off)</string>
+    <string name="focus_turn_on">bật</string>
+    <string name="focus_turn_off">tắt</string>
+    <string name="focus_edit">chỉnh sửa</string>
+    <string name="focus_delete">xóa</string>
+    <string name="focus_delete_title">xóa %1$s?</string>
+    <string name="focus_delete_message">Hồ sơ sẽ bị xóa, cùng với danh sách ứng dụng và lịch của nó. Các ứng dụng của bạn vẫn giữ nguyên.</string>
+    <string name="focus_until_off">cho đến khi tắt</string>
+    <!-- How long a profile is turned on for: "for 25m". -->
+    <string name="focus_for">trong %1$s</string>
+    <string name="focus_status_off">tắt</string>
+    <string name="focus_status_on">bật</string>
+    <string name="focus_status_until">bật đến %1$s</string>
+    <string name="focus_status_scheduled">bật theo lịch đến %1$s</string>
+    <plurals name="focus_allows_apps">
+        <item quantity="other">cho phép %1$d ứng dụng</item>
+    </plurals>
+    <plurals name="focus_blocks_apps">
+        <item quantity="other">ẩn %1$d ứng dụng</item>
+    </plurals>
+
+    <string name="focus_rename">đổi tên</string>
+    <string name="focus_apps_mode">ứng dụng</string>
+    <string name="focus_apps_only">chỉ những ứng dụng này</string>
+    <string name="focus_apps_except">tất cả trừ những ứng dụng này</string>
+    <string name="focus_dnd">không làm phiền</string>
+    <string name="focus_yes">bật</string>
+    <string name="focus_no">tắt</string>
+    <string name="focus_dnd_needed">Android phải cho phép launcher bật/tắt Không làm phiền trước.</string>
+    <string name="focus_schedule">lịch</string>
+    <string name="focus_schedule_none">không có</string>
+    <string name="focus_schedule_weekly">hằng tuần</string>
+    <string name="focus_schedule_from">từ</string>
+    <string name="focus_schedule_to">đến</string>
+    <string name="focus_schedule_no_days">Chọn những ngày hồ sơ tự bật.</string>
+    <string name="focus_apps">ứng dụng</string>
+    <string name="focus_search_apps">tìm ứng dụng</string>
+    <string name="focus_kind_linux">linux</string>
+    <string name="focus_kind_owl">owl</string>
+    <string name="focus_kind_shortcut">lối tắt</string>
+
+    <string name="focus_timers">hẹn giờ ứng dụng</string>
+    <string name="focus_timers_hint">Giới hạn hằng ngày cho từng ứng dụng Android. Khi đã dùng hết, mở ứng dụng từ launcher sẽ hiện màn hình hết giờ trước. Bạn cũng có thể nhấn giữ một ứng dụng để đặt hẹn giờ.</string>
+    <string name="focus_add_timer">thêm hẹn giờ</string>
+    <string name="focus_pick_app">chọn ứng dụng</string>
+    <string name="focus_limit_title">%1$s mỗi ngày</string>
+    <string name="focus_no_limit">không giới hạn</string>
+    <string name="focus_remove">gỡ</string>
+    <!-- Used today, of the app's limit: "12m of 30m today". -->
+    <string name="focus_timer_used">hôm nay %1$s / %2$s</string>
+    <string name="focus_usage_needed">Hẹn giờ đếm thời gian sử dụng màn hình của từng ứng dụng, thông tin mà Android chỉ chia sẻ khi có quyền truy cập dữ liệu sử dụng.</string>
+    <string name="focus_allow">cho phép</string>
+    <string name="focus_action_timer">hẹn giờ ứng dụng</string>
+
+    <string name="focus_outside">ngoài launcher</string>
+    <string name="focus_guard_explain">Hẹn giờ và chế độ tập trung chặn các ứng dụng được mở từ OmaLauncher++. Để chặn chúng ở bất kỳ đâu chúng được mở, từ thông báo, ứng dụng khác hay Gần đây, hãy bật OmaLauncher++ focus trong cài đặt hỗ trợ tiếp cận của Android. Nó chỉ đọc ứng dụng nào đang ở phía trước, không bao giờ đọc nội dung trên màn hình hay những gì bạn gõ, và Cài đặt, ứng dụng điện thoại và bàn phím không bao giờ bị chặn. Android có thể yêu cầu bạn cho phép cài đặt bị hạn chế trong thông tin ứng dụng của launcher trước, như với các ứng dụng không đến từ cửa hàng. Tính năng này tắt trừ khi bạn bật nó.</string>
+    <string name="focus_guard_on">bật</string>
+    <string name="focus_guard_off">tắt</string>
+    <string name="focus_guard_open">cài đặt hỗ trợ tiếp cận</string>
+    <string name="focus_file_hint">Tác nhân có thể chỉnh sửa tất cả những điều này trong ~/.config/omalauncher/focus/focus.toml.</string>
+
+    <string name="focus_guard_label">OmaLauncher++ focus</string>
+    <string name="focus_guard_summary">Chế độ tập trung và hẹn giờ ứng dụng cho các ứng dụng mở bên ngoài launcher</string>
+    <string name="focus_guard_description">Cho phép chế độ tập trung và hẹn giờ ứng dụng của OmaLauncher++ chặn các ứng dụng mở bên ngoài launcher: từ thông báo, ứng dụng khác hay Gần đây. Nó chỉ đọc ứng dụng nào đang ở phía trước, không bao giờ đọc nội dung trên màn hình hay những gì bạn gõ, và không có gì rời khỏi điện thoại. Cài đặt, ứng dụng điện thoại và bàn phím không bao giờ bị chặn.</string>
+
+    <string name="focus_times_up_title">hết giờ</string>
+    <!-- The app, how long it was used today, its daily limit. -->
+    <string name="focus_times_up_message">%1$s: hôm nay %2$s, giới hạn %3$s mỗi ngày</string>
+    <string name="focus_times_up_hint">vẫn mở sẽ không chặn ứng dụng này trong phần còn lại của hôm nay</string>
+    <string name="focus_hidden_title">không phải lúc này</string>
+    <string name="focus_hidden_message">%1$s không có trong hồ sơ tập trung %2$s</string>
+    <string name="focus_one_more_minute">thêm 1 phút</string>
+    <string name="focus_open_anyway">vẫn mở</string>
+    <string name="focus_close">đóng</string>
+    <string name="focus_duration_hours">%1$d giờ %2$d phút</string>
+    <string name="focus_duration_minutes">%1$d phút</string>
+
+    <string name="focus_toast_on">tập trung: %1$s</string>
+    <string name="focus_toast_until">tập trung: %1$s đến %2$s</string>
+    <string name="focus_toast_off">đã tắt tập trung</string>
+</resources>

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Hiding and renaming apps (AppTweakStore, ui/HiddenAppsScreen.kt): settings › hidden apps, and the apps' long-press menus. -->
+<resources>
+    <!-- Long-press menu entries of an app in the drawer, the recent apps and on home. -->
+    <string name="app_tweaks_rename">yeniden adlandır</string>
+    <string name="app_tweaks_hide">gizle</string>
+    <string name="app_tweaks_unhide">göster</string>
+
+    <string name="app_tweaks_settings">gizli uygulamalar</string>
+    <plurals name="app_tweaks_settings_subtitle">
+        <item quantity="one">%1$d gizli · uygulamaları gizle ve yeniden adlandır</item>
+        <item quantity="other">%1$d gizli · uygulamaları gizle ve yeniden adlandır</item>
+    </plurals>
+    <string name="app_tweaks_settings_none">uygulamaları gizle ve yeniden adlandır</string>
+
+    <string name="app_tweaks_title">gizli uygulamalar</string>
+    <string name="app_tweaks_search">uygulama ara</string>
+    <string name="app_tweaks_intro">Gizli uygulamalar çekmecede, son uygulamalarda ve çubuğun aramasında görünmez; ana ekrandaki bir uygulama orada kalır. Yeniden adlandırılan bir uygulama her yerde yeni adıyla görünür. Ajanlar ikisini de ~/.config/omalauncher/apps/apps.toml içinde değiştirebilir.</string>
+    <!-- Whether typing a hidden app's whole name in the bar still finds it. -->
+    <string name="app_tweaks_find_hidden">gizlileri tam adıyla bul</string>
+    <string name="app_tweaks_on">açık</string>
+    <string name="app_tweaks_off">kapalı</string>
+    <string name="app_tweaks_hidden_section">gizli</string>
+    <string name="app_tweaks_shown_section">görünür</string>
+    <string name="app_tweaks_show">göster</string>
+    <string name="app_tweaks_none">eşleşen uygulama yok</string>
+    <!-- Under a renamed app's name: the name it has of its own. -->
+    <string name="app_tweaks_own_name">eski adı: %1$s</string>
+    <string name="app_tweaks_kind_linux">linux</string>
+    <string name="app_tweaks_kind_owl">owl uygulaması</string>
+    <string name="app_tweaks_kind_shortcut">kısayol</string>
+    <string name="app_tweaks_kind_work">iş</string>
+    <string name="app_tweaks_kind_clone">klon</string>
+
+    <!-- %1$s is the app's own name. -->
+    <string name="app_tweaks_rename_title">%1$s adını değiştir</string>
+    <string name="app_tweaks_rename_hint">her yerde kullanılır: ana ekran, çekmece, son uygulamalar ve arama</string>
+    <string name="app_tweaks_rename_confirm">yeniden adlandır</string>
+    <string name="app_tweaks_rename_reset">kendi adı</string>
+</resources>

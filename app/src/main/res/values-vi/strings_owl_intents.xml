@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- settings › values from other apps (ui/OtherAppsRow.kt, widgets/ExternalValues.kt). -->
+<resources>
+    <string name="owl_intents_setting">giá trị từ ứng dụng khác</string>
+    <string name="owl_intents_setting_off">tắt: không ứng dụng nào đặt được nội dung tiện ích hiển thị</string>
+    <string name="owl_intents_setting_on">bật: tasker và ứng dụng khác có thể đặt giá trị cho tiện ích nhận giá trị</string>
+    <string name="owl_intents_allow">cho phép</string>
+    <string name="owl_intents_deny">tắt</string>
+</resources>

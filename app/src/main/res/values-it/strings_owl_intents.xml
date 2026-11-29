@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- settings › values from other apps (ui/OtherAppsRow.kt, widgets/ExternalValues.kt). -->
+<resources>
+    <string name="owl_intents_setting">valori da altre app</string>
+    <string name="owl_intents_setting_off">no: nessuna app può impostare cosa mostrano i widget</string>
+    <string name="owl_intents_setting_on">sì: tasker e altre app possono impostare valori nei widget che li accettano</string>
+    <string name="owl_intents_allow">consenti</string>
+    <string name="owl_intents_deny">no</string>
+</resources>

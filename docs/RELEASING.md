@@ -51,12 +51,19 @@ fastlane needs the Play service-account key at `fastlane/play-store-key.json`
 
 ```sh
 ./scripts/fetch-proot.sh                  # jniLibs aren't in git; a release build fails without them
+./scripts/fetch-ghostty-vt.sh             # omaterminal's engine; without it the build has foot only
 bundle exec fastlane android metadata     # listing text and images only
 bundle exec fastlane android internal     # build + upload to internal testing
 bundle exec fastlane android promote      # internal -> production
 bundle exec fastlane android deploy       # build + upload straight to production
 git tag v<versionName> && git push origin v<versionName>
 ```
+
+Before `deploy` or `promote`, run `scripts/release-smoke.sh <adb serial>` with the release APK
+(`./gradlew :app:assembleFossRelease`) on a phone or emulator whose install has Linux, a coding
+agent and settings changed from their defaults. It cold-starts the build many times in several
+languages and fails on a crash. A debug build is not enough: 1.9.0's startup crash only showed
+in a release build with Linux and an agent, in a language Parakeet knows.
 
 In Omalauncher's repo the tag starts its `.github/workflows/release.yml` (not
 kept in OmaLauncher++): it runs the tests, builds the

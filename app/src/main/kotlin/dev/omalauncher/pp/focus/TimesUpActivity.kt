@@ -39,8 +39,7 @@ import dev.omalauncher.pp.ui.holdsKeys
  * opened elsewhere; its own task, out of Recents, gone once left.
  */
 class TimesUpActivity : InstantActivity() {
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
+    override fun create(savedInstanceState: Bundle?) {
         val focus = runtime.focus
         // Started again after the process went: the launch it stood for is gone too.
         val stop = focus.stopOf(intent.getIntExtra(EXTRA_TOKEN, -1)) ?: return finish()

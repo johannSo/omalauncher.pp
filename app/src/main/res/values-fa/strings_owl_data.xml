@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Toast as the app's settings open after a widget's permission("location") was refused twice, when Android won't ask again. -->
+    <string name="owl_data_allow_location">برای نشان دادن جایی که هستید، مکان را در بخش مجوزها مجاز کنید</string>
+    <!-- Toast as the app's settings open after a widget's permission("steps") was refused twice, when Android won't ask again. -->
+    <string name="owl_data_allow_steps">برای شمردن قدم‌هایتان، فعالیت بدنی را در بخش مجوزها مجاز کنید</string>
+</resources>

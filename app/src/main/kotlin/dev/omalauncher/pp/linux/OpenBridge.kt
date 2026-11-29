@@ -4,6 +4,7 @@ import android.content.Context
 import android.system.Os
 import android.util.Log
 import dev.omalauncher.pp.mcp.McpBridge
+import dev.omalauncher.pp.LogText
 import dev.omalauncher.pp.system.openUrl
 import dev.omalauncher.pp.upgrade.Managed
 import dev.omalauncher.pp.upgrade.Policy
@@ -65,10 +66,10 @@ class OpenBridge(
         }
         if (url.startsWith(McpBridge.PREFIX)) return onMcp(proot.guestFile(url.removePrefix(McpBridge.PREFIX)) ?: return)
         if (!url.startsWith("http://") && !url.startsWith("https://")) {
-            Log.i(TAG, "ignoring non-URL $url")
+            Log.i(TAG, "ignoring non-URL ${LogText.url(url)}")
             return
         }
-        if (!context.openUrl(url)) Log.w(TAG, "no browser for $url")
+        if (!context.openUrl(url)) Log.w(TAG, "no browser for ${LogText.url(url)}")
     }
 
     /** The shims; /usr/local/bin precedes /usr/bin, so xdg-open wins over xdg-utils if that's installed. */

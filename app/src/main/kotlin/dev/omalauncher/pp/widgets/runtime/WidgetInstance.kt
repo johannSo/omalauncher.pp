@@ -62,6 +62,7 @@ import dev.omalauncher.pp.widgets.lang.bool
 import dev.omalauncher.pp.widgets.lang.num
 import dev.omalauncher.pp.widgets.lang.ASKS
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -246,6 +247,8 @@ class WidgetInstance(
     private val foreground: () -> Boolean = { false },
     /** What other apps set for this file, for a `source x = external`; see ExternalValues. */
     private val external: Flow<Value> = emptyFlow(),
+    /** Takes back an error [onError] reported, once what it said no longer holds. */
+    private val onRetract: (String) -> Unit = {},
 ) : Host {
     override val budget = Budget()
     val root = Env.root(this)
@@ -258,7 +261,7 @@ class WidgetInstance(
     /** The latest time a read got while the clock was parked. */
     @Volatile private var parkedTime = 0.0
     private val cells = arrayOfNulls<State<Value>>(program.globals.size)
-    private val images = WidgetImages(program, services, ::report)
+    private val images = WidgetImages(program, services, ::report, ::retract)
     private val fonts = WidgetFonts(program, services, ::report)
 
     /** Where the sources run; set by [start]. */
@@ -352,8 +355,20 @@ class WidgetInstance(
         }.onFailure { report("couldn't keep the secrets: ${it.message}") }
     }
 
+    /**
+     * Takes in persisted values written to its file from elsewhere (a linked computer's, see ComputerLink) while it
+     * runs: as at start, and not written back. Main thread.
+     */
+    fun reloadPersisted() = restore()
+
     private fun restore() {
-        val file = savedFile?.takeIf { persisted.isNotEmpty() && it.exists() } ?: return
+        val file = savedFile?.takeIf { persisted.isNotEmpty() && it.exists() }
+        if (file == null) {
+            // Nothing saved yet: the starting values aren't written until one changes. Written at once, with the time,
+            // they'd be the newest save of a widget a linked computer had just sent with its values, and win over them.
+            if (persisted.isNotEmpty()) lastSaved = persisted.map { read(it) }
+            return
+        }
         val text = runCatching { file.readText() }.getOrNull() ?: return
         for ((i, v) in PersistedValues.decode(program, text, System.currentTimeMillis() / 1000.0)) write(i, v)
         lastSaved = persisted.map { read(it) }
@@ -363,9 +378,11 @@ class WidgetInstance(
     @Synchronized
     private fun save(values: List<Value>) {
         val file = savedFile ?: return
-        if (values == lastSaved) return
-        val text = PersistedValues.encode(program, values, System.currentTimeMillis() / 1000)
+        // All inside: a list of lists thousands deep overflows the stack when compared or written as JSON, and the
+        // first save runs as each widget starts.
         runCatching {
+            if (values == lastSaved) return
+            val text = PersistedValues.encode(program, values, System.currentTimeMillis() / 1000)
             writeAtomically(file, text.toByteArray())
             lastSaved = values
         }.onFailure { report("couldn't save persisted values: ${it.message}") }
@@ -546,6 +563,9 @@ class WidgetInstance(
         slot: Int,
     ) = services.shortcuts(key) { list -> write(slot, list) }
 
+    /** How many `x = post(...)` have been sent into each state, by slot. */
+    private val posts = java.util.concurrent.ConcurrentHashMap<Int, Int>()
+
     override fun post(
         url: String,
         body: Value,
@@ -559,12 +579,14 @@ class WidgetInstance(
         val bytes = (json ?: if (body == Null) "" else body.toString()).toByteArray()
         val sent = if (json != null && headers.keys.none { it.equals("Content-Type", true) }) headers + ("Content-Type" to "application/json") else headers
         val scope = scope ?: return
+        // Into a state, the last one sent wins: an earlier one that answers later doesn't overwrite its answer.
+        val n = slot?.let { posts.merge(it, 1, Int::plus) }
         scope.launch {
             val r = services.http(url, sent, POST_TIMEOUT_S, bytes, method, pin)
             val ok = r.code in 200..299
             // `x = post(...)` gets the answer and handles it (a sign-in polled while pending is a 400 each time).
             if (!ok && slot == null) report("post: ${httpFailure(r)}")
-            if (slot != null) {
+            if (slot != null && posts[slot] == n) {
                 // err says why it failed, as a source's status does: offline, refused, a redirect not followed.
                 write(slot, Obj(mapOf("code" to Num(r.code.toDouble()), "ok" to if (ok) TRUE else FALSE, "out" to if (r.out.isEmpty()) Null else Json.parseOrText(r.out), "err" to Str(r.err))))
             }
@@ -732,16 +754,24 @@ class WidgetInstance(
         }
 
     override fun report(message: String) {
-        // An error about a request could quote a secret, as it is or as enc(...) put it in the URL; this goes to logcat and to Linux.
-        val message =
-            secrets.fold(message) { m, i ->
-                val v = read(i).textOrNull().orEmpty()
-                if (v.isEmpty()) m else m.replace(v, "•••").replace(urlEncode(v), "•••")
-            }
+        val message = withoutSecrets(message)
         if (reported.add(message) && reported.size < 50) {
             Log.w("widgets", "${program.name}: $message")
             onError(message)
         }
+    }
+
+    /** An error about a request could quote a secret, as it is or as enc(...) put it in the URL; this goes to logcat and to Linux. */
+    private fun withoutSecrets(message: String) =
+        secrets.fold(message) { m, i ->
+            val v = read(i).textOrNull().orEmpty()
+            if (v.isEmpty()) m else m.replace(v, "•••").replace(urlEncode(v), "•••")
+        }
+
+    /** Takes back a [report] that no longer holds (an image that loaded after all), so it can be reported again. */
+    private fun retract(message: String) {
+        val message = withoutSecrets(message)
+        if (reported.remove(message)) onRetract(message)
     }
 
     /** See [WidgetImages.image]. */
@@ -844,6 +874,7 @@ class WidgetInstance(
                 scope.launch {
                     // The command or URL a cmd or http source last ran, and when; whether it must run again now.
                     var last: Value? = null
+                    var lastAsked: List<Value>? = null
                     var lastAt = 0L
                     var lastWait = 0L
                     var due = true
@@ -894,6 +925,12 @@ class WidgetInstance(
                                     }
                                 }
                             else -> {
+                                if (g.arg?.const == Null) {
+                                    // A null the compiler worked out (`off ? "https://…" : null` with off a let) pauses it for
+                                    // good, as one from state does for a while: it fetched the URL "null", or ran null in bash.
+                                    paused[slot] = true
+                                    awaitCancellation()
+                                }
                                 val seen = refreshes.value
                                 val built = g.arg?.takeIf { it.const == null }
                                 val arg = built?.let { eval(it, root, g.name) }
@@ -905,11 +942,16 @@ class WidgetInstance(
                                     due = false
                                     continue
                                 }
+                                // An http source's headers and pin are what it asks for too: a token switched to another
+                                // account fetches again, as a URL changed does.
+                                val extras = asks(g)
+                                val asked = extras?.invoke()
                                 // An interval of NaN ("NaN" is a number) would be 0: a % by zero for a clock, a busy loop otherwise.
                                 val wait = (g.every * 1000).toLong().coerceAtLeast(100)
                                 // Back to what it last ran, within the interval (a tab shown again): its value still holds.
-                                if (due || arg != last || System.currentTimeMillis() >= lastAt + lastWait) {
+                                if (due || arg != last || asked != lastAsked || System.currentTimeMillis() >= lastAt + lastWait) {
                                     last = arg
+                                    lastAsked = asked
                                     lastAt = System.currentTimeMillis()
                                     // A failed fetch (offline, or a server's rate limit) is tried again in half a minute.
                                     fetches++
@@ -927,9 +969,10 @@ class WidgetInstance(
                                 // Sleeps until the interval is up, a refresh() wakes it early, or what it runs changes
                                 // (a coin tapped, a tab opened): then it runs at once, not at the next interval.
                                 val changed = built?.let { snapshotFlow { eval(it, root, g.name) }.filter { v -> v != arg }.map { false } } ?: emptyFlow()
-                                due = withTimeoutOrNull(target) { merge(refreshes.filter { it != seen }.map { true }, changed).first() } ?: true
+                                val changedAsks = extras?.let { snapshotFlow { it() }.filter { v -> v != asked }.map { false } } ?: emptyFlow()
+                                due = withTimeoutOrNull(target) { merge(refreshes.filter { it != seen }.map { true }, changed, changedAsks).first() } ?: true
                                 // A command built from something that changes all the time runs at most once a second.
-                                if (built != null && !due) delay((lastAt + MIN_RERUN_MS - System.currentTimeMillis()).coerceAtLeast(0))
+                                if ((built != null || extras != null) && !due) delay((lastAt + MIN_RERUN_MS - System.currentTimeMillis()).coerceAtLeast(0))
                             }
                         }
                     }
@@ -1389,6 +1432,12 @@ class WidgetInstance(
         if (secrets.isNotEmpty()) seal(secrets.map { read(it) })
     }
 
+    /** An http source's headers and pin as they are now, when either is built from something that changes; null otherwise. */
+    private fun asks(g: Global.Source): (() -> List<Value>)? {
+        if (g.kind != "http" || listOfNotNull(g.headers, g.pin).all { it.const != null }) return null
+        return { listOf(g.headers?.let { eval(it, root, g.name) } ?: Null, g.pin?.let { eval(it, root, g.name) } ?: Null) }
+    }
+
     /** Runs [g] and writes its value; false when an http fetch failed, so it's tried again soon. */
     private suspend fun update(
         slot: Int,
@@ -1400,6 +1449,7 @@ class WidgetInstance(
                 "clock" -> Num(Math.floor(System.currentTimeMillis() / 1000.0))
                 "cmd", "http" -> {
                     val target = eval(g.arg!!, root, g.name).toString()
+                    val sent = asks(g)?.invoke()
                     try {
                         val r =
                             if (g.kind == "http") {
@@ -1409,6 +1459,9 @@ class WidgetInstance(
                             } else {
                                 services.cmd(target, g.timeout)
                             }
+                        // What it asks for changed while it was out (another account, another tab): the answer is for
+                        // the old one, so it's dropped, and the source runs again for the new one.
+                        if (eval(g.arg!!, root, g.name).toString() != target || asks(g)?.invoke() != sent) return true
                         // Up to a megabyte of JSON: parsed off the main thread.
                         val out = if (g.json) withContext(Dispatchers.Default) { Json.parseOrText(r.out) } else Str(r.out)
                         // A response too big now is as big in 30 seconds.

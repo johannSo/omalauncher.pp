@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Home's gestures beyond swiping up and down, their actions, and the accessibility service (ui/GesturesScreen.kt, ui/HomeGestures.kt, GestureAccessibility.kt). -->
+<resources>
+    <string name="gesture_double_tap">دو ضربه</string>
+    <string name="gesture_two_finger_up">دو انگشت به بالا</string>
+    <string name="gesture_two_finger_down">دو انگشت به پایین</string>
+    <string name="gesture_pinch_in">جمع کردن انگشتان</string>
+    <string name="gesture_pinch_out">باز کردن انگشتان</string>
+    <!-- Home's error banner, while the panel a gesture opens doesn't compile; %1$s is the gesture (pinch in). -->
+    <string name="gesture_opens_nothing">⁨%1$s⁩ چیزی باز نمی‌کند</string>
+
+    <string name="gesture_action_drawer">کشوی برنامه‌ها</string>
+    <string name="gesture_action_quick_settings">تنظیمات سریع</string>
+    <string name="gesture_action_pages">صفحه‌ها</string>
+    <string name="gesture_action_lock">قفل صفحه</string>
+    <string name="gesture_action_recents">برنامه‌های اخیر</string>
+    <!-- What a gesture does, in its row; %1$s is the command or the prompt. -->
+    <string name="gesture_action_linux_label">اجرا: ⁨%1$s⁩</string>
+    <string name="gesture_action_terminal_label">ترمینال: ⁨%1$s⁩</string>
+    <string name="gesture_action_agent_label">پرسش: ⁨%1$s⁩</string>
+
+    <string name="gesture_ask_app">یک برنامه…</string>
+    <string name="gesture_ask_linux">یک فرمان Linux…</string>
+    <string name="gesture_ask_terminal">یک فرمان در ترمینال…</string>
+    <string name="gesture_ask_agent">یک پرامپت برای عامل…</string>
+    <!-- %1$s is the gesture (double tap). -->
+    <string name="gesture_linux_title">فرمان برای ⁨%1$s⁩</string>
+    <string name="gesture_linux_hint">در Linux بدون پنجره‌ای از خودش اجرا می‌شود؛ برنامه گرافیکی‌ای که شروع کند مثل همیشه باز می‌شود</string>
+    <string name="gesture_terminal_title">فرمان ترمینال برای ⁨%1$s⁩</string>
+    <string name="gesture_terminal_hint">در ترمینالی از خودش باز می‌شود که با پایان فرمان بسته می‌شود: برای باز ماندن ⁨; exec bash⁩ را اضافه کنید</string>
+    <string name="gesture_agent_title">پرامپت برای ⁨%1$s⁩</string>
+    <string name="gesture_agent_hint">به عامل برنامه‌نویسی پیش‌فرض فرستاده می‌شود، همان‌طور که نوار می‌فرستد</string>
+    <string name="gesture_save">ذخیره</string>
+    <string name="gesture_pick_app_title">برنامه برای ⁨%1$s⁩</string>
+    <string name="gesture_search_apps">جستجوی برنامه‌ها</string>
+    <string name="gesture_app_android">android</string>
+    <string name="gesture_app_linux">linux</string>
+    <string name="gesture_no_apps">هیچ برنامه‌ای پیدا نشد</string>
+    <string name="gesture_hint_more">دو ضربه روی فضای خالی کار می‌کند؛ کشیدن با دو انگشت و جمع و باز کردن انگشتان هر جای صفحه‌های صفحه اصلی. style.toml هم همین‌ها را زیر [gestures] می‌گیرد، برای عامل‌ها هم: defaults.toml همه کنش‌ها را فهرست می‌کند</string>
+
+    <!-- Toasts when a gesture can't do what it's set to. -->
+    <string name="gesture_panel_missing">⁨%1$s⁩ پنلی نیست که اجرا شود</string>
+    <string name="gesture_app_missing">⁨%1$s⁩ نصب نیست</string>
+    <string name="gesture_needs_accessibility">برای این کار سرویس دسترس‌پذیری را روشن کنید</string>
+
+    <string name="gesture_accessibility_off">قفل صفحه و برنامه‌های اخیر به سرویس دسترس‌پذیری نیاز دارند که خاموش است</string>
+    <string name="gesture_accessibility_turn_on">روشن کردن</string>
+    <string name="gesture_accessibility_title">سرویس دسترس‌پذیری</string>
+    <string name="gesture_accessibility_on">● روشن: قفل صفحه و برنامه‌های اخیر کار می‌کنند</string>
+    <string name="gesture_accessibility_is_off">○ خاموش</string>
+    <string name="gesture_accessibility_what">\u200fAndroid فقط از راه سرویس دسترس‌پذیری به یک برنامه اجازه می‌دهد صفحه را قفل کند یا برنامه‌های اخیر را نشان دهد. OmaLauncher++ سرویسی دارد که فقط همین کار را می‌کند: وقتی اشاره‌ای انجام می‌دهید که برای قفل صفحه یا برنامه‌های اخیر تنظیم شده، از Android می‌خواهد این کار را بکند، همان‌طور که دکمه روشن/خاموش یا دکمه «اخیر» می‌کند.</string>
+    <string name="gesture_accessibility_not">هیچ رویدادی از Android نمی‌خواهد و نمی‌تواند آنچه روی صفحه است یا آنچه تایپ می‌کنید را بخواند. Android هشدار می‌دهد که سرویس‌های دسترس‌پذیری می‌توانند صفحه شما را ببینند و کنترل کنند: این چیزی است که یک سرویس می‌تواند بخواهد، نه کاری که این یکی می‌کند. تا خودتان روشنش نکنید خاموش می‌ماند و هر وقت بخواهید می‌توانید همان‌جا خاموشش کنید.</string>
+    <string name="gesture_accessibility_steps">برای روشن کردن، تنظیمات دسترس‌پذیری را باز کنید، «OmaLauncher++ gestures» را میان برنامه‌های نصب‌شده پیدا کنید و روشنش کنید. اگر Android گفت تنظیم محدودشده است، اطلاعات برنامه را باز کنید، روی ⋮ ضربه بزنید، «تنظیمات محدودشده» را مجاز کنید و دوباره تلاش کنید.</string>
+    <string name="gesture_accessibility_open">باز کردن تنظیمات دسترس‌پذیری</string>
+    <string name="gesture_accessibility_app_info">اطلاعات برنامه</string>
+    <string name="gesture_accessibility_done">تمام</string>
+    <!-- Android's accessibility settings list the service with these. -->
+    <string name="gesture_accessibility_label">OmaLauncher++ gestures</string>
+    <string name="gesture_accessibility_description">به اشاره‌های صفحه اصلی اجازه می‌دهد صفحه را قفل کنند و برنامه‌های اخیر را نشان دهند، و کار دیگری نمی‌کند. چیزی از صفحه نمی‌خواند و چیزی از آنچه تایپ می‌کنید نمی‌بیند.</string>
+</resources>

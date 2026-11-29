@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings › linux › snapshots: snapshots of the Linux system to roll back to. -->
+<resources>
+    <string name="snapshots_title">اسنپ‌شات‌ها</string>
+    <string name="snapshots_row_none">هنوز هیچ · به‌روزرسانی‌ای را که چیزی را خراب کرده برگردانید</string>
+    <plurals name="snapshots_row">
+        <item quantity="one">%d اسنپ‌شات برای بازگشت</item>
+        <item quantity="other">%d اسنپ‌شات برای بازگشت</item>
+    </plurals>
+    <string name="snapshots_body">اسنپ‌شات سیستم Linux را همان‌طور که هست نگه می‌دارد: بسته‌هایش و هر چه در ⁨/etc⁩، ⁨/usr⁩، ⁨/var⁩ و ⁨/opt⁩ است. بازگرداندن یکی، به‌روزرسانی‌ای را که چیزی را خراب کرده برمی‌گرداند. ⁨/root⁩ و ⁨/home⁩، یعنی فایل‌های خودتان، همان‌طور که هستند می‌مانند مگر اینکه خودتان چیز دیگری بخواهید. اسنپ‌شات‌ها آنچه را میانشان تغییر نکرده مشترک نگه می‌دارند، پس اسنپ‌شات پس از یک به‌روزرسانی فقط به اندازه همان تغییرها جا می‌گیرد.</string>
+    <string name="snapshots_storage">⁨%1$s⁩ خالی · اسنپ‌شات‌ها ⁨%2$s⁩ جا گرفته‌اند</string>
+    <string name="snapshots_take">اسنپ‌شات همین حالا</string>
+    <string name="snapshots_low_space">فضا کم است: اسنپ‌شات پیش از به‌روزرسانی وقتی جایش نباشد گرفته نمی‌شود</string>
+    <string name="snapshots_list">اسنپ‌شات‌ها</string>
+    <string name="snapshots_none">هنوز هیچ</string>
+    <string name="snapshots_options">گزینه‌ها</string>
+    <string name="snapshots_option_before_update">پیش از به‌روزرسانی</string>
+    <string name="snapshots_option_on">اسنپ‌شات</string>
+    <string name="snapshots_option_off">نه</string>
+    <string name="snapshots_option_keep">نگه داشتن</string>
+    <string name="snapshots_option_keep_hint">جدیدترین‌ها؛ اسنپ‌شات بعدی قدیمی‌ترها را حذف می‌کند</string>
+    <string name="snapshots_option_home">⁨/root, /home⁩</string>
+    <string name="snapshots_option_home_in">در اسنپ‌شات‌ها</string>
+    <string name="snapshots_option_home_out">کنار گذاشته</string>
+    <string name="snapshots_reason_update">پیش از به‌روزرسانی</string>
+    <string name="snapshots_reason_manual">دستی گرفته‌شده</string>
+    <!-- Why it was taken, what deleting it frees, how big the system it holds is. -->
+    <string name="snapshots_details">⁨%1$s⁩ · ⁨%2$s⁩ مال خودش · سیستم ⁨%3$s⁩</string>
+    <string name="snapshots_restore">بازگرداندن</string>
+    <string name="snapshots_delete">حذف</string>
+    <string name="snapshots_restore_ask">\u200fLinux به این اسنپ‌شات برگردد؟</string>
+    <string name="snapshots_restore_body">\u200fLinux خاموش می‌شود، به حالت آن زمان برمی‌گردد و دوباره شروع می‌شود: بسته‌هایی که از آن پس نصب یا به‌روز شده‌اند هم برمی‌گردند. ⁨/root⁩ و ⁨/home⁩ همان‌طور که هستند می‌مانند.</string>
+    <string name="snapshots_restore_body_home">\u200fLinux خاموش می‌شود، به حالت آن زمان برمی‌گردد و دوباره شروع می‌شود: بسته‌هایی که از آن پس نصب یا به‌روز شده‌اند هم برمی‌گردند، و ⁨/root⁩ و ⁨/home⁩ هم. فایل‌هایی که از آن پس آنجا تغییر کرده‌اند از دست می‌روند.</string>
+    <string name="snapshots_restore_home">⁨/root, /home⁩</string>
+    <string name="snapshots_restore_home_keep">نگه داشتن</string>
+    <string name="snapshots_restore_home_back">برگرداندن</string>
+    <string name="snapshots_delete_ask">این اسنپ‌شات حذف شود؟</string>
+    <string name="snapshots_job_taking">گرفتن اسنپ‌شات</string>
+    <string name="snapshots_job_restoring">بازگرداندن اسنپ‌شات</string>
+    <string name="snapshots_step_scanning">در حال خواندن سیستم…</string>
+    <string name="snapshots_step_storing">⁨%1$s⁩ از ⁨%2$s⁩ ذخیره شد</string>
+    <string name="snapshots_step_saving">در حال ذخیره…</string>
+    <string name="snapshots_step_unpacking">%1$d از %2$d فایل</string>
+    <string name="snapshots_step_swapping">در حال گذاشتن سر جایش…</string>
+    <string name="snapshots_no_room">اسنپ‌شات گرفته نشد: ⁨%1$s⁩ فضای خالی لازم دارد و ⁨%2$s⁩ هست</string>
+    <string name="snapshots_no_room_restore">فضای کافی برای بازگرداندن نیست: ⁨%1$s⁩ فضای خالی لازم دارد و ⁨%2$s⁩ هست</string>
+    <string name="snapshots_ran_out">فضا کم شد، برای همین اسنپ‌شات متوقف شد</string>
+    <string name="snapshots_gone">این اسنپ‌شات دیگر نیست</string>
+    <string name="snapshots_damaged">یک فایل اسنپ‌شات آسیب دیده است (⁨%1$s⁩)؛ چیزی تغییر نکرد</string>
+</resources>

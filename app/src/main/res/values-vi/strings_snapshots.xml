@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings › linux › snapshots: snapshots of the Linux system to roll back to. -->
+<resources>
+    <string name="snapshots_title">ảnh chụp hệ thống</string>
+    <string name="snapshots_row_none">chưa có · khôi phục sau bản cập nhật làm hỏng thứ gì đó</string>
+    <plurals name="snapshots_row">
+        <item quantity="other">%d ảnh chụp để khôi phục</item>
+    </plurals>
+    <string name="snapshots_body">Ảnh chụp giữ lại hệ thống Linux như hiện tại: các gói và mọi thứ trong /etc, /usr, /var và /opt. Khôi phục một ảnh chụp sẽ hoàn tác bản cập nhật đã làm hỏng thứ gì đó. /root và /home, tệp của riêng bạn, vẫn giữ nguyên trừ khi bạn chọn khác. Các ảnh chụp dùng chung những gì không thay đổi giữa chúng, nên ảnh chụp sau một bản cập nhật chỉ chiếm dung lượng của những gì đã thay đổi.</string>
+    <string name="snapshots_storage">còn trống %1$s · ảnh chụp dùng %2$s</string>
+    <string name="snapshots_take">chụp ngay</string>
+    <string name="snapshots_low_space">sắp hết dung lượng: ảnh chụp trước bản cập nhật sẽ bị bỏ qua khi không đủ chỗ</string>
+    <string name="snapshots_list">ảnh chụp</string>
+    <string name="snapshots_none">chưa có</string>
+    <string name="snapshots_options">tùy chọn</string>
+    <string name="snapshots_option_before_update">trước khi cập nhật</string>
+    <string name="snapshots_option_on">chụp</string>
+    <string name="snapshots_option_off">không chụp</string>
+    <string name="snapshots_option_keep">giữ</string>
+    <string name="snapshots_option_keep_hint">những ảnh mới nhất; lần chụp tiếp theo sẽ xóa ảnh cũ hơn</string>
+    <string name="snapshots_option_home">/root, /home</string>
+    <string name="snapshots_option_home_in">có trong ảnh chụp</string>
+    <string name="snapshots_option_home_out">bỏ ra ngoài</string>
+    <string name="snapshots_reason_update">trước một bản cập nhật</string>
+    <string name="snapshots_reason_manual">chụp thủ công</string>
+    <!-- Why it was taken, what deleting it frees, how big the system it holds is. -->
+    <string name="snapshots_details">%1$s · %2$s riêng · hệ thống %3$s</string>
+    <string name="snapshots_restore">khôi phục</string>
+    <string name="snapshots_delete">xóa</string>
+    <string name="snapshots_restore_ask">khôi phục Linux về ảnh chụp này?</string>
+    <string name="snapshots_restore_body">Linux sẽ tắt, quay về trạng thái lúc đó rồi khởi động lại: các gói được cài hoặc cập nhật từ đó cũng quay về. /root và /home vẫn giữ nguyên.</string>
+    <string name="snapshots_restore_body_home">Linux sẽ tắt, quay về trạng thái lúc đó rồi khởi động lại: các gói được cài hoặc cập nhật từ đó cũng quay về, /root và /home cũng vậy. Các tệp đã thay đổi ở đó từ lúc ấy sẽ bị mất.</string>
+    <string name="snapshots_restore_home">/root, /home</string>
+    <string name="snapshots_restore_home_keep">giữ</string>
+    <string name="snapshots_restore_home_back">khôi phục</string>
+    <string name="snapshots_delete_ask">xóa ảnh chụp này?</string>
+    <string name="snapshots_job_taking">đang chụp hệ thống</string>
+    <string name="snapshots_job_restoring">đang khôi phục ảnh chụp</string>
+    <string name="snapshots_step_scanning">đang đọc hệ thống…</string>
+    <string name="snapshots_step_storing">đã lưu %1$s trên %2$s</string>
+    <string name="snapshots_step_saving">đang lưu…</string>
+    <string name="snapshots_step_unpacking">%1$d trên %2$d tệp</string>
+    <string name="snapshots_step_swapping">đang đặt vào chỗ…</string>
+    <string name="snapshots_no_room">không có ảnh chụp: cần trống %1$s, hiện còn %2$s</string>
+    <string name="snapshots_no_room_restore">không đủ dung lượng để khôi phục: cần trống %1$s, hiện còn %2$s</string>
+    <string name="snapshots_ran_out">sắp hết dung lượng nên đã dừng chụp</string>
+    <string name="snapshots_gone">ảnh chụp này không còn nữa</string>
+    <string name="snapshots_damaged">một tệp ảnh chụp bị hỏng (%1$s); không có gì thay đổi</string>
+</resources>

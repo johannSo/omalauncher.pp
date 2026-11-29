@@ -24,11 +24,14 @@ import dev.omalauncher.pp.linux.AudioBridge
 import dev.omalauncher.pp.linux.Bootstrap
 import dev.omalauncher.pp.linux.EDIT_COMMAND
 import dev.omalauncher.pp.linux.FILES_COMMAND
+import dev.omalauncher.pp.linux.TERMINAL_COMMAND
 import dev.omalauncher.pp.linux.VOICE_COMMAND
 import dev.omalauncher.pp.linux.Gpu
 import dev.omalauncher.pp.linux.LinuxApp
 import dev.omalauncher.pp.linux.LinuxState
 import dev.omalauncher.pp.linux.OpenBridge
+import dev.omalauncher.pp.linux.ComputerLink
+import dev.omalauncher.pp.linux.DeviceSync
 import dev.omalauncher.pp.linux.Pacman
 import dev.omalauncher.pp.linux.Proot
 import dev.omalauncher.pp.linux.Snapshots
@@ -39,6 +42,7 @@ import dev.omalauncher.pp.linux.TerminalFont
 import dev.omalauncher.pp.mcp.McpBridge
 import dev.omalauncher.pp.linux.bundledIcons
 import dev.omalauncher.pp.linux.defaultApps
+import dev.omalauncher.pp.linux.rootFlags
 import dev.omalauncher.pp.linux.matches
 import dev.omalauncher.pp.linux.run
 import dev.omalauncher.pp.linux.shellQuote
@@ -52,9 +56,11 @@ import dev.omalauncher.pp.ui.IconPackStore
 import dev.omalauncher.pp.ui.home.Gestures
 import dev.omalauncher.pp.ui.KeyboardBridge
 import dev.omalauncher.pp.ui.settings.SettingsPage
-import dev.omalauncher.pp.ui.voice.Speaker
+import dev.omalauncher.pp.voice.Speaker
 import dev.omalauncher.pp.voice.VoiceSession
 import dev.omalauncher.pp.ui.home.TerminalTiles
+import dev.omalauncher.pp.ui.terminal.TerminalWindows
+import dev.omalauncher.pp.terminal.TerminalLibrary
 import dev.omalauncher.pp.ui.WindowManager
 import dev.omalauncher.pp.ui.bitmapMask
 import dev.omalauncher.pp.ui.Palette
@@ -159,7 +165,13 @@ class Runtime(
     val phoneFolders = PhoneFolders(context)
 
     /** `omalauncher` in the guest (and `phone`, its old name): location, calendar and AirPods for agents, as far as widgets were allowed them; the phone folders. */
-    private val phoneBridge by lazy { PhoneBridge(context, proot, location, calendar, { widgets.airpods }, phoneFolders, scope) }
+    private val phoneBridge by lazy { PhoneBridge(context, proot, location, calendar, { widgets.airpods }, phoneFolders, { computerLink }, { deviceSync }, scope) }
+
+    /** Computers linked to the phone (the Omarchy plugin): they change its widgets and theme over SSH to the guest. */
+    val computerLink: ComputerLink by lazy { ComputerLink(context, proot, widgets, themes, scope, { deviceSync.devices.isNotEmpty() }).also { it.onPauseChanged = { deviceSync.pauseChanged() } } }
+
+    /** The devices this phone follows (another phone): the other half of [computerLink]. */
+    val deviceSync: DeviceSync by lazy { DeviceSync(context, proot, { computerLink.phoneId }, { computerLink.paused }, scope) }
 
     /** The voice screen's replies, in the phone's voice. */
     val speaker = Speaker(context)
@@ -205,10 +217,13 @@ class Runtime(
             LauncherData.GUEST_MANIFEST,
             listOf(
                 { defaultApps(proot.applications) },
+                { rootFlags(proot.home) },
                 { bundledIcons(context, proot.home) },
                 openBridge::managed,
                 notifications::managed,
                 { phoneBridge.managed() },
+                { computerLink.managed() },
+                { deviceSync.managed() },
                 proot::managed,
                 pacman::managed,
                 agents::managed,
@@ -229,6 +244,9 @@ class Runtime(
 
     /** What the bar finds besides apps: the drawer lists it as `android.drawer`'s `search`. */
     val search = dev.omalauncher.pp.search.BarSearch(context, this, scope)
+
+    /** The built-in terminal's windows, where style.toml's terminal.built-in has new terminals open in it. */
+    val terminalWindows = TerminalWindows(proot, scope)
 
     /** [start] was called: the launcher is up in this process (a quick settings tile can bind before it is). */
     var started by mutableStateOf(false)
@@ -313,20 +331,32 @@ class Runtime(
             // Recents uses the activity's manifest label, not the task description's; see the aliases in the manifest.
             val window = wm.windowByHandle(handle)
             val name = window?.let { displayName(it.appId, it.title) }
-            val activity =
-                when (name) {
-                    "Terminal" -> "TerminalWindow"
-                    "btop" -> "BtopWindow"
-                    else -> agentOf(window?.appId.orEmpty(), name)?.windowAlias ?: "LinuxWindowActivity"
-                }
-            InstantActivity.startInstantly(
-                context,
-                Intent()
-                    .setClassName(context, "dev.omalauncher.pp.$activity")
-                    .setData(Uri.parse("omarchy://window/$handle"))
-                    .addFlags(Intent.FLAG_ACTIVITY_NEW_DOCUMENT or Intent.FLAG_ACTIVITY_MULTIPLE_TASK),
-            )
+            openWindowTask(name, agentOf(window?.appId.orEmpty(), name), "omarchy://window/$handle")
         }
+    }
+
+    /**
+     * Opens a window's own task: LinuxWindowActivity, or the alias whose manifest label is [name] (Recents shows that
+     * label, not the task description's), at [uri], which says the window.
+     */
+    private fun openWindowTask(
+        name: String?,
+        agent: Agent?,
+        uri: String,
+    ) {
+        val activity =
+            when (name) {
+                "Terminal" -> "TerminalWindow"
+                "btop" -> "BtopWindow"
+                else -> agent?.windowAlias ?: "LinuxWindowActivity"
+            }
+        InstantActivity.startInstantly(
+            context,
+            Intent()
+                .setClassName(context, "dev.omalauncher.pp.$activity")
+                .setData(Uri.parse(uri))
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_DOCUMENT or Intent.FLAG_ACTIVITY_MULTIPLE_TASK),
+        )
     }
 
     /** The launcher first (it never waits for Linux), then Linux if it's installed or an install was started. */
@@ -414,6 +444,8 @@ class Runtime(
                 widgets.linuxChanged(false)
                 audio.stop()
                 notifications.stop()
+                computerLink.linuxChanged(false)
+                deviceSync.linuxChanged(false)
                 ssh.linuxStopping()
                 bootstrap.shutDown(proot::killAll)
                 linuxApps.clear()
@@ -457,6 +489,8 @@ class Runtime(
                 widgets.linuxChanged(false)
                 audio.stop()
                 notifications.stop()
+                computerLink.linuxChanged(false)
+                deviceSync.linuxChanged(false)
                 ssh.linuxStopping(removed = true)
                 withContext(Dispatchers.IO) { proot.killAll() }
                 bootstrap.remove()
@@ -551,6 +585,8 @@ class Runtime(
         }
         widgets.linuxChanged(true)
         agentStatus.start()
+        computerLink.linuxChanged(true)
+        deviceSync.linuxChanged(true)
         refreshApps()
         withContext(Dispatchers.IO) { updates.load() }
         scope.launch {
@@ -749,7 +785,8 @@ class Runtime(
     /**
      * Opens [command] (or a shell) in a terminal named [name]. Each gets its own
      * foot app_id, so Recents shows "Grok" or "btop" rather than one "foot" per window.
-     * An [agent] session gets the agent's logo and Recents entry whatever it's named.
+     * An [agent] session gets the agent's logo and Recents entry whatever it's named. With style.toml's
+     * terminal.built-in it opens in the launcher's own terminal instead, where this build has it.
      */
     fun terminal(
         command: String?,
@@ -760,6 +797,13 @@ class Runtime(
             openSettings(SettingsPage.Linux)
             return
         }
+        if (builtInTerminal) {
+            // An agent's own app-list entry comes without its agent: found by name, as agentOf does for foot windows.
+            val runs = agent ?: AGENTS.firstOrNull { it.name == name }
+            val window = terminalWindows.add(command, name, runs, terminalFont.sizeOf(command))
+            openWindowTask(name, runs, "omarchy://${TerminalWindows.HOST}/${window.id}")
+            return
+        }
         // Per agent, so a Claude and a Grok "New app" don't share an app_id.
         val slug = if (agent == null || agent.name == name) name else "${agent.bin} $name"
         val appId = "omarchy." + slug.lowercase().replace(Regex("[^a-z0-9]+"), "-").trim('-')
@@ -768,6 +812,9 @@ class Runtime(
         val args = command?.let { " -e bash -c " + shellQuote(it) }.orEmpty()
         launch("foot --app-id=$appId${terminalFont.optionFor(appId, command)}$args")
     }
+
+    /** Whether new terminals open in the built-in terminal: picked in style.toml, and in this build. */
+    private val builtInTerminal get() = style.style[Style.TERMINAL_BUILT_IN] && TerminalLibrary.available
 
     /** Opens a pinned app from the home screen. A Linux one runs its current desktop entry, which an update may have changed. */
     fun open(shortcut: Shortcut) {
@@ -783,13 +830,15 @@ class Runtime(
         if (app.exec == EDIT_COMMAND) return edit()
         if (app.exec == VOICE_COMMAND) return openVoice()
         if (app.terminal) return terminal(app.exec, app.name)
+        // The Terminal entry runs foot itself (DefaultApps); with the built-in terminal picked it opens that.
+        if (app.exec == TERMINAL_COMMAND && builtInTerminal) return terminal(null, app.name)
         // Like an Android icon: an app that already has a window comes back to it. Single-instance
         // apps would otherwise just exit on a second launch, showing nothing. Quickshell apps (App Finder)
         // all share the app_id org.quickshell, so their window title, which is their name, decides.
         wm.appWindows
             .firstOrNull { (it.appId.isNotEmpty() && app.matches(it.appId)) || it.title.equals(app.name, ignoreCase = true) }
             ?.let { if (bringToFront(it)) return }
-        launch(app.exec)
+        launchApp(app.exec)
     }
 
     /** A Linux notification was tapped: its app's window comes to the front, a terminal app's too, or the app opens. */
@@ -857,6 +906,11 @@ class Runtime(
         InstantActivity.startInstantly(context, Intent(context, VoiceActivity::class.java))
     }
 
+    /** Opens the voice screen to change the owl file [spec]: the agent there hears about it with the first thing said. */
+    fun editByVoice(spec: WidgetSpec) {
+        InstantActivity.startInstantly(context, VoiceActivity.edit(context, spec.file.name))
+    }
+
     /** Opens the Files app, at [path] (a guest path) if given. */
     fun openFiles(path: String? = null) {
         InstantActivity.startInstantly(context, Intent(context, FilesActivity::class.java).putExtra(FilesActivity.EXTRA_PATH, path))
@@ -873,20 +927,43 @@ class Runtime(
         InstantActivity.startInstantly(context, EditorActivity.intent(context, path, done))
     }
 
-    /** Starts a command inside the guest; its output goes to logcat. Returns at once; [onExit] runs on the launch thread. */
+    /**
+     * Starts a command inside the guest. Returns at once; [onExit] runs on the launch thread. A debug build logs the
+     * command line and its output; a release only the command's name and how many lines it printed, see [LogText].
+     */
     fun launch(
         command: String,
         onExit: () -> Unit = {},
+    ) = start(command, keepChildren = false, onExit)
+
+    /**
+     * Starts an app by its command, as its icon does. Unlike [launch], what the command leaves running when it
+     * exits stays: some apps' commands only start the app (see [Proot.process]).
+     */
+    fun launchApp(command: String) = start(command, keepChildren = true) {}
+
+    private fun start(
+        command: String,
+        keepChildren: Boolean,
+        onExit: () -> Unit,
     ) {
         if (!linux) {
             openSettings(SettingsPage.Linux)
             onExit()
             return
         }
-        Log.i(TAG, "launch: $command")
+        val name = LogText.command(command)
+        Log.i(TAG, "launch: $name")
         thread(name = "guest-launch", isDaemon = true) {
-            val code = runCatching { proot.run("exec $command") { Log.i(TAG, "[${command.take(24)}] $it") } }.getOrElse { -1 }
-            Log.i(TAG, "exited $code: $command")
+            var lines = 0
+            val code =
+                runCatching {
+                    proot.run("exec $command", keepChildren) {
+                        lines++
+                        if (BuildConfig.DEBUG) Log.i(TAG, "[${command.take(24)}] $it")
+                    }
+                }.getOrElse { -1 }
+            Log.i(TAG, "exited $code: $name, $lines lines of output")
             onExit()
         }
     }

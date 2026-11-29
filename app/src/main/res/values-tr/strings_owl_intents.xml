@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- settings › values from other apps (ui/OtherAppsRow.kt, widgets/ExternalValues.kt). -->
+<resources>
+    <string name="owl_intents_setting">diğer uygulamalardan değerler</string>
+    <string name="owl_intents_setting_off">kapalı: hiçbir uygulama widget’ların gösterdiğini ayarlayamaz</string>
+    <string name="owl_intents_setting_on">açık: tasker ve diğer uygulamalar, değer alan widget’lara değer ayarlayabilir</string>
+    <string name="owl_intents_allow">izin ver</string>
+    <string name="owl_intents_deny">kapalı</string>
+</resources>

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Hiding and renaming apps (AppTweakStore, ui/HiddenAppsScreen.kt): settings › hidden apps, and the apps' long-press menus. -->
+<resources>
+    <!-- Long-press menu entries of an app in the drawer, the recent apps and on home. -->
+    <string name="app_tweaks_rename">rinomina</string>
+    <string name="app_tweaks_hide">nascondi</string>
+    <string name="app_tweaks_unhide">mostra</string>
+
+    <string name="app_tweaks_settings">app nascoste</string>
+    <plurals name="app_tweaks_settings_subtitle">
+        <item quantity="one">%1$d nascosta · nascondi e rinomina app</item>
+        <item quantity="many">%1$d nascoste · nascondi e rinomina app</item>
+        <item quantity="other">%1$d nascoste · nascondi e rinomina app</item>
+    </plurals>
+    <string name="app_tweaks_settings_none">nascondi e rinomina app</string>
+
+    <string name="app_tweaks_title">app nascoste</string>
+    <string name="app_tweaks_search">cerca app</string>
+    <string name="app_tweaks_intro">Le app nascoste restano fuori dall’elenco app, dalle app recenti e dalla ricerca della barra; una che è nella home resta lì. Un’app rinominata usa il nuovo nome ovunque. Gli agenti possono cambiare entrambe le cose in ~/.config/omalauncher/apps/apps.toml.</string>
+    <!-- Whether typing a hidden app's whole name in the bar still finds it. -->
+    <string name="app_tweaks_find_hidden">trova nascoste col nome completo</string>
+    <string name="app_tweaks_on">sì</string>
+    <string name="app_tweaks_off">no</string>
+    <string name="app_tweaks_hidden_section">nascoste</string>
+    <string name="app_tweaks_shown_section">visibili</string>
+    <string name="app_tweaks_show">mostra</string>
+    <string name="app_tweaks_none">nessuna app corrisponde</string>
+    <!-- Under a renamed app's name: the name it has of its own. -->
+    <string name="app_tweaks_own_name">era %1$s</string>
+    <string name="app_tweaks_kind_linux">linux</string>
+    <string name="app_tweaks_kind_owl">app owl</string>
+    <string name="app_tweaks_kind_shortcut">scorciatoia</string>
+    <string name="app_tweaks_kind_work">lavoro</string>
+    <string name="app_tweaks_kind_clone">clone</string>
+
+    <!-- %1$s is the app's own name. -->
+    <string name="app_tweaks_rename_title">rinomina %1$s</string>
+    <string name="app_tweaks_rename_hint">usato ovunque: home, elenco app, app recenti e ricerca</string>
+    <string name="app_tweaks_rename_confirm">rinomina</string>
+    <string name="app_tweaks_rename_reset">nome originale</string>
+</resources>

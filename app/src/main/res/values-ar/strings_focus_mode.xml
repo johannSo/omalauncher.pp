@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Focus mode and app timers (focus/): settings › focus, the time's-up screen, the bar's "focus …" and FocusGuard. -->
+<resources>
+    <string name="focus_title">التركيز</string>
+    <!-- Settings' row: the profile that's on. -->
+    <string name="focus_subtitle_on">مفعّل: ⁨%1$s⁩</string>
+    <plurals name="focus_timers_count">
+        <item quantity="zero">لا مؤقتات للتطبيقات</item>
+        <item quantity="one">مؤقت تطبيق واحد</item>
+        <item quantity="two">مؤقتا تطبيقات</item>
+        <item quantity="few">%1$d مؤقتات للتطبيقات</item>
+        <item quantity="many">%1$d مؤقتا للتطبيقات</item>
+        <item quantity="other">%1$d مؤقت للتطبيقات</item>
+    </plurals>
+
+    <string name="focus_profiles">وضع التركيز</string>
+    <string name="focus_profiles_hint">أثناء تفعيل ملف تعريف، تُخفى التطبيقات التي يستثنيها من الدرج والبحث والتطبيقات الأخيرة والشاشة الرئيسية. يمكنك أيضا كتابة focus واسم ملف التعريف، أو focus off، في الشريط؛ و focus work 25m يبقيه مفعّلا لمدة 25 دقيقة.</string>
+    <string name="focus_new_profile">ملف تعريف جديد</string>
+    <string name="focus_create">إنشاء</string>
+    <string name="focus_name_taken">يوجد ملف تعريف آخر بهذا الاسم، أو أنها كلمة يحتفظ بها الشريط (off)</string>
+    <string name="focus_turn_on">تفعيل</string>
+    <string name="focus_turn_off">إيقاف</string>
+    <string name="focus_edit">تعديل</string>
+    <string name="focus_delete">حذف</string>
+    <string name="focus_delete_title">حذف ⁨%1$s⁩؟</string>
+    <string name="focus_delete_message">سيُحذف ملف التعريف مع تطبيقاته وجدوله. تبقى تطبيقاتك كما هي.</string>
+    <string name="focus_until_off">حتى الإيقاف</string>
+    <!-- How long a profile is turned on for: "for 25m". -->
+    <string name="focus_for">لمدة ⁨%1$s⁩</string>
+    <string name="focus_status_off">غير مفعّل</string>
+    <string name="focus_status_on">مفعّل</string>
+    <string name="focus_status_until">مفعّل حتى ⁨%1$s⁩</string>
+    <string name="focus_status_scheduled">مفعّل حسب جدوله حتى ⁨%1$s⁩</string>
+    <plurals name="focus_allows_apps">
+        <item quantity="zero">لا يسمح بأي تطبيق</item>
+        <item quantity="one">يسمح بتطبيق واحد</item>
+        <item quantity="two">يسمح بتطبيقين</item>
+        <item quantity="few">يسمح بـ %1$d تطبيقات</item>
+        <item quantity="many">يسمح بـ %1$d تطبيقا</item>
+        <item quantity="other">يسمح بـ %1$d تطبيق</item>
+    </plurals>
+    <plurals name="focus_blocks_apps">
+        <item quantity="zero">لا يخفي أي تطبيق</item>
+        <item quantity="one">يخفي تطبيقا واحدا</item>
+        <item quantity="two">يخفي تطبيقين</item>
+        <item quantity="few">يخفي %1$d تطبيقات</item>
+        <item quantity="many">يخفي %1$d تطبيقا</item>
+        <item quantity="other">يخفي %1$d تطبيق</item>
+    </plurals>
+
+    <string name="focus_rename">إعادة تسمية</string>
+    <string name="focus_apps_mode">التطبيقات</string>
+    <string name="focus_apps_only">هذه فقط</string>
+    <string name="focus_apps_except">الكل عدا هذه</string>
+    <string name="focus_dnd">عدم الإزعاج</string>
+    <string name="focus_yes">مفعّل</string>
+    <string name="focus_no">غير مفعّل</string>
+    <string name="focus_dnd_needed">يجب أن يسمح Android أولا للمشغّل بتبديل وضع عدم الإزعاج.</string>
+    <string name="focus_schedule">الجدول</string>
+    <string name="focus_schedule_none">بلا</string>
+    <string name="focus_schedule_weekly">أسبوعي</string>
+    <string name="focus_schedule_from">من</string>
+    <string name="focus_schedule_to">إلى</string>
+    <string name="focus_schedule_no_days">اختر الأيام التي يُفعَّل فيها.</string>
+    <string name="focus_apps">التطبيقات</string>
+    <string name="focus_search_apps">ابحث عن تطبيق</string>
+    <string name="focus_kind_linux">linux</string>
+    <string name="focus_kind_owl">owl</string>
+    <string name="focus_kind_shortcut">اختصار</string>
+
+    <string name="focus_timers">مؤقتات التطبيقات</string>
+    <string name="focus_timers_hint">حد يومي لكل تطبيق Android. حين يُستنفد، يعرض فتح التطبيق من المشغّل شاشة انتهاء الوقت أولا. يمكنك أيضا الضغط مطولا على تطبيق لضبط مؤقته.</string>
+    <string name="focus_add_timer">إضافة مؤقت</string>
+    <string name="focus_pick_app">اختر تطبيقا</string>
+    <string name="focus_limit_title">⁨%1$s⁩ يوميا</string>
+    <string name="focus_no_limit">بلا حد</string>
+    <string name="focus_remove">إزالة</string>
+    <!-- Used today, of the app's limit: "12m of 30m today". -->
+    <string name="focus_timer_used">⁨%1$s⁩ من ⁨%2$s⁩ اليوم</string>
+    <string name="focus_usage_needed">تحسب المؤقتات وقت الشاشة لكل تطبيق، ولا يشاركه Android إلا مع إذن الوصول إلى بيانات الاستخدام.</string>
+    <string name="focus_allow">سماح</string>
+    <string name="focus_action_timer">مؤقت التطبيق</string>
+
+    <string name="focus_outside">خارج المشغّل</string>
+    <string name="focus_guard_explain">توقف المؤقتات ووضع التركيز التطبيقات المفتوحة من OmaLauncher++. لإيقافها أينما فُتحت، من إشعار أو تطبيق آخر أو التطبيقات الأخيرة، فعّل OmaLauncher++ focus في إعدادات سهولة الاستخدام في Android. لا يقرأ إلا التطبيق الذي يظهر في المقدمة، ولا يقرأ أبدا ما على الشاشة أو ما تكتبه، ولا يوقف أبدا الإعدادات وتطبيق الهاتف ولوحة المفاتيح. قد يطلب منك Android أولا السماح بالإعدادات المقيدة من معلومات تطبيق المشغّل، كما يفعل مع التطبيقات التي لم تُثبَّت من متجر. يبقى غير مفعّل ما لم تفعّله.</string>
+    <string name="focus_guard_on">مفعّل</string>
+    <string name="focus_guard_off">غير مفعّل</string>
+    <string name="focus_guard_open">إعدادات سهولة الاستخدام</string>
+    <string name="focus_file_hint">يمكن للوكلاء تعديل كل هذا في ⁨~/.config/omalauncher/focus/focus.toml⁩.</string>
+
+    <string name="focus_guard_label">OmaLauncher++ focus</string>
+    <string name="focus_guard_summary">وضع التركيز ومؤقتات التطبيقات للتطبيقات المفتوحة خارج المشغّل</string>
+    <string name="focus_guard_description">يتيح لوضع التركيز ومؤقتات التطبيقات في OmaLauncher++ إيقاف التطبيقات المفتوحة خارج المشغّل: من إشعار أو تطبيق آخر أو التطبيقات الأخيرة. لا يقرأ إلا التطبيق الذي يظهر في المقدمة، ولا يقرأ أبدا ما على الشاشة أو ما تكتبه، ولا يغادر أي شيء الهاتف. لا يوقف أبدا الإعدادات وتطبيق الهاتف ولوحة المفاتيح.</string>
+
+    <string name="focus_times_up_title">انتهى الوقت</string>
+    <!-- The app, how long it was used today, its daily limit. -->
+    <string name="focus_times_up_message">⁨%1$s⁩: ⁨%2$s⁩ اليوم، من ⁨%3$s⁩ يوميا</string>
+    <string name="focus_times_up_hint">«فتح على أي حال» يتركه لبقية اليوم</string>
+    <string name="focus_hidden_title">ليس الآن</string>
+    <string name="focus_hidden_message">⁨%1$s⁩ ليس ضمن ملف التركيز ⁨%2$s⁩</string>
+    <string name="focus_one_more_minute">دقيقة أخرى</string>
+    <string name="focus_open_anyway">فتح على أي حال</string>
+    <string name="focus_close">إغلاق</string>
+    <string name="focus_duration_hours">%1$d س %2$d د</string>
+    <string name="focus_duration_minutes">%1$d د</string>
+
+    <string name="focus_toast_on">التركيز: ⁨%1$s⁩</string>
+    <string name="focus_toast_until">التركيز: ⁨%1$s⁩ حتى ⁨%2$s⁩</string>
+    <string name="focus_toast_off">التركيز متوقف</string>
+</resources>

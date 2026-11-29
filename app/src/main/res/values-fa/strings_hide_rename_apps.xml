@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Hiding and renaming apps (AppTweakStore, ui/HiddenAppsScreen.kt): settings › hidden apps, and the apps' long-press menus. -->
+<resources>
+    <!-- Long-press menu entries of an app in the drawer, the recent apps and on home. -->
+    <string name="app_tweaks_rename">تغییر نام</string>
+    <string name="app_tweaks_hide">پنهان کردن</string>
+    <string name="app_tweaks_unhide">نمایان کردن</string>
+
+    <string name="app_tweaks_settings">برنامه‌های پنهان</string>
+    <plurals name="app_tweaks_settings_subtitle">
+        <item quantity="one">%1$d پنهان · پنهان کردن و تغییر نام برنامه‌ها</item>
+        <item quantity="other">%1$d پنهان · پنهان کردن و تغییر نام برنامه‌ها</item>
+    </plurals>
+    <string name="app_tweaks_settings_none">پنهان کردن و تغییر نام برنامه‌ها</string>
+
+    <string name="app_tweaks_title">برنامه‌های پنهان</string>
+    <string name="app_tweaks_search">جستجوی برنامه‌ها</string>
+    <string name="app_tweaks_intro">برنامه‌های پنهان در کشو، برنامه‌های اخیر و جستجوی نوار دیده نمی‌شوند؛ اگر روی صفحه اصلی باشند همان‌جا می‌مانند. برنامه‌ای که نامش را عوض کنید همه‌جا با نام تازه‌اش دیده می‌شود. عامل‌ها می‌توانند هر دو را در ⁨~/.config/omalauncher/apps/apps.toml⁩ تغییر دهند.</string>
+    <!-- Whether typing a hidden app's whole name in the bar still finds it. -->
+    <string name="app_tweaks_find_hidden">پیدا کردن پنهان‌ها با نام کامل</string>
+    <string name="app_tweaks_on">روشن</string>
+    <string name="app_tweaks_off">خاموش</string>
+    <string name="app_tweaks_hidden_section">پنهان</string>
+    <string name="app_tweaks_shown_section">نمایان</string>
+    <string name="app_tweaks_show">نمایش</string>
+    <string name="app_tweaks_none">هیچ برنامه‌ای پیدا نشد</string>
+    <!-- Under a renamed app's name: the name it has of its own. -->
+    <string name="app_tweaks_own_name">قبلاً ⁨%1$s⁩</string>
+    <string name="app_tweaks_kind_linux">linux</string>
+    <string name="app_tweaks_kind_owl">برنامه owl</string>
+    <string name="app_tweaks_kind_shortcut">میان‌بر</string>
+    <string name="app_tweaks_kind_work">کاری</string>
+    <string name="app_tweaks_kind_clone">نسخه دوم</string>
+
+    <!-- %1$s is the app's own name. -->
+    <string name="app_tweaks_rename_title">تغییر نام ⁨%1$s⁩</string>
+    <string name="app_tweaks_rename_hint">همه‌جا به کار می‌رود: صفحه اصلی، کشو، برنامه‌های اخیر و جستجو</string>
+    <string name="app_tweaks_rename_confirm">تغییر نام</string>
+    <string name="app_tweaks_rename_reset">نام اصلی</string>
+</resources>

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The quick settings tiles (tiles/) and their page in settings. Tile names are capitalized like Android's own tiles. -->
+<resources>
+    <string name="qs_tiles_linux">Linux</string>
+    <string name="qs_tiles_terminal">ترمینال</string>
+    <string name="qs_tiles_ask">پرسش از عامل</string>
+    <string name="qs_tiles_not_installed">نصب نشده</string>
+    <string name="qs_tiles_installing">در حال نصب…</string>
+    <string name="qs_tiles_failed">راه‌اندازی ناموفق</string>
+    <string name="qs_tiles_removing">در حال حذف…</string>
+    <string name="qs_tiles_off">خاموش</string>
+    <string name="qs_tiles_starting">در حال شروع…</string>
+    <string name="qs_tiles_running">در حال اجرا</string>
+    <string name="qs_tiles_stopping">در حال خاموش شدن…</string>
+    <string name="qs_tiles_starts_linux">Linux را شروع می‌کند</string>
+    <string name="qs_tiles_needs_linux">راه‌اندازی Linux</string>
+    <string name="qs_tiles_starting_linux">در حال شروع Linux…</string>
+    <string name="qs_tiles_shut_down_title">\u200flinux خاموش شود؟</string>
+    <string name="qs_tiles_shut_down_body">برنامه‌ها و ترمینال‌های Linux را می‌بندد و عامل‌هایی را که در آن‌ها کار می‌کنند متوقف می‌کند؛ فایل‌ها و بسته‌ها می‌مانند. خاموش می‌ماند، حتی پس از راه‌اندازی مجدد، تا وقتی دوباره شروعش کنید.</string>
+    <string name="qs_tiles_title">کاشی‌های تنظیمات سریع</string>
+    <string name="qs_tiles_subtitle">linux، ترمینال و پرسش از عامل در تنظیمات سریع android</string>
+    <string name="qs_tiles_linux_about">نشان می‌دهد Linux در حال اجراست یا نه. با یک ضربه شروع یا خاموش می‌شود؛ فشار طولانی تنظیمات › linux را باز می‌کند.</string>
+    <string name="qs_tiles_terminal_about">ترمینال را باز می‌کند و اگر Linux خاموش باشد اول آن را شروع می‌کند.</string>
+    <string name="qs_tiles_ask_about">صفحه اصلی را با نواری آماده برای پرامپت به عاملتان باز می‌کند.</string>
+    <string name="qs_tiles_add">افزودن</string>
+    <string name="qs_tiles_added">به تنظیمات سریع اضافه شد</string>
+    <string name="qs_tiles_already_added">از قبل در تنظیمات سریع هست</string>
+    <string name="qs_tiles_add_failed">\u200fandroid آن را اضافه نکرد؛ از حالت ویرایش کشوی اعلان‌ها اضافه‌اش کنید</string>
+    <string name="qs_tiles_ask_opens">پرسش از عامل باز می‌کند</string>
+    <string name="qs_tiles_ask_type">صفحه‌کلید</string>
+    <string name="qs_tiles_ask_voice">صدا</string>
+    <string name="qs_tiles_ask_no_mic">میکروفون مجاز نیست، پس صفحه‌کلید باز می‌شود</string>
+    <string name="qs_tiles_hint">یا کشوی اعلان‌ها را تا آخر پایین بکشید، روی مداد ضربه بزنید و کاشی‌ها را به داخل بکشید.</string>
+</resources>

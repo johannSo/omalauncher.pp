@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Home's gestures beyond swiping up and down, their actions, and the accessibility service (ui/GesturesScreen.kt, ui/HomeGestures.kt, GestureAccessibility.kt). -->
+<resources>
+    <string name="gesture_double_tap">doppio tocco</string>
+    <string name="gesture_two_finger_up">due dita in su</string>
+    <string name="gesture_two_finger_down">due dita in giù</string>
+    <string name="gesture_pinch_in">pizzica per ridurre</string>
+    <string name="gesture_pinch_out">pizzica per allargare</string>
+    <!-- Home's error banner, while the panel a gesture opens doesn't compile; %1$s is the gesture (pinch in). -->
+    <string name="gesture_opens_nothing">%1$s non apre niente</string>
+
+    <string name="gesture_action_drawer">elenco app</string>
+    <string name="gesture_action_quick_settings">impostazioni rapide</string>
+    <string name="gesture_action_pages">pagine</string>
+    <string name="gesture_action_lock">blocca schermo</string>
+    <string name="gesture_action_recents">app recenti</string>
+    <!-- What a gesture does, in its row; %1$s is the command or the prompt. -->
+    <string name="gesture_action_linux_label">esegui: %1$s</string>
+    <string name="gesture_action_terminal_label">terminale: %1$s</string>
+    <string name="gesture_action_agent_label">chiedi: %1$s</string>
+
+    <string name="gesture_ask_app">un’app…</string>
+    <string name="gesture_ask_linux">un comando Linux…</string>
+    <string name="gesture_ask_terminal">un comando in un terminale…</string>
+    <string name="gesture_ask_agent">un prompt per l’agente…</string>
+    <!-- %1$s is the gesture (double tap). -->
+    <string name="gesture_linux_title">comando per %1$s</string>
+    <string name="gesture_linux_hint">viene eseguito in Linux senza una finestra propria; un’app grafica che avvia si apre come al solito</string>
+    <string name="gesture_terminal_title">comando nel terminale per %1$s</string>
+    <string name="gesture_terminal_hint">si apre in un terminale tutto suo, che si chiude quando il comando finisce: aggiungi ; exec bash per tenerlo aperto</string>
+    <string name="gesture_agent_title">prompt per %1$s</string>
+    <string name="gesture_agent_hint">inviato all’agente di programmazione predefinito, come lo invia la barra</string>
+    <string name="gesture_save">salva</string>
+    <string name="gesture_pick_app_title">app per %1$s</string>
+    <string name="gesture_search_apps">cerca app</string>
+    <string name="gesture_app_android">android</string>
+    <string name="gesture_app_linux">linux</string>
+    <string name="gesture_no_apps">nessuna app corrisponde</string>
+    <string name="gesture_hint_more">il doppio tocco funziona sullo spazio vuoto; gli scorrimenti a due dita e i pizzichi ovunque sulle pagine della home. style.toml accetta lo stesso sotto [gestures], anche per gli agenti: defaults.toml elenca tutte le azioni</string>
+
+    <!-- Toasts when a gesture can't do what it's set to. -->
+    <string name="gesture_panel_missing">%1$s non è un pannello che funziona</string>
+    <string name="gesture_app_missing">%1$s non è installata</string>
+    <string name="gesture_needs_accessibility">per questo attiva il servizio di accessibilità</string>
+
+    <string name="gesture_accessibility_off">blocca schermo e app recenti richiedono il servizio di accessibilità, che non è attivo</string>
+    <string name="gesture_accessibility_turn_on">attiva</string>
+    <string name="gesture_accessibility_title">servizio di accessibilità</string>
+    <string name="gesture_accessibility_on">● attivo: blocca schermo e app recenti funzionano</string>
+    <string name="gesture_accessibility_is_off">○ non attivo</string>
+    <string name="gesture_accessibility_what">Android permette a un’app di bloccare lo schermo o mostrare le app recenti solo tramite un servizio di accessibilità. OmaLauncher++ ne ha uno che fa solo questo: quando fai un gesto impostato per bloccare lo schermo o per le app recenti, lo chiede ad Android, come farebbe il tasto di accensione o il tasto delle app recenti.</string>
+    <string name="gesture_accessibility_not">Non chiede ad Android nessun evento e non può leggere cosa c’è sullo schermo o cosa scrivi. Android avviserà che i servizi di accessibilità possono vedere e controllare lo schermo: è ciò che un servizio potrebbe chiedere, non ciò che fa questo. Resta disattivato finché non lo attivi, e puoi disattivarlo lì in qualsiasi momento.</string>
+    <string name="gesture_accessibility_steps">Per attivarlo, apri le impostazioni di accessibilità, trova OmaLauncher++ gesti tra le app installate e attivalo. Se Android dice che è un’impostazione con limitazioni, apri le informazioni app, tocca ⋮, consenti le impostazioni con limitazioni e riprova.</string>
+    <string name="gesture_accessibility_open">apri impostazioni di accessibilità</string>
+    <string name="gesture_accessibility_app_info">informazioni app</string>
+    <string name="gesture_accessibility_done">fatto</string>
+    <!-- Android's accessibility settings list the service with these. -->
+    <string name="gesture_accessibility_label">OmaLauncher++ gesti</string>
+    <string name="gesture_accessibility_description">Permette ai gesti della home di bloccare lo schermo e mostrare le app recenti, nient’altro. Non legge niente sullo schermo e non vede niente di quello che scrivi.</string>
+</resources>

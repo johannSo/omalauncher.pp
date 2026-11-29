@@ -6,6 +6,7 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import dev.omalauncher.pp.ui.KeyIndicated
+import dev.omalauncher.pp.ui.LauncherDirection
 import dev.omalauncher.pp.ui.home.PinShortcutDialog
 import dev.omalauncher.pp.apps.shortcutLabel
 import dev.omalauncher.pp.system.AppLanguage
@@ -27,6 +28,11 @@ class PinShortcutActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // A plain Application while a backup or device transfer runs: no runtime to add the shortcut to.
+        if (application !is App) {
+            finish()
+            return
+        }
         val request =
             getSystemService(LauncherApps::class.java)
                 .getPinItemRequest(intent)
@@ -40,16 +46,18 @@ class PinShortcutActivity : ComponentActivity() {
         }
         setContent {
             KeyIndicated {
-                PinShortcutDialog(
-                    label = shortcutLabel(info),
-                    from = catalog.apps.firstOrNull { it.component.packageName == info.`package` && it.user == info.userHandle }?.label,
-                    loadIcon = { catalog.iconOf(info) },
-                    onAdd = {
-                        catalog.accept(request)?.let { runtime.widgets.shortcuts.addAndroidShortcut(it, runtime.widgets.activePage) }
-                        finish()
-                    },
-                    onDismiss = ::finish,
-                )
+                LauncherDirection {
+                    PinShortcutDialog(
+                        label = shortcutLabel(info),
+                        from = catalog.apps.firstOrNull { it.component.packageName == info.`package` && it.user == info.userHandle }?.label,
+                        loadIcon = { catalog.iconOf(info) },
+                        onAdd = {
+                            catalog.accept(request)?.let { runtime.widgets.shortcuts.addAndroidShortcut(it, runtime.widgets.activePage) }
+                            finish()
+                        },
+                        onDismiss = ::finish,
+                    )
+                }
             }
         }
     }

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- settings › values from other apps (ui/OtherAppsRow.kt, widgets/ExternalValues.kt). -->
+<resources>
+    <string name="owl_intents_setting">قيم من تطبيقات أخرى</string>
+    <string name="owl_intents_setting_off">غير مفعّل: لا يمكن لأي تطبيق تحديد ما تعرضه الأدوات</string>
+    <string name="owl_intents_setting_on">مفعّل: يمكن لـ tasker وتطبيقات أخرى تعيين القيم في الأدوات التي تقبلها</string>
+    <string name="owl_intents_allow">سماح</string>
+    <string name="owl_intents_deny">إيقاف</string>
+</resources>

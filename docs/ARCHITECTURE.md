@@ -33,6 +33,18 @@ a module folder; the OWL language is under
 - `app/src/main/cpp/wlbridge.c`: JNI for unix sockets with fd passing, shm
   mapping, per-surface pixel stores, and compositing them into a window's
   `ANativeWindow`
+- `app/src/main/cpp/scene3d.c`: a 3D scene's work per triangle, a port of the
+  Kotlin in owl's `Space3d.kt` that gives the same numbers (`SceneNativeTest`);
+  `Scene3d` takes it as its `SceneKernel` and works without one
+- `app/src/main/cpp/mesh3d.c`: building a mesh (smooth corner normals, the
+  `Bsp` tree, reading OBJ files), in the same library; owl's `MeshKernels`
+  holds it, set in `App`, and the Kotlin it ports runs where it isn't set
+  (`MeshNativeTest`). The native tests build the C for the machine they run
+  on (`HostNative`) and are skipped without a compiler
+- `app/src/main/cpp/pixels.c`: frost's blur and icon masks, with the Kotlin
+  kept as the fallback (`PixelsNativeTest`)
+- `app/src/main/cpp/procstat.c`: `ProcShim`'s count of CPU time, with the
+  Kotlin kept as the fallback (`ProcStatNativeTest`)
 - `wayland/`: the Wayland server in Kotlin (wl_compositor, wl_shm,
   wl_subcompositor, wl_seat, wl_output, xdg_wm_base, xdg-decoration, and
   text-input-v3 for where a client's text cursor is) and
@@ -44,7 +56,9 @@ a module folder; the OWL language is under
   palette, panels and dialogs, icons, key focus, the keyboard); `home/` is the
   home screen, the bar and its app list, folders and tiles; `settings/` the
   settings pages and first-run setup; `files/` Files and the editor;
-  `store/` the widget store and sharing; `voice/` the Voice screen and speech
+  `store/` the widget store and sharing; `voice/` the Voice screen
+- `voice/`: what Voice runs on: its session with an agent, the agents' links,
+  speech to text (the phone's recognizer or Parakeet) and text to speech
 - `apps/`: the phone's Android apps, their shortcuts and usage (icon packs
   are `ui/IconPacks.kt`)
 - `net/`: HTTPS with pinning, WebSocket, the local network
@@ -72,7 +86,11 @@ the surface's pixel store, outside the server lock, and hands the buffer back
 right away. Each window's `WindowRenderer` runs on its own thread: at vsync it
 snapshots the surface tree, redraws only the dirty region of the SurfaceView
 (everything, if a surface moved or appeared), posts, and then sends the frame
-callbacks. Hidden windows get no frame callbacks, so their clients stop
+callbacks. The SurfaceView has a few buffers that take turns, and the whole
+window is locked each time: locking only the dirty region makes Android copy
+the rest of the frame from the buffer on screen, which cost more than the
+drawing. `BufferDamage` keeps what each buffer missed while the others were
+drawn, and that is what gets repainted. Hidden windows get no frame callbacks, so their clients stop
 drawing.
 
 ## Browser tiles
@@ -207,8 +225,10 @@ script bundles, and the download fetches the files it lists in
 is 180), keeping what arrived across interrupted attempts. Changing the second updates Linux installs through the steps
 above.
 
-Guest processes die with the app (`--kill-on-exit`), so the Wayland protocol,
-the socket and the guest environment carry no state across an update.
+Guest processes die with the app, so the Wayland protocol, the socket and the
+guest environment carry no state across an update. A guest command's leftover
+children die when it exits (`--kill-on-exit`), except an app's, whose command
+may only start it (`Proot.process`, `Runtime.launchApp`).
 
 Settings › Linux (and the quick settings tile) can shut an installed Linux
 down (`Runtime.shutDownLinux`): once pacman is done, every guest process is
@@ -221,7 +241,7 @@ OmaLauncher++.)
 
 ## Speech
 
-`ui/voice/Speech.kt` turns speech into text for Voice, the prompt bar and
+`voice/Speech.kt` turns speech into text for Voice, the prompt bar and
 widgets' dictation. It listens with Parakeet (`Parakeet.kt`) when the user has
 downloaded it in the voice settings and the language is one of its 25;
 otherwise with the phone's recognizer: Google's on-device one first, then the

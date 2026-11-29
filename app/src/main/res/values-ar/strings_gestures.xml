@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Home's gestures beyond swiping up and down, their actions, and the accessibility service (ui/GesturesScreen.kt, ui/HomeGestures.kt, GestureAccessibility.kt). -->
+<resources>
+    <string name="gesture_double_tap">نقر مزدوج</string>
+    <string name="gesture_two_finger_up">إصبعان للأعلى</string>
+    <string name="gesture_two_finger_down">إصبعان للأسفل</string>
+    <string name="gesture_pinch_in">ضم الإصبعين</string>
+    <string name="gesture_pinch_out">تباعد الإصبعين</string>
+    <!-- Home's error banner, while the panel a gesture opens doesn't compile; %1$s is the gesture (pinch in). -->
+    <string name="gesture_opens_nothing">⁨%1$s⁩ لا يفتح شيئا</string>
+
+    <string name="gesture_action_drawer">درج التطبيقات</string>
+    <string name="gesture_action_quick_settings">الإعدادات السريعة</string>
+    <string name="gesture_action_pages">الصفحات</string>
+    <string name="gesture_action_lock">قفل الشاشة</string>
+    <string name="gesture_action_recents">التطبيقات الأخيرة</string>
+    <!-- What a gesture does, in its row; %1$s is the command or the prompt. -->
+    <string name="gesture_action_linux_label">تشغيل: ⁨%1$s⁩</string>
+    <string name="gesture_action_terminal_label">الطرفية: ⁨%1$s⁩</string>
+    <string name="gesture_action_agent_label">اسأل: ⁨%1$s⁩</string>
+
+    <string name="gesture_ask_app">تطبيق…</string>
+    <string name="gesture_ask_linux">أمر Linux…</string>
+    <string name="gesture_ask_terminal">أمر في الطرفية…</string>
+    <string name="gesture_ask_agent">طلب للوكيل…</string>
+    <!-- %1$s is the gesture (double tap). -->
+    <string name="gesture_linux_title">أمر لـ ⁨%1$s⁩</string>
+    <string name="gesture_linux_hint">يعمل في Linux دون نافذة خاصة به؛ وأي تطبيق رسومي يشغّله يُفتح كالمعتاد</string>
+    <string name="gesture_terminal_title">أمر الطرفية لـ ⁨%1$s⁩</string>
+    <string name="gesture_terminal_hint">يُفتح في طرفية خاصة به تُغلق حين ينتهي الأمر: أضف ; exec bash لإبقائها مفتوحة</string>
+    <string name="gesture_agent_title">طلب لـ ⁨%1$s⁩</string>
+    <string name="gesture_agent_hint">يُرسل إلى وكيل البرمجة الافتراضي، كما يرسل الشريط الطلبات</string>
+    <string name="gesture_save">حفظ</string>
+    <string name="gesture_pick_app_title">تطبيق لـ ⁨%1$s⁩</string>
+    <string name="gesture_search_apps">ابحث في التطبيقات</string>
+    <string name="gesture_app_android">android</string>
+    <string name="gesture_app_linux">linux</string>
+    <string name="gesture_no_apps">لا توجد تطبيقات مطابقة</string>
+    <string name="gesture_hint_more">النقر المزدوج يعمل على المساحة الفارغة، والسحب بإصبعين والضم في أي مكان من صفحات الشاشة الرئيسية. يقبل style.toml الشيء نفسه تحت [gestures]، للوكلاء أيضا: يسرد defaults.toml كل الإجراءات</string>
+
+    <!-- Toasts when a gesture can't do what it's set to. -->
+    <string name="gesture_panel_missing">⁨%1$s⁩ ليست لوحة تعمل</string>
+    <string name="gesture_app_missing">⁨%1$s⁩ غير مثبت</string>
+    <string name="gesture_needs_accessibility">فعّل خدمة سهولة الاستخدام لهذا</string>
+
+    <string name="gesture_accessibility_off">قفل الشاشة والتطبيقات الأخيرة يحتاجان إلى خدمة سهولة الاستخدام، وهي غير مفعّلة</string>
+    <string name="gesture_accessibility_turn_on">تفعيل</string>
+    <string name="gesture_accessibility_title">خدمة سهولة الاستخدام</string>
+    <string name="gesture_accessibility_on">● مفعّلة: قفل الشاشة والتطبيقات الأخيرة يعملان</string>
+    <string name="gesture_accessibility_is_off">○ غير مفعّلة</string>
+    <string name="gesture_accessibility_what">لا يسمح Android لتطبيق بقفل الشاشة أو عرض التطبيقات الأخيرة إلا عبر خدمة سهولة استخدام. لدى OmaLauncher++ خدمة تفعل ذلك فقط: حين تقوم بإيماءة معيّنة لقفل الشاشة أو للتطبيقات الأخيرة، تطلب ذلك من Android، كما يفعل زر التشغيل أو زر التطبيقات الأخيرة.</string>
+    <string name="gesture_accessibility_not">لا تطلب من Android أي أحداث، ولا تستطيع قراءة ما على الشاشة أو ما تكتبه. سيحذّر Android من أن خدمات سهولة الاستخدام يمكنها رؤية شاشتك والتحكم فيها: هذا ما يمكن لخدمة أن تطلبه، لا ما تفعله هذه الخدمة. تبقى غير مفعّلة حتى تفعّلها، ويمكنك إيقافها من هناك في أي وقت.</string>
+    <string name="gesture_accessibility_steps">لتفعيلها، افتح إعدادات سهولة الاستخدام، وابحث عن OmaLauncher++ gestures بين التطبيقات المثبتة، وفعّلها. إذا قال Android إنه إعداد مقيد، فافتح معلومات التطبيق، وانقر ⋮، واسمح بالإعدادات المقيدة، ثم أعد المحاولة.</string>
+    <string name="gesture_accessibility_open">فتح إعدادات سهولة الاستخدام</string>
+    <string name="gesture_accessibility_app_info">معلومات التطبيق</string>
+    <string name="gesture_accessibility_done">تم</string>
+    <!-- Android's accessibility settings list the service with these. -->
+    <string name="gesture_accessibility_label">OmaLauncher++ gestures</string>
+    <string name="gesture_accessibility_description">تتيح لإيماءات الشاشة الرئيسية قفل الشاشة وعرض التطبيقات الأخيرة، ولا شيء غير ذلك. لا تقرأ شيئا على الشاشة ولا ترى شيئا مما تكتبه.</string>
+</resources>

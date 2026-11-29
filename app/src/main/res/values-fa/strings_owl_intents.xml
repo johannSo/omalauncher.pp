@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- settings › values from other apps (ui/OtherAppsRow.kt, widgets/ExternalValues.kt). -->
+<resources>
+    <string name="owl_intents_setting">مقدارها از برنامه‌های دیگر</string>
+    <string name="owl_intents_setting_off">خاموش: هیچ برنامه‌ای نمی‌تواند تعیین کند ابزارک‌ها چه نشان دهند</string>
+    <string name="owl_intents_setting_on">روشن: tasker و برنامه‌های دیگر می‌توانند در ابزارک‌هایی که مقدار می‌پذیرند مقدار بگذارند</string>
+    <string name="owl_intents_allow">اجازه</string>
+    <string name="owl_intents_deny">خاموش</string>
+</resources>

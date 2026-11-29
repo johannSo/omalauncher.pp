@@ -604,8 +604,14 @@ class WidgetServices(
             },
         )
 
-    /** One app as `android.drawer` and `android.strip` list them; see [drawer]. */
-    private fun appValue(hit: AppHit): Value {
+    /**
+     * One app as `android.drawer` and `android.strip` list them; see [drawer]. [voice] is the session's canTalk, asked
+     * once for the whole list: it asks the package manager, which took long enough per app to freeze home.
+     */
+    private fun appValue(
+        hit: AppHit,
+        voice: Boolean,
+    ): Value {
         val dot = hit.hasDot
         return Obj(
             mapOf(
@@ -624,7 +630,8 @@ class WidgetServices(
                 // Whether `icon` draws anything: its silhouette, with monochrome icons. Without one, the drawer shows the initials.
                 "hasIcon" to bool(appIconOf(runtime, hit.key, LauncherStyle.monochromeIcons) != null),
                 "initials" to Str(initials(hit.label)),
-                "actions" to Lst(hit.actionWords().map(::Str)),
+                // Voice's only with someone to talk to and a way to hear the user (owl 26).
+                "actions" to Lst(hit.actionWords(voice = voice).map(::Str)),
                 "score" to Num(Math.round(runtime.usage.score(hit.key) * 10.0) / 10.0),
                 "last" to (runtime.usage.last(hit.key)?.let { Num((it / 1000).toDouble()) } ?: Null),
             ),
@@ -641,9 +648,10 @@ class WidgetServices(
     private fun strip(): Value {
         // Not before every kind of app is listed: the ones missing would push in as their kind arrived.
         val apps = if (runtime.appsListed) recentApps(runtime, STRIP_APPS) else emptyList()
+        val voice = runtime.voice.canTalk
         return Obj(
             mapOf(
-                "apps" to Lst(apps.map(::appValue)),
+                "apps" to Lst(apps.map { appValue(it, voice) }),
                 "vertical" to bool(runtime.widgets.stripVertical),
                 "monochrome" to bool(LauncherStyle.monochromeIcons),
                 "bare" to bool(LauncherStyle.bareAppIcons),
@@ -681,12 +689,13 @@ class WidgetServices(
         // Focus mode hides the apps the profile on leaves out, from the drawer and its search alike, hidden ones too.
         val focus = runtime.focus.active?.profile
         val (hidden, shown) = hits.filter { runtime.focus.allows(it, focus) }.partition { it.hidden }
+        val voice = runtime.voice.canTalk
         val work = if (apps.workProfiles.isEmpty()) Null else Obj(mapOf("paused" to bool(apps.workProfiles.any { apps.paused(it) })))
         val space = apps.privateSpace?.let { Obj(mapOf("locked" to bool(it.locked), "hidden" to bool(it.hidden), "settings" to bool(apps.privateSettings))) } ?: Null
         return Obj(
             mapOf(
-                "apps" to Lst(shown.take(Builtins.MAX_LIST).map(::appValue)),
-                "hidden" to Lst(hidden.take(Builtins.MAX_LIST).map(::appValue)),
+                "apps" to Lst(shown.take(Builtins.MAX_LIST).map { appValue(it, voice) }),
+                "hidden" to Lst(hidden.take(Builtins.MAX_LIST).map { appValue(it, voice) }),
                 "findHidden" to bool(AppTweakStore.current.findHidden),
                 "linux" to Str(linuxWord(runtime.bootstrap.state.value)),
                 "monochrome" to bool(LauncherStyle.monochromeIcons),
@@ -721,7 +730,7 @@ class WidgetServices(
         val voltage = intent?.getIntExtra(BatteryManager.EXTRA_VOLTAGE, -1)?.takeIf { it > 0 }?.let { it / 1000.0 }
         // Hidden extras most phones fill in while plugged in, in µA and µV, and 0 otherwise.
         fun charger(name: String) = intent?.getIntExtra(name, 0)?.takeIf { it > 0 && !onBattery }
-        val chargeTime = if (Build.VERSION.SDK_INT >= 28) manager?.computeChargeTimeRemaining()?.takeIf { it >= 0 } else null
+        val chargeTime = manager?.computeChargeTimeRemaining()?.takeIf { it >= 0 }
         fun num(v: Number?) = v?.let { Num(it.toDouble()) } ?: Null
         return Obj(
             mapOf(
@@ -768,7 +777,7 @@ class WidgetServices(
         when (name) {
             // Named after the command (btop, dua, ...) unless the widget passes a name.
             "terminal" -> runtime.terminal("$arg; exec bash", args.getOrNull(1)?.toString() ?: arg.substringBefore(' '))
-            "app" -> runtime.launch(arg)
+            "app" -> runtime.launchApp(arg)
             // Any scheme an app handles: tel:, geo:, mailto:, ... One nothing handles mustn't crash the launcher.
             "url" -> if (!context.openUrl(arg)) Toast.makeText(context, context.getString(R.string.widgets_no_app_opens, arg), Toast.LENGTH_SHORT).show()
             "launcher" -> launcherAction?.invoke(arg)
@@ -887,6 +896,9 @@ class WidgetServices(
                 ShellResult("", "too many redirects", -1)
             } catch (e: IOException) {
                 ShellResult("", listOfNotNull(e.message ?: e.toString(), LocalNetwork.hint(context, url)).joinToString("; "), -1)
+            } catch (e: IllegalArgumentException) {
+                // A header Android won't send: an empty name, a line break or a control character in one.
+                ShellResult("", "a header can't be sent: ${e.message ?: e}", -1)
             }
         }
 

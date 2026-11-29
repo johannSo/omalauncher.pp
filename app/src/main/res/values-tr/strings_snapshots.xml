@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings › linux › snapshots: snapshots of the Linux system to roll back to. -->
+<resources>
+    <string name="snapshots_title">anlık görüntüler</string>
+    <string name="snapshots_row_none">henüz yok · bir şeyi bozan güncellemeyi geri al</string>
+    <plurals name="snapshots_row">
+        <item quantity="one">geri dönülebilecek %d anlık görüntü</item>
+        <item quantity="other">geri dönülebilecek %d anlık görüntü</item>
+    </plurals>
+    <string name="snapshots_body">Anlık görüntü, Linux sistemini olduğu gibi saklar: paketlerini ve /etc, /usr, /var ve /opt içindeki her şeyi. Birini geri yüklemek, bir şeyi bozan güncellemeyi geri alır. Kendi dosyaların olan /root ve /home, sen başka türlü seçmedikçe olduğu gibi kalır. Anlık görüntüler aralarında değişmeyenleri paylaşır, bu yüzden bir güncellemeden sonraki görüntü yalnızca değişenler kadar yer kaplar.</string>
+    <string name="snapshots_storage">%1$s boş · anlık görüntüler %2$s kullanıyor</string>
+    <string name="snapshots_take">şimdi görüntü al</string>
+    <string name="snapshots_low_space">depolama az: yer yoksa güncelleme öncesi anlık görüntü atlanır</string>
+    <string name="snapshots_list">anlık görüntüler</string>
+    <string name="snapshots_none">henüz yok</string>
+    <string name="snapshots_options">seçenekler</string>
+    <string name="snapshots_option_before_update">güncellemelerden önce</string>
+    <string name="snapshots_option_on">görüntü al</string>
+    <string name="snapshots_option_off">alma</string>
+    <string name="snapshots_option_keep">sakla</string>
+    <string name="snapshots_option_keep_hint">en yenileri; sonraki anlık görüntü daha eskileri siler</string>
+    <string name="snapshots_option_home">/root, /home</string>
+    <string name="snapshots_option_home_in">görüntülere dahil</string>
+    <string name="snapshots_option_home_out">dışarıda</string>
+    <string name="snapshots_reason_update">bir güncellemeden önce</string>
+    <string name="snapshots_reason_manual">elle alındı</string>
+    <!-- Why it was taken, what deleting it frees, how big the system it holds is. -->
+    <string name="snapshots_details">%1$s · kendine ait %2$s · %3$s sistem</string>
+    <string name="snapshots_restore">geri yükle</string>
+    <string name="snapshots_delete">sil</string>
+    <string name="snapshots_restore_ask">linux bu anlık görüntüye geri döndürülsün mü?</string>
+    <string name="snapshots_restore_body">Linux kapanır, o anki haline döner ve yeniden başlar: o zamandan beri yüklenen ya da güncellenen paketler de geri döner. /root ve /home olduğu gibi kalır.</string>
+    <string name="snapshots_restore_body_home">Linux kapanır, o anki haline döner ve yeniden başlar: o zamandan beri yüklenen ya da güncellenen paketler de, /root ve /home da geri döner. Orada o zamandan beri değişen dosyalar kaybolur.</string>
+    <string name="snapshots_restore_home">/root, /home</string>
+    <string name="snapshots_restore_home_keep">koru</string>
+    <string name="snapshots_restore_home_back">geri döndür</string>
+    <string name="snapshots_delete_ask">bu anlık görüntü silinsin mi?</string>
+    <string name="snapshots_job_taking">anlık görüntü alınıyor</string>
+    <string name="snapshots_job_restoring">anlık görüntü geri yükleniyor</string>
+    <string name="snapshots_step_scanning">sistem okunuyor…</string>
+    <string name="snapshots_step_storing">%1$s / %2$s saklandı</string>
+    <string name="snapshots_step_saving">kaydediliyor…</string>
+    <string name="snapshots_step_unpacking">%1$d / %2$d dosya</string>
+    <string name="snapshots_step_swapping">yerine koyuluyor…</string>
+    <string name="snapshots_no_room">anlık görüntü yok: %1$s boş alan gerekiyor, %2$s var</string>
+    <string name="snapshots_no_room_restore">geri yüklemek için yeterli alan yok: %1$s boş alan gerekiyor, %2$s var</string>
+    <string name="snapshots_ran_out">depolama azaldığı için anlık görüntü durdu</string>
+    <string name="snapshots_gone">bu anlık görüntü artık yok</string>
+    <string name="snapshots_damaged">bir anlık görüntü dosyası bozuk (%1$s); hiçbir şey değiştirilmedi</string>
+</resources>

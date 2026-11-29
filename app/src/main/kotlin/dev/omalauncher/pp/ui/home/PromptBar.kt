@@ -95,7 +95,7 @@ import dev.omalauncher.pp.ui.TextSize
 import dev.omalauncher.pp.ui.keyActivated
 import dev.omalauncher.pp.ui.settings.SettingsPage
 import dev.omalauncher.pp.ui.tile
-import dev.omalauncher.pp.ui.voice.Speech
+import dev.omalauncher.pp.voice.Speech
 
 /**
  * How the prompt bar was summoned from outside it; Send asks the agent with what's typed (the panel's ask row),
@@ -285,7 +285,7 @@ internal fun PromptBar(
                     // Takes no room: it shows over the recent apps strip rather than pushing it into the grid.
                     .layout { measurable, constraints ->
                         val p = measurable.measure(constraints)
-                        layout(p.width, 0) { p.place(0, -p.height) }
+                        layout(p.width, 0) { p.placeRelative(0, -p.height) }
                     }.background(Palette.background)
                     .clickable { speech.error = null }
                     .padding(horizontal = 10.dp, vertical = 4.dp),
@@ -587,7 +587,7 @@ private class AboveAnchor(
         layoutDirection: LayoutDirection,
         popupContentSize: IntSize,
     ) = IntOffset(
-        anchorBounds.left.coerceAtMost(windowSize.width - popupContentSize.width).coerceAtLeast(0),
+        (if (layoutDirection == LayoutDirection.Ltr) anchorBounds.left else anchorBounds.right - popupContentSize.width).coerceAtMost(windowSize.width - popupContentSize.width).coerceAtLeast(0),
         (anchorBounds.top - popupContentSize.height - gap).coerceAtLeast(0),
     )
 }

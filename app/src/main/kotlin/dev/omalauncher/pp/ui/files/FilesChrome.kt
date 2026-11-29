@@ -38,6 +38,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Popup
 import androidx.compose.ui.window.PopupProperties
+import dev.omalauncher.pp.ui.LauncherDirection
 import dev.omalauncher.pp.storage.PhoneStorage
 import dev.omalauncher.pp.R
 import dev.omalauncher.pp.linux.GuestEntry
@@ -46,6 +47,7 @@ import dev.omalauncher.pp.ui.Glyph
 import dev.omalauncher.pp.ui.Icons
 import dev.omalauncher.pp.ui.LauncherStyle
 import dev.omalauncher.pp.ui.MenuItems
+import dev.omalauncher.pp.ui.LeftToRight
 import dev.omalauncher.pp.ui.Mono
 import dev.omalauncher.pp.ui.Palette
 import dev.omalauncher.pp.ui.PanelPadding
@@ -69,6 +71,8 @@ internal fun Breadcrumbs(
     val crumbs = listOf((if (phone) stringResource(R.string.files_place_phone_folders) else "/") to root) + parts.indices.map { i -> parts[i] to root + parts.take(i + 1).joinToString("/") }
     val state = rememberLazyListState()
     LaunchedEffect(path) { state.scrollToItem(crumbs.lastIndex) }
+    // A path reads from the left in every language.
+    LeftToRight {
     LazyRow(
         Modifier.bleed(PanelPadding),
         state = state,
@@ -86,6 +90,7 @@ internal fun Breadcrumbs(
                 style = Mono.copy(color = if (last) Palette.accent else Palette.muted),
             )
         }
+    }
     }
 }
 
@@ -259,6 +264,6 @@ internal fun MenuPopup(
     alignment: Alignment = Alignment.TopEnd,
 ) {
     Popup(alignment = alignment, onDismissRequest = onDismiss, properties = PopupProperties(focusable = true)) {
-        Box(Modifier.holdsKeys()) { MenuItems(items, onDismiss, minWidth = 200.dp, itemPadding = 13.dp) }
+        LauncherDirection { Box(Modifier.holdsKeys()) { MenuItems(items, onDismiss, minWidth = 200.dp, itemPadding = 13.dp) } }
     }
 }

@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Focus mode and app timers (focus/): settings › focus, the time's-up screen, the bar's "focus …" and FocusGuard. -->
+<resources>
+    <string name="focus_title">concentrazione</string>
+    <!-- Settings' row: the profile that's on. -->
+    <string name="focus_subtitle_on">attivo: %1$s</string>
+    <plurals name="focus_timers_count">
+        <item quantity="one">%1$d timer app</item>
+        <item quantity="many">%1$d timer app</item>
+        <item quantity="other">%1$d timer app</item>
+    </plurals>
+
+    <string name="focus_profiles">modalità concentrazione</string>
+    <string name="focus_profiles_hint">Finché un profilo è attivo, le app che esclude sono nascoste dall’elenco app, dalla ricerca, dalle app recenti e dalla home. Puoi anche scrivere nella barra focus e il nome di un profilo, oppure focus off; focus lavoro 25m lo tiene attivo per 25 minuti.</string>
+    <string name="focus_new_profile">nuovo profilo</string>
+    <string name="focus_create">crea</string>
+    <string name="focus_name_taken">un altro profilo ha già quel nome, oppure è una parola riservata dalla barra (off)</string>
+    <string name="focus_turn_on">attiva</string>
+    <string name="focus_turn_off">disattiva</string>
+    <string name="focus_edit">modifica</string>
+    <string name="focus_delete">elimina</string>
+    <string name="focus_delete_title">eliminare %1$s?</string>
+    <string name="focus_delete_message">Il profilo viene eliminato, con le sue app e la sua programmazione. Le tue app restano come sono.</string>
+    <string name="focus_until_off">finché non lo disattivi</string>
+    <!-- How long a profile is turned on for: "for 25m". -->
+    <string name="focus_for">per %1$s</string>
+    <string name="focus_status_off">non attivo</string>
+    <string name="focus_status_on">attivo</string>
+    <string name="focus_status_until">attivo fino alle %1$s</string>
+    <string name="focus_status_scheduled">attivo da programmazione fino alle %1$s</string>
+    <plurals name="focus_allows_apps">
+        <item quantity="one">lascia passare %1$d app</item>
+        <item quantity="many">lascia passare %1$d app</item>
+        <item quantity="other">lascia passare %1$d app</item>
+    </plurals>
+    <plurals name="focus_blocks_apps">
+        <item quantity="one">nasconde %1$d app</item>
+        <item quantity="many">nasconde %1$d app</item>
+        <item quantity="other">nasconde %1$d app</item>
+    </plurals>
+
+    <string name="focus_rename">rinomina</string>
+    <string name="focus_apps_mode">app</string>
+    <string name="focus_apps_only">solo queste</string>
+    <string name="focus_apps_except">tutte tranne queste</string>
+    <string name="focus_dnd">non disturbare</string>
+    <string name="focus_yes">sì</string>
+    <string name="focus_no">no</string>
+    <string name="focus_dnd_needed">Prima Android deve permettere al launcher di gestire Non disturbare.</string>
+    <string name="focus_schedule">programmazione</string>
+    <string name="focus_schedule_none">nessuna</string>
+    <string name="focus_schedule_weekly">settimanale</string>
+    <string name="focus_schedule_from">dalle</string>
+    <string name="focus_schedule_to">alle</string>
+    <string name="focus_schedule_no_days">Scegli i giorni in cui si attiva.</string>
+    <string name="focus_apps">app</string>
+    <string name="focus_search_apps">trova un’app</string>
+    <string name="focus_kind_linux">linux</string>
+    <string name="focus_kind_owl">owl</string>
+    <string name="focus_kind_shortcut">scorciatoia</string>
+
+    <string name="focus_timers">timer app</string>
+    <string name="focus_timers_hint">Un limite giornaliero per ogni app Android. Quando è esaurito, aprire l’app dal launcher mostra prima una schermata di tempo scaduto. Puoi impostare il timer anche tenendo premuta un’app.</string>
+    <string name="focus_add_timer">aggiungi timer</string>
+    <string name="focus_pick_app">scegli un’app</string>
+    <string name="focus_limit_title">%1$s al giorno</string>
+    <string name="focus_no_limit">nessun limite</string>
+    <string name="focus_remove">rimuovi</string>
+    <!-- Used today, of the app's limit: "12m of 30m today". -->
+    <string name="focus_timer_used">%1$s di %2$s oggi</string>
+    <string name="focus_usage_needed">I timer contano il tempo di utilizzo di ogni app, che Android condivide solo con l’accesso ai dati di utilizzo.</string>
+    <string name="focus_allow">consenti</string>
+    <string name="focus_action_timer">timer app</string>
+
+    <string name="focus_outside">fuori dal launcher</string>
+    <string name="focus_guard_explain">Timer e modalità concentrazione fermano le app aperte da OmaLauncher++. Per fermarle ovunque vengano aperte, da una notifica, da un’altra app o dalle app recenti, attiva OmaLauncher++ concentrazione nelle impostazioni di accessibilità di Android. Legge solo quale app passa in primo piano, mai cosa c’è sullo schermo o cosa scrivi, e Impostazioni, il telefono e la tastiera non vengono mai fermati. Android potrebbe chiederti prima di consentire le impostazioni con limitazioni nelle informazioni app del launcher, come fa per le app che non vengono da uno store. Resta disattivato finché non lo attivi tu.</string>
+    <string name="focus_guard_on">attivo</string>
+    <string name="focus_guard_off">non attivo</string>
+    <string name="focus_guard_open">impostazioni di accessibilità</string>
+    <string name="focus_file_hint">Gli agenti possono modificare tutto questo in ~/.config/omalauncher/focus/focus.toml.</string>
+
+    <string name="focus_guard_label">OmaLauncher++ concentrazione</string>
+    <string name="focus_guard_summary">Modalità concentrazione e timer app per le app aperte fuori dal launcher</string>
+    <string name="focus_guard_description">Permette alla modalità concentrazione e ai timer app di OmaLauncher++ di fermare le app aperte fuori dal launcher: da una notifica, da un’altra app o dalle app recenti. Legge solo quale app passa in primo piano, mai cosa c’è sullo schermo o cosa scrivi, e niente lascia il telefono. Impostazioni, il telefono e la tastiera non vengono mai fermati.</string>
+
+    <string name="focus_times_up_title">tempo scaduto</string>
+    <!-- The app, how long it was used today, its daily limit. -->
+    <string name="focus_times_up_message">%1$s: %2$s oggi, su %3$s al giorno</string>
+    <string name="focus_times_up_hint">apri comunque la lascia stare per il resto della giornata</string>
+    <string name="focus_hidden_title">non ora</string>
+    <string name="focus_hidden_message">%1$s non è nel profilo di concentrazione %2$s</string>
+    <string name="focus_one_more_minute">ancora 1 minuto</string>
+    <string name="focus_open_anyway">apri comunque</string>
+    <string name="focus_close">chiudi</string>
+    <string name="focus_duration_hours">%1$d h %2$d min</string>
+    <string name="focus_duration_minutes">%1$d min</string>
+
+    <string name="focus_toast_on">concentrazione: %1$s</string>
+    <string name="focus_toast_until">concentrazione: %1$s fino alle %2$s</string>
+    <string name="focus_toast_off">concentrazione disattivata</string>
+</resources>

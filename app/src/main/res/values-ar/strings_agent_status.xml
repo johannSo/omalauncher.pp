@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Coding agents reporting to Android (AgentStatus.kt): their notifications, and the switch in settings › agents. -->
+<resources>
+    <string name="agent_status_channel">وكلاء البرمجة</string>
+    <string name="agent_status_channel_description">ما يفعله كل وكيل برمجة في الطرفية: انتهى، أو ينتظرك، أو يطلب إذنا</string>
+    <!-- A notification's title: the agent, then the folder it works in. -->
+    <string name="agent_status_title">⁨%1$s⁩ · ⁨%2$s⁩</string>
+    <!-- A notification's text: the status, then what it's about (the prompt, the tool, the last message). -->
+    <string name="agent_status_line">⁨%1$s⁩ · ⁨%2$s⁩</string>
+    <string name="agent_status_running">يعمل</string>
+    <string name="agent_status_input">ينتظرك</string>
+    <string name="agent_status_permission">يطلب إذنا</string>
+    <string name="agent_status_permission_terminal">يطلب إذنا في الطرفية</string>
+    <string name="agent_status_done">انتهى</string>
+    <string name="agent_status_allow">سماح</string>
+    <string name="agent_status_deny">رفض</string>
+    <string name="agent_status_setting">الإشعارات</string>
+    <string name="agent_status_setting_description">تحصل كل جلسة في الطرفية على إشعار يخبرك متى انتهت أو متى تنتظرك، ويمكن الرد على طلب الإذن من هناك. إعدادات الإشعارات لديك تحدد صوتها.</string>
+    <string name="agent_status_on">مفعّل</string>
+    <string name="agent_status_off">غير مفعّل</string>
+</resources>

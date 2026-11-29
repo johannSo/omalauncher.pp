@@ -2,6 +2,7 @@ package dev.omalauncher.pp.voice
 
 import android.content.Context
 import android.net.ConnectivityManager
+import android.net.Uri
 import android.net.NetworkCapabilities
 import android.os.Handler
 import android.os.Looper
@@ -14,6 +15,7 @@ import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import dev.omalauncher.pp.system.AppLanguage
+import dev.omalauncher.pp.BuildConfig
 import dev.omalauncher.pp.R
 import dev.omalauncher.pp.linux.AGENTS
 import dev.omalauncher.pp.linux.Agent
@@ -21,13 +23,15 @@ import dev.omalauncher.pp.linux.AgentStore
 import dev.omalauncher.pp.linux.JobState
 import dev.omalauncher.pp.linux.Proot
 import dev.omalauncher.pp.linux.killTree
-import dev.omalauncher.pp.ui.voice.Speaker
-import dev.omalauncher.pp.ui.voice.Speech
+import dev.omalauncher.pp.wayland.GuestImages
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.MainScope
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import org.json.JSONArray
 import org.json.JSONObject
 import java.io.File
+import java.lang.ref.Reference
 import java.util.concurrent.Executors
 
 /**
@@ -45,7 +49,10 @@ class VoiceSession(
 ) {
     enum class Phase { Off, Starting, Idle, Thinking, Working, Approval }
 
-    /** A line of the conversation: [who] is "you", "agent", "note" or "image" ([text] then a file in [dir]). */
+    /**
+     * A line of the conversation: [who] is "you", "agent", "note", "image" (one the agent read: [text] is a file in
+     * [dir], a bar, then its guest path) or "you-image" (one the user attached: [text] is its file, a bar, its guest path).
+     */
     data class Entry(
         val who: String,
         val text: String,
@@ -64,6 +71,27 @@ class VoiceSession(
         val key: String,
         val choices: List<String>? = null,
     )
+
+    /**
+     * What the next prompt is about, as an edit button asks: [prompt] goes to the agent before what the user says
+     * first, and [note] shows in the conversation until then.
+     */
+    data class About(
+        val note: String,
+        val prompt: String,
+    )
+
+    /** Something that goes with the next message: a picture saved in Linux ([file], seen there as [guestPath]), or text pasted. */
+    sealed interface Attachment {
+        data class Picture(
+            val file: File,
+            val guestPath: String,
+        ) : Attachment
+
+        data class Pasted(
+            val text: String,
+        ) : Attachment
+    }
 
     /** The agents that can talk: installed, and with a link. */
     val voiceAgents: List<Agent> get() = agents.installed.filter { it.bin in VOICE_LINKS }
@@ -106,6 +134,9 @@ class VoiceSession(
      */
     fun opensFor(agent: Agent?) = talksTo(agent) && Speech.available(context)
 
+    /** Whether there's someone to talk to and a way to be heard: an installed agent with a link, and speech recognition. */
+    val canTalk get() = voiceAgents.isNotEmpty() && Speech.available(context)
+
     /** The agent the screen opens with next, from the AI bar; null for the last one used. */
     private var wanted: Agent? = null
 
@@ -129,6 +160,58 @@ class VoiceSession(
         private set
     val transcript = mutableStateListOf<Entry>()
 
+    /** Pictures and text added since the last message: they go with the next one, said or typed. */
+    val attached = mutableStateListOf<Attachment>()
+
+    /** Pictures being copied in, so the screen can say so. */
+    var attaching by mutableIntStateOf(0)
+        private set
+
+    /**
+     * Where attached pictures are kept for the agent: in Linux, so it reads them with its own tools, and in its home
+     * rather than /tmp, so a conversation continued after the launcher restarts still finds them.
+     */
+    private val pictures = GuestImages(context, File(proot.home, ".cache/omalauncher/voice-images"), proot::guestPath, prefix = "picture")
+
+    /**
+     * Copies the picture at [uri] into Linux to go with the next message. [keep] is held until it's copied: content a
+     * keyboard sends can only be read while the object it came with lives.
+     */
+    fun attachPicture(
+        uri: Uri,
+        mime: String? = null,
+        keep: Any? = null,
+    ) {
+        attaching++
+        scope.launch {
+            val file =
+                withContext(Dispatchers.IO) {
+                    // The last ones only: older conversations show a blank where theirs were.
+                    pictures.dir.listFiles()?.sortedBy { it.lastModified() }?.dropLast(MAX_PICTURES - 1)?.forEach { it.delete() }
+                    pictures.save(uri, mime).also { Reference.reachabilityFence(keep) }
+                }
+            attaching--
+            val guest = file?.let(pictures::guestPath)
+            if (file == null || guest == null) {
+                file?.delete()
+                notice = str(R.string.voice_attach_failed)
+                return@launch
+            }
+            attached += Attachment.Picture(file, guest)
+        }
+    }
+
+    /** Adds pasted [text] to go with the next message. */
+    fun attachText(text: String) {
+        if (text.isNotBlank()) attached += Attachment.Pasted(text.trim())
+    }
+
+    /** Takes [a] off the next message; a picture's file goes with it. */
+    fun detach(a: Attachment) {
+        attached.remove(a)
+        if (a is Attachment.Picture) files.execute { a.file.delete() }
+    }
+
     /** The reply being written now, before it joins [transcript]. */
     var reply by mutableStateOf("")
         private set
@@ -149,6 +232,8 @@ class VoiceSession(
     fun loggingIn() {
         stopAgent()
         notice = null
+        // The prompt that found it signed out told it nothing: the next one tells it again.
+        aboutSent?.let { about = it }
     }
 
     /** When the task in progress started (ms), for the time shown. */
@@ -177,6 +262,15 @@ class VoiceSession(
 
     /** Opened anew: the next [wake] puts the conversation aside and starts a new one. */
     private var anew = false
+
+    /** What the next prompt is about, from [openedAnew]; null once it's been sent, or when opened about nothing. */
+    private var about: About? = null
+
+    /** Whether [about]'s note is in [transcript] already. */
+    private var aboutNoted = false
+
+    /** [about] once sent, for [loggingIn]: an agent that wasn't signed in never read it. */
+    private var aboutSent: About? = null
 
     /** Prompts sent since the agent started, for [VOICE_REMINDER]. */
     private var sent = 0
@@ -236,30 +330,31 @@ class VoiceSession(
     }
     private val settingsFile get() = File(dir, "settings.json")
 
+    /**
+     * The settings as saved. The states below start with them instead of being written in init: the first to ask for
+     * the session can be the drawer's snapshotFlow, whose snapshot is read-only, and a write there throws (1.9.0 and
+     * 1.9.1 crashed at each start that way, once a setting was changed).
+     */
+    private val saved = readJson(settingsFile)
+
     /** The language it listens and reads aloud in, a tag ("de"); null for the launcher's. */
-    var language by mutableStateOf<String?>(null)
+    // Saved in three letters ("deu") before Speaker named the engine's languages in two.
+    var language by mutableStateOf(saved?.optString("language")?.ifEmpty { null }?.let(AppLanguage::short))
         private set
 
     /** The voice replies are read in, by name; null for the engine's choice for [language]. */
-    var voice by mutableStateOf<String?>(null)
+    var voice by mutableStateOf(saved?.optString("voice")?.ifEmpty { null })
         private set
 
     /** How fast replies are read: 1 is the engine's normal speed; a little faster by default, as replies can be long. */
-    var rate by mutableFloatStateOf(DEFAULT_RATE)
+    var rate by mutableFloatStateOf(saved?.optDouble("rate", DEFAULT_RATE.toDouble())?.toFloat()?.takeIf { it in 0.5f..2f } ?: DEFAULT_RATE)
         private set
 
     /** How long a pause after what's been said sends it, in milliseconds; 0 for only a tap on the orb. */
-    var sendAfter by mutableLongStateOf(DEFAULT_SEND_AFTER)
+    var sendAfter by mutableLongStateOf(saved?.optLong("sendAfter", DEFAULT_SEND_AFTER)?.takeIf { it in SEND_AFTER } ?: DEFAULT_SEND_AFTER)
         private set
 
     init {
-        readJson(settingsFile)?.let { s ->
-            // Saved in three letters ("deu") before Speaker named the engine's languages in two.
-            language = s.optString("language").ifEmpty { null }?.let(AppLanguage::short)
-            voice = s.optString("voice").ifEmpty { null }
-            rate = s.optDouble("rate", DEFAULT_RATE.toDouble()).toFloat().takeIf { it in 0.5f..2f } ?: DEFAULT_RATE
-            sendAfter = s.optLong("sendAfter", DEFAULT_SEND_AFTER).takeIf { it in SEND_AFTER } ?: DEFAULT_SEND_AFTER
-        }
         speaker.use(language, voice, rate)
     }
 
@@ -324,6 +419,7 @@ class VoiceSession(
             anew = false
             if (!busy && approvals.isEmpty()) putAside()
         }
+        noteAbout()
         // No agent that talks: the screen says which to install, and nothing starts.
         if (agent != null && process?.isAlive != true) start()
     }
@@ -338,7 +434,8 @@ class VoiceSession(
 
     fun ask(text: String) {
         val said = text.trim()
-        if (said.isEmpty()) return
+        // Pictures or text alone go too, but not as the answer to a question on screen: they wait for a message.
+        if (said.isEmpty() && (attached.isEmpty() || approvals.isNotEmpty())) return
         if (agent == null) return
         notice = null
         hushed = false
@@ -370,7 +467,16 @@ class VoiceSession(
             since = System.currentTimeMillis()
         }
         turns++
-        transcript += Entry("you", said)
+        val parts = attached.toList()
+        attached.clear()
+        for (a in parts) {
+            transcript +=
+                when (a) {
+                    is Attachment.Picture -> Entry("you-image", a.file.path + "|" + a.guestPath)
+                    is Attachment.Pasted -> Entry("you", a.text)
+                }
+        }
+        if (said.isNotEmpty()) transcript += Entry("you", said)
         saveTranscript()
         saveSession()
         phase = Phase.Thinking
@@ -379,7 +485,21 @@ class VoiceSession(
             asked = lastEvent
             heardBack = false
         }
-        link?.prompt(withNote(said))
+        val message = withAttachments(said, parts)
+        // What the button it was opened from is about comes first, with the first thing said.
+        val text = about?.let { "${it.prompt}\n\n$message" } ?: message
+        about?.let { aboutSent = it }
+        about = null
+        link?.prompt(withNote(text))
+    }
+
+    /** [about]'s note at the end of the conversation, once, so the user sees what the agent will be told. */
+    private fun noteAbout() {
+        val a = about ?: return
+        if (agent == null || aboutNoted) return
+        aboutNoted = true
+        transcript += Entry("note", a.note)
+        saveTranscript()
     }
 
     /**
@@ -487,15 +607,26 @@ class VoiceSession(
         stopAgent()
         load(to)
         saveSettings()
+        noteAbout()
         start()
     }
 
     /**
      * Opened from the drawer, the AI bar or a terminal, not back from Recents: a new conversation, the last one put
      * aside for [resume]. Not while a task runs, nor when nothing has been said yet (the agent keeps running then).
-     * Called before the screen's [opened], so the agent doesn't start with the old conversation first.
+     * Called before the screen's [opened], so the agent doesn't start with the old conversation first. [about] is
+     * what it was opened for, like changing a widget; opened plainly, an earlier one that wasn't sent is dropped.
      */
-    fun openedAnew() {
+    fun openedAnew(about: About? = null) {
+        // The note of one that was never sent goes: a conversation with nothing said isn't put aside, and it'd stay.
+        val old = this.about
+        if (old != null && aboutNoted && transcript.lastOrNull() == Entry("note", old.note)) {
+            transcript.removeAt(transcript.lastIndex)
+            saveTranscript()
+        }
+        this.about = about
+        aboutSent = null
+        aboutNoted = false
         anew = true
         if (screens > 0) wake()
     }
@@ -504,6 +635,7 @@ class VoiceSession(
     fun startOver() {
         if (agent == null || busy) return
         putAside()
+        noteAbout()
         if (process?.isAlive != true) start()
     }
 
@@ -523,6 +655,8 @@ class VoiceSession(
             return
         }
         val keep = session?.takeIf { said() }
+        about = null
+        aboutSent = null
         stopAgent()
         if (keep != null) {
             keepPrevious(a, keep, transcript.toList())
@@ -543,7 +677,7 @@ class VoiceSession(
     }
 
     /** Whether the user said anything in this conversation: one with only notes isn't worth keeping. */
-    private fun said() = transcript.any { it.who == "you" }
+    private fun said() = said(transcript)
 
     /** The conversation aside for [resume] and a new one begun; the agent is stopped when it was in the old one. */
     private fun putAside() {
@@ -553,6 +687,7 @@ class VoiceSession(
         stopAgent()
         if (id != null) keepPrevious(a, id, transcript.toList())
         transcript.clear()
+        aboutNoted = false
         saveTranscript()
         files.execute { sessionFile(a.bin).delete() }
         session = null
@@ -577,6 +712,7 @@ class VoiceSession(
         anyAge: Boolean = false,
     ) {
         agent = to
+        aboutNoted = false
         always.clear()
         // The last agent's trouble isn't this one's.
         notice = null
@@ -684,7 +820,8 @@ class VoiceSession(
         process = null
         val code = runCatching { p.exitValue() }.getOrDefault(-1)
         val said = complaints.joinToString(" ").lowercase()
-        Log.i(TAG, "${agent?.bin} exited $code: ${said.takeLast(300)}")
+        // The agent's output can quote the conversation: release logs get only its length.
+        Log.i(TAG, "${agent?.bin} exited $code" + if (BuildConfig.DEBUG) ": ${said.takeLast(300)}" else ", ${said.length} chars of output")
         val wasBusy = busy
         turns = 0
         approvals.clear()
@@ -1039,6 +1176,36 @@ class VoiceSession(
                 Act.Verb.Tool to R.string.voice_do_tool,
             )
 
+        /**
+         * What the agent is sent for [said] with [parts]: each picture's path, which every agent can open with its own
+         * tools, and pasted text whole, fenced. Just [said] with nothing attached.
+         */
+        internal fun withAttachments(
+            said: String,
+            parts: List<Attachment>,
+        ): String {
+            if (parts.isEmpty()) return said
+            val lines = mutableListOf<String>()
+            for (a in parts) {
+                when (a) {
+                    is Attachment.Picture -> lines += "[The user attached a picture: ${a.guestPath} — look at it.]"
+                    is Attachment.Pasted -> {
+                        // Longer than any run of backticks in it, so a code block inside doesn't end the fence.
+                        val fence = "`".repeat(maxOf(3, (Regex("`+").findAll(a.text).maxOfOrNull { it.value.length } ?: 0) + 1))
+                        lines += "[The user pasted this:]\n$fence\n${a.text}\n$fence"
+                    }
+                }
+            }
+            if (said.isNotEmpty()) lines += said
+            return lines.joinToString("\n\n")
+        }
+
+        /** Whether the user said anything in [lines], a picture alone too. */
+        internal fun said(lines: List<Entry>) = lines.any { it.who == "you" || it.who == "you-image" }
+
+        /** Attached pictures kept in Linux. */
+        private const val MAX_PICTURES = 30
+
         const val DEFAULT_RATE = 1.25f
 
         /** The pauses that can send what's been said, 0 for none (a tap sends). */
@@ -1062,11 +1229,49 @@ class VoiceSession(
          * ICU counts CJK as word characters and the JVM doesn't, and Chinese has no word breaks to find anyway.
          */
         private const val EDGE = "[\\s\\p{P}]*"
+
+        /** How an Arabic word in -an ends, as speech-to-text writes it: a bare alef, or with the tanween before or after it. */
+        private const val AN = "(?:ا\\u064B?|\\u064Bا)"
+
+        /** Persian ی and ک, or the Arabic letters speech-to-text may write for them. */
+        private const val Y = "[یي]"
+        private const val K = "[کك]"
+
+        /** Inside a Persian compound (نمی‌خوام): a half-space, a space or nothing. */
+        private const val ZW = "[\\u200C ]?"
+
+        /** تأیید as it's spelled: تأیید, تایید, تائید. */
+        private const val TAYID = "ت[أا][یيئ]${Y}د"
+
+        /**
+         * After an Arabic yes that is also the first word of Persian sentences: not when a Persian sentence goes on,
+         * told by a letter only Persian has before any punctuation ("تمام فایل‌ها…" is all files, "موافق نیستم" I don't agree).
+         */
+        private const val NOT_PERSIAN = "(?!\\s+[^\\p{P}]*[پچژگکی\\u200C])"
         internal val YES =
             Regex(
                 "^$EDGE(?:(?:yes|yeah|yep|sure|ok|okay|allow|allowed|approve|go ahead|do it|go|fine|alright|please do|" +
                     "ja|klar|si|sí|vale|claro|oui|ouais|d'accord|d’accord|vas-y|vas y|bien sûr|sim|pode|ya|iya|boleh|oke|да|конечно|давай|хорошо|ладно|можно|" +
-                    "звісно|гаразд|добре|можна)(?![\\p{L}\\p{N}])" +
+                    "звісно|гаразд|добре|можна|evet|tamam|tamamdır|olur|tabii|tabi|elbette|onayla|onaylıyorum|izin ver|devam et|sì|certo|certamente|va bene|d'accordo|d’accordo|vai pure|procedi|fallo|consenti|autorizza|" +
+                    // Vietnamese; capitals listed where speech-to-text may start with one (no UNICODE_CASE).
+                    "vâng|ừ|Ừ|ừm|Ừm|dạ được|đồng ý|Đồng ý|cho phép|làm đi|tiếp tục|được rồi|Được rồi|chắc chắn rồi)(?![\\p{L}\\p{N}])" +
+                    // Vietnamese yes, but only alone: "có thể…" (can …) and "được…" start other sentences.
+                    "|(?:có|Có|được|Được|dạ|Dạ)(?=$EDGE$)" +
+                    // Arabic, with the spellings speech-to-text gives a hamza (أ ا إ). The letter check after it keeps
+                    // "نعمل…" (we work …) and "تماما…" from counting as نعم and تمام.
+                    "|(?:نعم|[أاإ]يو[هةا]|موافق$NOT_PERSIAN|[أا]وافق|تمام$NOT_PERSIAN|حسن$AN|طيب|ماشي|[أا]كيد|بالت[أا]كيد|طبع$AN|بالطبع|تفضل|[أاإ]سمح|سماح|السماح|مسموح|" +
+                    "[أا]وكي|[أا]وكيه|[أا]وك|[اإ]فعلها|[اإ]فعل ذلك|[اإ]فعل هذا|نفذ ذلك|نفذه|نفذها|لا ب[أا]س|لا مانع|لا مشكل[ةه])(?![\\p{L}\\p{N}])" +
+                    // Arabic yes, but only alone: "أجل المهمة" (postpone the task), "ممكن…" (could you …), "تابع…" and
+                    // "افعل…" start other sentences.
+                    "|(?:[أا]جل|ممكن|جيد|صح|صحيح|تابع|[أا]كمل|كمل|[اإ]ستمر|[اإ]فعل|نفذ|[إاأ]ي|[إا]يه|[آأا]ه|يلا|هيا)(?=$EDGE$)" +
+                    // Persian, with ی / ي, ک / ك and the half-space as speech-to-text writes them.
+                    "|(?:بله|بل$Y|[آا]ره|[آا]ر$Y|باشه|باشد|حتم$AN|او$K$Y|او$K${Y}ه|ا$K$Y|قبوله|قبول دارم|قبول م$Y$ZW${K}نم|موافقم|" +
+                    "$TAYID م$Y$ZW${K}نم|$TAYID شد|$TAYID${K}ن|$TAYID ${K}ن|اجازه بده|اجازه م$Y${ZW}ده?م|اجازه دادم|مجازه|مجاز است|" +
+                    "انجام بده|انجامش بده|اجرا ${K}ن|اجراش ${K}ن|ادامه بده|شروع ${K}ن|بزن بر${Y}م|بفرما|بفرما[یيئ]${Y}د|" +
+                    "درسته|خوبه|عال${Y}ه|حله|مش${K}ل$Y ن${Y}ست|اش${K}ال$Y ندار[هد]|ع${Y}ب$Y ندار[هد]|مانع$Y ندار[هد]|چرا ${K}ه نه)(?![\\p{L}\\p{N}])" +
+                    // Persian yes, but only alone: the "not" comes after these ("اجازه نده" don't allow, "قبول نمی‌کنم",
+                    // "تایید نکن"), "البته که نه" is of course not, and "برو به…" (go to …) starts another sentence.
+                    "|(?:اجازه|مجاز|قبول|$TAYID|البته|انجام|ادامه|اجرا|درست|خوب|عال$Y|برو|ب${K}ن)(?=$EDGE$)" +
                     // Ukrainian yes, but only alone: a Russian sentence often starts with it ("so, …").
                     "|так(?=$EDGE$)" +
                     "|是|好|可以|行|对|嗯|はい|ええ|うん|いいよ|どうぞ|お願い)",
@@ -1076,7 +1281,22 @@ class VoiceSession(
             Regex(
                 "^$EDGE(?:no|nope|deny|don't|do not|stop|cancel|never mind|nevermind|nein|non|não|nao|tidak|jangan|" +
                     "non merci|annule|arrête|laisse tomber|pas question|" +
+                    // Turkish İ has no lower case match without UNICODE_CASE, so both are listed.
+                    "no grazie|annulla|lascia perdere|lascia stare|non farlo|fermati|assolutamente no|" +
+                    "hayır|hayır teşekkürler|yok|olmaz|istemiyorum|İstemiyorum|gerek yok|iptal|iptal et|İptal|İptal et|dur|vazgeç|boş ver|yapma|" +
+                    "không|không cần|không được|không, cảm ơn|thôi|thôi khỏi|khỏi|hủy|hủy bỏ|đừng|Đừng|đừng làm|Đừng làm|dừng lại|bỏ qua|" +
                     "nggak|gak|enggak|нет|не надо|не нужно|стоп|отмена|ні|не треба|скасуй|" +
+                    // Arabic, with the spellings speech-to-text gives a hamza (أ ا إ), ة / ه and ى / ي.
+                    "لا|ل[أا]ء?|كلا|لا،? شكر$AN|[إاأ]لغاء|[أا]لغ[يه]?|[أا]لغها|توقف|قف|وقف|[أا]وقف|[أا]وقفه|[أا]وقفها|كف[ىي]|كفاي[ةه]|" +
+                    "لا تفعل|لا تفعل ذلك|لا تفعل هذا|لا تفعلها|لا تنفذ|لا تنفذه|لا تنفذها|لا تسمح|لا [أا]ريد|لا [أا]وافق|غير موافق|[أا]رفض|رفض|مرفوض|ممنوع|" +
+                    "لا داعي|لا يهم|[اإ]نس[ىي]?|[اإ]نس[ىي]? ال[أا]مر|دعك من ذلك|دعك من هذا|خلاص|بلاش|" +
+                    // Persian, with ی / ي, ک / ك and the half-space as speech-to-text writes them. توقف is in the Arabic.
+                    "نه|نه نه|نه[،,]? ممنون|نه[،,]? مرس$Y|نه[،,]? متش${K}رم|نخ${Y}ر|نه خ${Y}ر|لغو|لغو ${K}ن|لغوش ${K}ن|${K}نسل|${K}نسل ${K}ن|${K}نسلش ${K}ن|" +
+                    "متوقف ${K}ن|متوقفش ${K}ن|متوقف شو|وا${Y}سا|وا${Y}ستا|ا${Y}ست|ب[ایي]?${Y}ست|بس ${K}ن|بسه|بس است|${K}اف${Y}ه|${K}اف$Y است|" +
+                    "ن${K}ن|ا${Y}ن ${K}ار رو ن${K}ن|ا${Y}ن ${K}ار را ن${K}ن|انجام نده|انجامش نده|اجرا ن${K}ن|اجراش ن${K}ن|ادامه نده|اجازه نده|اجازه نم$Y${ZW}ده?م|اجازه ن${Y}ست|مجاز ن${Y}ست|" +
+                    "نم$Y${ZW}خواه?م|لازم ن${Y}ست|ن${Y}از$Y? ن${Y}ست|موافق ن${Y}ستم|مخالفم|قبول ن${Y}ست|قبول ن${K}ن|قبول نم$Y$ZW${K}نم|$TAYID ن${K}ن|$TAYID نم$Y$ZW${K}نم|" +
+                    "رد|رد ${K}ن|ردش ${K}ن|رد م$Y$ZW${K}نم|ب$Y${ZW}خ${Y}ال|ب$Y${ZW}خ${Y}الش|ب$Y${ZW}خ${Y}ال شو|ب$Y${ZW}خ${Y}الش شو|ولش|ولش ${K}ن|مهم ن${Y}ست|فراموشش ${K}ن|فراموش ${K}ن|" +
+                    "ه${Y}چ$Y|اصل$AN|ابد$AN|هرگز|به ه${Y}چ وجه|" +
                     "不要|不用|不行|不|别|算了|いいえ|いや|だめ|ダメ|やめて|キャンセル)$EDGE$",
                 RegexOption.IGNORE_CASE,
             )
@@ -1087,9 +1307,13 @@ class VoiceSession(
          */
         internal val ALWAYS =
             Regex(
-                "^$EDGE(?:(?:yes|yeah|yep|sure|ok|okay|ja|si|sí|oui|sim|ya|iya|да|так)$EDGE|(?:是|好|はい)$EDGE)?" +
-                    "(?:allow always|always|immer|siempre|toujours|sempre|selalu|всегда|завжди|总是|始终|一直|永远|いつも|常に|ずっと)" +
-                    "(?:$EDGE(?:allow it|allow|erlauben|autoriser|允许|許可))?$EDGE$",
+                "^$EDGE(?:(?:yes|yeah|yep|sure|ok|okay|ja|si|sí|sì|certo|oui|sim|ya|iya|да|так|evet|tamam|có|Có|vâng|ừ|Ừ|được|Được|نعم|[أا]جل|[أاإ]يو[هةا]|موافق|تمام|طيب|[أا]وكي|بله|[آا]ره|باشه|حتم$AN|البته|او$K$Y)$EDGE|(?:是|好|はい)$EDGE)?" +
+                    "(?:allow always|always|immer|siempre|toujours|sempre|selalu|всегда|завжди|总是|始终|一直|永远|いつも|常に|ずっと|her zaman|hep|daima|consenti sempre|luôn luôn|luôn cho phép|cho phép luôn|luôn|" +
+                    // Arabic: دائما with ئ or ي, and "allow always" in the orders it is said.
+                    "(?:(?:[أاإ]سمح|[أاإ]سمح به|[أاإ]سمح بذلك|السماح|سماح)$EDGE)?دا[ئي]م$AN|سماح دائم|دوم$AN|على الدوام|في كل مر[ةه]|كل مر[ةه]|" +
+                    // Persian: همیشه, the card's word, and "allow always" in the orders it is said. دائما is in the Arabic.
+                    "(?:(?:اجازه بده|اجازه|مجاز)$EDGE)?(?:برا$Y )?هم${Y}شه|اجازه هم${Y}شگ$Y|هم${Y}شگ$Y|همواره|هر بار|هر دفعه|دا\\u06CCم$AN)" +
+                    "(?:$EDGE(?:allow it|allow|erlauben|autoriser|izin ver|consenti|autorizza|cho phép|[أاإ]سمح|[أاإ]سمح به|[أاإ]سمح بذلك|السماح|سماح|مسموح|اجازه بده|اجازه م$Y${ZW}ده?م|اجازه|مجاز|مجازه|مجاز است|مجاز باشه|مجاز باشد|允许|許可))?$EDGE$",
                 RegexOption.IGNORE_CASE,
             )
 

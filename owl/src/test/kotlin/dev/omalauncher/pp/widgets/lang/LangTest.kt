@@ -88,6 +88,104 @@ class LangTest {
         return el.props["text"]!!(Env.root(host)).toString()
     }
 
+    /** wttr.in gives "-0" for a temperature just under zero; today shows it through num(), which has no negative zero. */
+    @Test fun numOfMinusZeroShowsAsZero() {
+        assertEquals("0°", text("\"${'$'}{num(t)}°\"", "state t = \"-0\""))
+        assertEquals("-3°", text("\"${'$'}{num(t)}°\"", "state t = \"-3\""))
+        val today = java.io.File("../app/src/main/assets/widgets/10-today.owl").readText()
+        assertFalse(Regex("""\$\{get\((cur|day|d), "(temp_|FeelsLike|maxtemp|mintemp)""").containsMatchIn(today))
+    }
+
+    /**
+     * today with Open-Meteo picked: its answer fills what the tile and the screen read, in the units picked, and
+     * while the phone's place is known wttr isn't asked, so the place goes to one service only.
+     */
+    @Test fun todayReadsOpenMeteo() {
+        val p = Compiler.compile(java.io.File("../app/src/main/assets/widgets/10-today.owl").readText())
+        val h = TestHost(p)
+
+        fun slot(name: String) = p.globals.indexOfFirst { it.name == name }.also { assertTrue(name, it >= 0) }
+
+        fun read(name: String) = h.read(slot(name)).toString()
+
+        fun url(name: String) = (p.globals[slot(name)] as Global.Source).arg!!(Env.root(h)).toString()
+        val hours = (0 until 72).joinToString(",")
+        h.slots[slot("now")] = Num(1795900000.0)
+        // "use my location" on, and the phone's place.
+        h.slots[slot("here")] = bool(true)
+        h.slots[slot("loc")] = Json.parse("""{"granted": true, "available": true, "lat": 52.5163, "lon": 13.3777}""")
+        h.slots[slot("meteo")] =
+            Json.parse(
+                """{"timezone": "Europe/Berlin",
+                "current": {"time": "2026-11-28T21:15", "temperature_2m": -1.6, "relative_humidity_2m": 71, "apparent_temperature": -6.6, "weather_code": 2,
+                  "pressure_msl": 1036.3, "wind_speed_10m": 14.7, "wind_direction_10m": 118, "is_day": 0, "visibility": 35780.0, "uv_index": 0.4},
+                "hourly": {"time": [$hours], "temperature_2m": [$hours], "precipitation_probability": [$hours], "weather_code": [$hours]},
+                "daily": {"time": ["2026-11-28", "2026-11-29", "2026-11-30"], "weather_code": [3, 71, 51],
+                  "temperature_2m_max": [0.6, 0.0, 1.1], "temperature_2m_min": [-2.4, -4.0, -0.3],
+                  "sunrise": ["2026-11-28T07:49", "2026-11-29T07:51", "2026-11-30T07:52"],
+                  "sunset": ["2026-11-28T15:58", "2026-11-29T15:57", "2026-11-30T15:56"],
+                  "precipitation_probability_max": [0, 40, 10], "precipitation_sum": [0.0, 2.54, 0.1], "moon_phase": [0.649, 0.686, 0.722]}}""",
+            )
+        // wttr by default: it gets the place, to two decimals, and Open-Meteo nothing.
+        assertEquals("https://wttr.in/52.52,13.38?format=j1", url("wx"))
+        assertEquals("null", url("meteo"))
+        assertEquals("false", read("ready"))
+
+        h.slots[slot("feed")] = Str("open-meteo")
+        assertEquals("null", url("wx"))
+        assertTrue(url("meteo"), url("meteo").startsWith("https://api.open-meteo.com/v1/forecast?latitude=52.52&longitude=13.38&"))
+        assertEquals("true", read("ready"))
+        assertEquals("-2", read("tempNow"))
+        assertEquals("-7", read("feels"))
+        assertEquals("116", read("code"))
+        assertEquals("partly cloudy", read("desc"))
+        assertEquals("true", read("night"))
+        assertEquals("[07:49, 15:58]", read("sun"))
+        assertEquals("ESE", read("windDir"))
+        assertEquals("15 km/h", read("windSpeed"))
+        assertEquals("0% · 0.0 mm", read("rainToday"))
+        assertEquals("1036 hPa", read("pressure"))
+        assertEquals("36 km", read("visibility"))
+        assertEquals("Waning Gibbous", read("moonPhase"))
+        assertEquals("80", read("moonLit"))
+        val days = h.read(slot("days")) as Lst
+        assertEquals(3, days.items.size)
+        assertEquals("{date: 2026-11-29, lo: -4, hi: 0, code: 326, rain: 40}", days.items[1].toString())
+        // Eight three-hour steps from the one that holds the place's own now, 21:15, whatever the phone's hour is.
+        val steps = h.read(slot("steps")) as Lst
+        assertEquals(8, steps.items.size)
+        assertEquals("{hr: 21, t: 21, rain: 21, code: 122}", steps.items[0].toString())
+
+        // °F on a tap, worked out here: Open-Meteo answered in °C and km/h.
+        h.slots[slot("unitChoice")] = Str("F")
+        assertEquals("29", read("tempNow"))
+        assertEquals("9 mph", read("windSpeed"))
+        assertEquals("31 inHg", read("pressure"))
+        assertEquals("22 mi", read("visibility"))
+
+        // A typed city: Open-Meteo's own search finds it, by the name before the comma, and wttr still isn't asked.
+        // Submitting it turns "use my location" off, whose place would win otherwise.
+        h.slots[slot("city")] = Str("New York, US")
+        h.slots[slot("here")] = bool(false)
+        assertTrue(url("found"), url("found").startsWith("https://geocoding-api.open-meteo.com/v1/search?name=New%20York&count=1&"))
+        assertEquals("null", url("meteo"))
+        h.slots[slot("found")] = Json.parse("""{"results": [{"name": "New York", "latitude": 40.71427, "longitude": -74.00597, "country": "United States"}]}""")
+        assertTrue(url("meteo"), url("meteo").startsWith("https://api.open-meteo.com/v1/forecast?latitude=40.71&longitude=-74.01&"))
+        assertEquals("null", url("wx"))
+        assertEquals("New York", read("placeName"))
+    }
+
+    /** A list literal that isn't constant hands over its items, to be read one by one like a model's at: [x, y, z]. */
+    @Test fun listLiteralsKeepTheirItems() {
+        val p = Compiler.compile("widget \"t\" {\nstate x = 3\nText { text: [1, x, x * 2] }\nText { text: [1, 2] }\n}")
+        val env = Env.root(TestHost(p))
+        val (live, fixed) = p.root.map { (it as WNode.Element).props.getValue("text") }
+        assertEquals(listOf(1.0, 3.0, 6.0), live.items!!.map { it.num(env, 0.0) })
+        assertEquals("[1, 3, 6]", live(env).toString())
+        assertNull(fixed.items)
+        assertNotNull(fixed.const)
+    }
+
     private fun compileError(src: String): String =
         try {
             Compiler.compile(src)
@@ -96,6 +194,21 @@ class LangTest {
         } catch (e: CompileError) {
             Source(src).format(e)
         }
+
+    /** A short offending line prints in full; a huge one is windowed, so the message stays small (no OOM from a link). */
+    @Test fun formatWindowsAHugeLine() {
+        val short = compileError("widget \"x\" { size: 2x2; let a = 1 @ }")
+        assertTrue(short, short.contains("let a = 1 @"))
+        assertFalse(short, short.contains("…"))
+
+        val huge = compileError("widget \"x\" {\n  let a = \"${"A".repeat(1_000_000)}\" @\n}")
+        assertTrue("message stayed small: ${huge.length}", huge.length < 400)
+        assertTrue(huge, huge.contains("…"))
+        // The caret still points somewhere inside the shown window.
+        val lines = huge.lines()
+        assertEquals('^', lines.last().trim().single())
+        assertTrue(huge, lines.last().indexOf('^') in 2..lines[lines.size - 2].length)
+    }
 
     @Test fun arithmeticAndPrecedence() {
         assertEquals("7", text("1 + 2 * 3"))
@@ -850,7 +963,9 @@ class LangTest {
         // A text long enough that one match takes a while, on this machine, but gives up on its own. The faster of two
         // runs, so the first one's warm-up (class loading, the regex thread) on a slow runner doesn't pass for it.
         while (minOf(timed(), timed()) < 60)host.slots[0] = Num((host.slots[0] as Num).v + 4)
-        host.slots[1] = Num(40.0)
+        // Far more than the second of matches needed: once the JIT compiles the regex engine, a match can take a
+        // fraction of what it took above, and 40 of them finished in time on CI.
+        host.slots[1] = Num(400.0)
         val started = System.nanoTime()
         try {
             host.budget.eval(ev, Env.root(host))
@@ -858,7 +973,7 @@ class LangTest {
         } catch (e: WidgetError) {
             assertTrue(e.message, e.message!!.contains("in all in one update"))
         }
-        // Over 40 times 60 ms before.
+        // Over 400 times 60 ms before.
         assertTrue((System.nanoTime() - started) / 1_000_000 < 1800)
         // The pattern isn't refused, and the next update has its own allowance.
         host.slots[1] = Num(1.0)
@@ -1151,6 +1266,10 @@ class LangTest {
         for (old in listOf("source d = android.drawer\n Text { text: 1 }", "Text { text: 1; onTap: appAction(\"pin\", \"l:foot\") }", "Text { text: 1; onTap: workApps(\"pause\") }")) {
             assertTrue(compileError("widget {\n meta { owl: 10 }\n $old }").contains("needs owl 11"))
         }
+        // Changing an owl app by talking to the agent in Voice came later; from a.actions it needs nothing newer.
+        val voice = "widget {\n meta { owl: 26 }\n Text { text: 1; onTap: appAction(\"voice\", \"o:x.owl\") } }"
+        Compiler.compile(voice)
+        assertTrue(compileError(voice.replace("owl: 26", "owl: 25")).contains("owl 26"))
     }
 
     @Test fun privateSpaceLocksFromTheDrawer() {
@@ -2208,6 +2327,27 @@ class LangTest {
         return "a=${host.slots[0]} b=${host.slots[1]} c=${host.slots[2]}" + host.actions.joinToString("") { "; $it" }
     }
 
+    @Test fun aHandlerThatRunsOutOfStackOrMemoryIsReported() {
+        // Writing a list of lists thousands deep compares it level by level; an Error from a tap ended the launcher.
+        val p = Compiler.compile("widget {\n $owl9\n state a = 0\n onTap: { a = 1 }\n Text { text: a } }")
+        for (error in listOf(StackOverflowError(), OutOfMemoryError())) {
+            val reports = ArrayList<String>()
+            val host =
+                object : Host by TestHost(p) {
+                    override fun write(
+                        slot: Int,
+                        value: Value,
+                    ) = throw error
+
+                    override fun report(message: String) {
+                        reports += message
+                    }
+                }
+            p.onTap!!.run(Env.root(host), listOf(Num(5.0), Num(7.0)))
+            assertEquals(1, reports.size)
+        }
+    }
+
     @Test fun ifInHandlersChooses() {
         assertEquals("a=1 b=0 c=0", tap("{ if x < 6 { a = 1 } else { b = 1 } }"))
         assertEquals("a=0 b=1 c=0", tap("{ if x > 6 { a = 1 } else { b = 1 } }"))
@@ -2301,6 +2441,22 @@ class LangTest {
         assertTrue(compileError("widget \"t\" {\n strings { en { a: \"a\" } }\n Text { text: str.a }\n}").contains("owl 16"))
         val warned = Compiler.compile("widget \"t\" {\n meta { owl: 16 }\n strings { en { a: \"a\"; b: \"b\" } id { a: \"x\" } }\n Text { text: str.a }\n}", "en").warnings
         assertEquals(listOf("3:2: id has no b, so those show in English"), warned)
+    }
+
+    @Test fun rightToLeftOnlyWithThatLanguagesStringsFromOwl27() {
+        fun rtl(level: Int, sets: String, language: String, kind: String = "widget \"t\"") =
+            Compiler.compile("$kind {\n meta { owl: $level }\n strings { en { a: \"a\" } $sets }\n Text { text: str.a }\n}", language).rtl
+        assertTrue(rtl(27, "ar { a: \"ا\" }", "ar"))
+        assertTrue(rtl(27, "fa { a: \"ا\" }", "fa", "app \"t\""))
+        assertTrue(rtl(27, "ar { a: \"ا\" }", "ar", "panel \"t\""))
+        assertTrue(rtl(27, "ar { a: \"ا\" }", "ar", "strip \"t\""))
+        // Made before owl 27, never seen mirrored: as it was.
+        assertFalse(rtl(26, "ar { a: \"ا\" }", "ar"))
+        // No set for the phone's language: English text, left to right.
+        assertFalse(rtl(27, "ar { a: \"ا\" }", "fa"))
+        assertFalse(rtl(27, "", "ar"))
+        assertFalse(rtl(27, "de { a: \"ä\" }", "de"))
+        assertFalse(Compiler.compile("widget {\n meta { owl: 27 }\n Text { text: 1 }\n}", "ar").rtl)
     }
 
     @Test fun lockHoldsTheHomeScreenStill() {

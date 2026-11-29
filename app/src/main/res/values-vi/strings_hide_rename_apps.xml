@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Hiding and renaming apps (AppTweakStore, ui/HiddenAppsScreen.kt): settings › hidden apps, and the apps' long-press menus. -->
+<resources>
+    <!-- Long-press menu entries of an app in the drawer, the recent apps and on home. -->
+    <string name="app_tweaks_rename">đổi tên</string>
+    <string name="app_tweaks_hide">ẩn</string>
+    <string name="app_tweaks_unhide">bỏ ẩn</string>
+
+    <string name="app_tweaks_settings">ứng dụng ẩn</string>
+    <plurals name="app_tweaks_settings_subtitle">
+        <item quantity="other">%1$d đã ẩn · ẩn và đổi tên ứng dụng</item>
+    </plurals>
+    <string name="app_tweaks_settings_none">ẩn và đổi tên ứng dụng</string>
+
+    <string name="app_tweaks_title">ứng dụng ẩn</string>
+    <string name="app_tweaks_search">tìm ứng dụng</string>
+    <string name="app_tweaks_intro">Ứng dụng ẩn không xuất hiện trong danh sách ứng dụng, ứng dụng gần đây và kết quả tìm kiếm của thanh nhập; ứng dụng đã có trên màn hình chính vẫn ở đó. Ứng dụng đã đổi tên dùng tên mới ở mọi nơi. Tác nhân có thể thay đổi cả hai trong ~/.config/omalauncher/apps/apps.toml.</string>
+    <!-- Whether typing a hidden app's whole name in the bar still finds it. -->
+    <string name="app_tweaks_find_hidden">tìm ứng dụng ẩn theo tên đầy đủ</string>
+    <string name="app_tweaks_on">bật</string>
+    <string name="app_tweaks_off">tắt</string>
+    <string name="app_tweaks_hidden_section">đã ẩn</string>
+    <string name="app_tweaks_shown_section">đang hiện</string>
+    <string name="app_tweaks_show">hiện</string>
+    <string name="app_tweaks_none">không có ứng dụng nào khớp</string>
+    <!-- Under a renamed app's name: the name it has of its own. -->
+    <string name="app_tweaks_own_name">tên cũ: %1$s</string>
+    <string name="app_tweaks_kind_linux">linux</string>
+    <string name="app_tweaks_kind_owl">ứng dụng owl</string>
+    <string name="app_tweaks_kind_shortcut">lối tắt</string>
+    <string name="app_tweaks_kind_work">công việc</string>
+    <string name="app_tweaks_kind_clone">bản sao</string>
+
+    <!-- %1$s is the app's own name. -->
+    <string name="app_tweaks_rename_title">đổi tên %1$s</string>
+    <string name="app_tweaks_rename_hint">dùng ở mọi nơi: màn hình chính, danh sách ứng dụng, ứng dụng gần đây và tìm kiếm</string>
+    <string name="app_tweaks_rename_confirm">đổi tên</string>
+    <string name="app_tweaks_rename_reset">tên gốc</string>
+</resources>

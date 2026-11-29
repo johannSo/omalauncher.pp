@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Coding agents reporting to Android (AgentStatus.kt): their notifications, and the switch in settings › agents. -->
+<resources>
+    <string name="agent_status_channel">عامل‌های برنامه‌نویسی</string>
+    <string name="agent_status_channel_description">هر عامل برنامه‌نویسی در ترمینال چه می‌کند: تمام شده، منتظر شماست، یا اجازه می‌خواهد</string>
+    <!-- A notification's title: the agent, then the folder it works in. -->
+    <string name="agent_status_title">⁨%1$s⁩ · ⁨%2$s⁩</string>
+    <!-- A notification's text: the status, then what it's about (the prompt, the tool, the last message). -->
+    <string name="agent_status_line">⁨%1$s⁩ · ⁨%2$s⁩</string>
+    <string name="agent_status_running">در حال کار</string>
+    <string name="agent_status_input">منتظر شما</string>
+    <string name="agent_status_permission">اجازه می‌خواهد</string>
+    <string name="agent_status_permission_terminal">در ترمینال اجازه می‌خواهد</string>
+    <string name="agent_status_done">تمام شد</string>
+    <string name="agent_status_allow">اجازه</string>
+    <string name="agent_status_deny">رد</string>
+    <string name="agent_status_setting">اعلان‌ها</string>
+    <string name="agent_status_setting_description">هر نشست در ترمینال اعلانی می‌گیرد که می‌گوید کی تمام شده یا منتظر شماست؛ به درخواست اجازه هم همان‌جا می‌شود پاسخ داد. صدای آن‌ها را تنظیمات اعلان شما تعیین می‌کند.</string>
+    <string name="agent_status_on">روشن</string>
+    <string name="agent_status_off">خاموش</string>
+</resources>
