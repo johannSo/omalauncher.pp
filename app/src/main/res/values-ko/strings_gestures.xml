@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Home's gestures beyond swiping up and down, their actions, and the accessibility service (ui/GesturesScreen.kt, ui/HomeGestures.kt, GestureAccessibility.kt). -->
+<resources>
+    <string name="gesture_double_tap">두 번 탭</string>
+    <string name="gesture_two_finger_up">두 손가락 위로</string>
+    <string name="gesture_two_finger_down">두 손가락 아래로</string>
+    <string name="gesture_pinch_in">오므리기</string>
+    <string name="gesture_pinch_out">벌리기</string>
+    <string name="gesture_opens_nothing">%1$s: 아무것도 열지 않음</string>
+    <string name="gesture_action_drawer">앱 서랍</string>
+    <string name="gesture_action_quick_settings">빠른 설정</string>
+    <string name="gesture_action_pages">페이지</string>
+    <string name="gesture_action_lock">화면 잠금</string>
+    <string name="gesture_action_recents">최근 앱</string>
+    <string name="gesture_action_linux_label">실행: %1$s</string>
+    <string name="gesture_action_terminal_label">터미널: %1$s</string>
+    <string name="gesture_action_agent_label">묻기: %1$s</string>
+    <string name="gesture_ask_app">앱…</string>
+    <string name="gesture_ask_linux">Linux 명령…</string>
+    <string name="gesture_ask_terminal">터미널 명령…</string>
+    <string name="gesture_ask_agent">에이전트에게 보낼 프롬프트…</string>
+    <string name="gesture_linux_title">%1$s 명령</string>
+    <string name="gesture_linux_hint">별도 창 없이 Linux에서 실행됩니다. 명령이 시작한 GUI 앱은 평소처럼 열립니다</string>
+    <string name="gesture_terminal_title">%1$s 터미널 명령</string>
+    <string name="gesture_terminal_hint">명령이 끝나면 닫히는 별도의 터미널에서 열립니다. 열어 두려면 ; exec bash를 덧붙이세요</string>
+    <string name="gesture_agent_title">%1$s 프롬프트</string>
+    <string name="gesture_agent_hint">바에서 보낼 때처럼 기본 코딩 에이전트에게 보냅니다</string>
+    <string name="gesture_save">저장</string>
+    <string name="gesture_pick_app_title">%1$s에 쓸 앱</string>
+    <string name="gesture_search_apps">앱 검색</string>
+    <string name="gesture_app_android">android</string>
+    <string name="gesture_app_linux">linux</string>
+    <string name="gesture_no_apps">일치하는 앱이 없습니다</string>
+    <string name="gesture_hint_more">두 번 탭은 빈 공간에서, 두 손가락 스와이프와 오므리기/벌리기는 홈 페이지 어디서나 작동합니다. style.toml의 [gestures]에서도 같은 값을 받으며 에이전트도 쓸 수 있습니다. 모든 동작은 defaults.toml에 있습니다</string>
+    <string name="gesture_panel_missing">%1$s은(는) 실행되는 패널이 아닙니다</string>
+    <string name="gesture_app_missing">%1$s이(가) 설치되어 있지 않습니다</string>
+    <string name="gesture_needs_accessibility">이 기능을 쓰려면 접근성 서비스를 켜세요</string>
+    <string name="gesture_accessibility_off">화면 잠금과 최근 앱에는 접근성 서비스가 필요한데 꺼져 있습니다</string>
+    <string name="gesture_accessibility_turn_on">켜기</string>
+    <string name="gesture_accessibility_title">접근성 서비스</string>
+    <string name="gesture_accessibility_on">● 켜짐: 화면 잠금과 최근 앱이 작동합니다</string>
+    <string name="gesture_accessibility_is_off">○ 꺼짐</string>
+    <string name="gesture_accessibility_what">Android는 접근성 서비스를 통해서만 앱이 화면을 잠그거나 최근 앱을 보여 줄 수 있게 합니다. OmaLauncher++에는 딱 그 일만 하는 서비스가 있습니다. 화면 잠금이나 최근 앱으로 설정한 동작을 하면 전원 버튼이나 최근 앱 버튼처럼 Android에 요청합니다.</string>
+    <string name="gesture_accessibility_not">Android에 어떤 이벤트도 요청하지 않으며 화면 내용이나 입력하는 내용을 읽을 수 없습니다. Android는 접근성 서비스가 화면을 보고 제어할 수 있다고 경고하는데, 이는 서비스가 요청할 수 있는 권한일 뿐 이 서비스가 하는 일은 아닙니다. 직접 켜기 전에는 꺼져 있고, 언제든 그곳에서 끌 수 있습니다.</string>
+    <string name="gesture_accessibility_steps">켜려면 접근성 설정을 열고 설치된 앱에서 OmaLauncher++ gestures를 찾아 켜세요. Android가 제한된 설정이라고 하면 앱 정보를 열고 ⋮을 탭해 제한된 설정을 허용한 뒤 다시 시도하세요.</string>
+    <string name="gesture_accessibility_open">접근성 설정 열기</string>
+    <string name="gesture_accessibility_app_info">앱 정보</string>
+    <string name="gesture_accessibility_done">완료</string>
+    <string name="gesture_accessibility_label">OmaLauncher++ gestures</string>
+    <string name="gesture_accessibility_description">홈 동작으로 화면을 잠그고 최근 앱을 보여 줄 수 있게 하며, 그 밖의 일은 하지 않습니다. 화면의 내용을 읽지 않고 입력하는 내용도 보지 않습니다.</string>
+</resources>

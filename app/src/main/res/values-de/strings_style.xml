@@ -137,6 +137,7 @@
     <string name="gestures_title">gesten</string>
     <string name="gestures_swipe_up">nach oben wischen</string>
     <string name="gestures_swipe_down">nach unten wischen</string>
+    <string name="gestures_double_tap">doppeltippen</string>
     <string name="gestures_nothing">nichts</string>
     <string name="gestures_has_errors">%1$s (hat fehler)</string>
     <string name="gestures_missing">%1$s (fehlt)</string>
@@ -155,4 +156,10 @@
     <string name="agents_remove">deinstallieren</string>
     <string name="agents_still_running">%1$s läuft noch: schließ es und deinstalliere es dann noch mal</string>
     <string name="agents_install">installieren</string>
+    <string name="style_parallax">hintergrund-parallaxe</string>
+    <string name="gestures_store">mehr panels im store</string>
+    <string name="style_app_animation">animation beim app-start</string>
+    <string name="gestures_share">teilen</string>
+    <string name="gestures_app_drawer">app-übersicht</string>
+    <string name="style_terminal_splash">startanimation</string>
 </resources>

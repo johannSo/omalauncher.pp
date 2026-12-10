@@ -14,6 +14,7 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.res.stringResource
+import androidx.core.content.edit
 import dev.omalauncher.pp.storage.LauncherData
 import dev.omalauncher.pp.R
 import dev.omalauncher.pp.Runtime
@@ -30,6 +31,7 @@ import androidx.compose.ui.input.nestedscroll.NestedScrollSource
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.unit.Velocity
 import dev.omalauncher.pp.ui.BelowAnchorEnd
+import dev.omalauncher.pp.ui.BracketAction
 import dev.omalauncher.pp.ui.ChoicePopup
 import dev.omalauncher.pp.ui.Glyph
 import dev.omalauncher.pp.ui.LauncherStyle
@@ -50,11 +52,9 @@ import dev.omalauncher.pp.ui.perform
  * swiping up opens drawer.owl, the app drawer, by default; the rest do nothing until picked.
  */
 class Gestures(
-    /** The app's, for home's error banner and settings, which say what a gesture does. */
     internal val context: Context,
     private val style: StyleStore,
 ) {
-    /** What [gesture] does; one style.toml has no action for reads as nothing. Saved as it's set. */
     operator fun get(gesture: HomeGesture): GestureAction = GestureAction.parseOrNull(LauncherStyle.style[gesture.setting]) ?: GestureAction.None
 
     operator fun set(
@@ -62,22 +62,30 @@ class Gestures(
         action: GestureAction,
     ) = style.update { it.with(gesture.setting, action.encoded) }
 
-    /** drawer.owl by default: the app drawer, like stock launchers, written in owl. As style.toml has it. */
     var swipeUp: String
         get() = LauncherStyle.style[Style.SWIPE_UP]
         set(choice) = style.update { it.with(Style.SWIPE_UP, GestureAction.parse(choice).encoded) }
 
-    /** Nothing by default. As style.toml has it. */
     var swipeDown: String
         get() = LauncherStyle.style[Style.SWIPE_DOWN]
         set(choice) = style.update { it.with(Style.SWIPE_DOWN, GestureAction.parse(choice).encoded) }
+
+    var doubleTap: String
+        get() = LauncherStyle.style[GestureStyle.DOUBLE_TAP]
+        set(choice) = style.update { it.with(GestureStyle.DOUBLE_TAP, GestureAction.parse(choice).encoded) }
+
+    fun forget(panel: String) {
+        for (gesture in HomeGesture.entries) {
+            if (this[gesture].panel == panel) this[gesture] = GestureAction.parse(gesture.setting.default)
+        }
+    }
 
     init {
         // Launchers before style.toml kept swipe up in preferences; moved over once, and left there for a downgrade.
         val prefs = LauncherData.prefs(context)
         if (!prefs.getBoolean(MOVED, false)) {
             if (prefs.getString(OLD_SWIPE_UP, null) == NONE) swipeUp = NONE
-            prefs.edit().putBoolean(MOVED, true).apply()
+            prefs.edit { putBoolean(MOVED, true) }
         }
     }
 
@@ -114,10 +122,6 @@ internal fun Runtime.panelOf(choice: String) = GestureAction.parseOrNull(choice)
 /** What [choice] is called in settings: nothing, the notification shade, the panel's name (its file's, while it has none), … */
 internal fun Runtime.gestureLabel(choice: String) = actionLabel(GestureAction.parseOrNull(choice) ?: GestureAction.None)
 
-/**
- * Picked panels that don't compile, drawer.owl, keybar.owl and strip.owl, for home's error banner: without a tile, nothing else would say so,
- * and the drawer quietly shows another until they're fixed.
- */
 internal fun Runtime.gestureProblems(): List<Pair<String, List<String>>> {
     val context = gestures.context
     val drawer =
@@ -135,20 +139,13 @@ internal fun Runtime.gestureProblems(): List<Pair<String, List<String>>> {
             val spec = widgets.panels().firstOrNull { it.file.name == choice && it.error != null } ?: return@mapNotNull null
             spec.file.name to listOf(context.getString(R.string.gestures_until_fixed, what, spec.error!!.lineSequence().first()))
         }
-    // keybar.owl too: the stock keys stand in for it as quietly.
     val keys = widgets.specs.firstOrNull { it.file.name == WidgetEngine.KEYBAR && it.error != null }?.let { it.file.name to listOf(context.getString(R.string.gestures_keybar_until_fixed, it.error!!.lineSequence().first())) }
-    // strip.owl as well, while home shows a strip: the stock one stands in.
     val strip =
         widgets.specs.firstOrNull { it.file.name == WidgetEngine.STRIP && it.error != null && LauncherStyle.recentApps }
             ?.let { it.file.name to listOf(context.getString(R.string.gestures_strip_until_fixed, it.error!!.lineSequence().first())) }
     return panels + listOfNotNull(keys, strip)
 }
 
-/**
- * Dragging up opens the drawer under the finger and dragging down closes it, as on stock launchers: the panel
- * follows the drag and a fling or how far it got decides where it settles. Scrollables inside (a widget's
- * list, the recent apps strip) take their own direction first.
- */
 @Composable
 internal fun Modifier.drawerSwipe(
     state: LauncherState,
@@ -166,7 +163,6 @@ internal fun Modifier.drawerSwipe(
 /** What a drag on home turned out to be, decided by where the drawer is and which way it first moves. */
 private enum class HomeDrag { Undecided, Drawer, Pull, Shade, Action, Ignored }
 
-/** The drag under way: not state, nothing draws from it. */
 private class DragTrack {
     var kind = HomeDrag.Undecided
 
@@ -196,7 +192,7 @@ internal fun Modifier.homeSwipe(
     val screenHeight = with(LocalDensity.current) { LocalConfiguration.current.screenHeightDp.dp.toPx() }
     val far = with(LocalDensity.current) { GestureDistance.toPx() }
     val drag = remember { DragTrack() }
-    // One drag handler, only turned on or off: a new one mid-swipe (as the drawer starts to show) would drop the drag.
+    // Compose drops a drag under way when its handler is replaced.
     return draggable(
         orientation = Orientation.Vertical,
         enabled = enabled && drags,
@@ -267,7 +263,6 @@ internal fun Modifier.pullSwipe(state: LauncherState): Modifier {
                     available: Offset,
                     source: NestedScrollSource,
                 ): Offset {
-                    // Partly pushed up and dragged back down: it comes back before the list scrolls.
                     if (source != NestedScrollSource.UserInput || available.y <= 0f || state.pull.value >= 1f) return Offset.Zero
                     state.pullBy(available.y / screenHeight)
                     return Offset(0f, available.y)

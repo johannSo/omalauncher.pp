@@ -12,7 +12,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.pointer.PointerEventPass
-import androidx.compose.ui.input.pointer.PointerId
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
 import dev.omalauncher.pp.GestureAccessibility
@@ -29,43 +28,26 @@ import dev.omalauncher.pp.ui.home.panelOf
 import dev.omalauncher.pp.ui.home.withAgent
 import dev.omalauncher.pp.ui.settings.SettingsPage
 
-/**
- * Which press home's grid last found on empty space, not on a tile: the grid knows where its tiles are, so it says
- * ([pressed]) and double-tapping only counts there. Not state; nothing draws from it.
- */
-internal class EmptyPresses {
-    private var last: PointerId? = null
-
-    fun pressed(id: PointerId) {
-        last = id
-    }
-
-    fun wasEmpty(id: PointerId) = last == id
-}
-
 /** How soon a second finger has to follow the first for the two to be one gesture, rather than a swipe or a press already under way. */
 private const val TOGETHER_MS = 250L
 
 /**
- * Double-tapping empty space and two-finger swipes and pinches on home, each doing what gesture settings say. Only
- * watched for while one of them does something, so home's touches are as they were until then.
+ * Two-finger swipes and pinches on home, each doing what gesture settings say. Only watched for while one of them
+ * does something, so home's touches are as they were until then. The grid tells double taps itself (onDoubleTap).
  *
  * Two fingers that land together are home's: from the second one on, every touch of the gesture is taken before the
  * pages, the tiles and their widgets see it (they get it as cancelled), so a pinch neither turns a page nor scrolls a
  * widget's list, and a long press doesn't lift a tile. A second finger that comes later, once the first is dragging a
- * tile, turning a page or scrolling, leaves that be. A double tap is two taps nothing else took, both on empty space
- * ([empty], which the grid tells).
+ * tile, turning a page or scrolling, leaves that be.
  */
 @Composable
 internal fun Modifier.homeGestures(
     runtime: Runtime,
     state: LauncherState,
-    empty: EmptyPresses,
     enabled: Boolean,
 ): Modifier {
     val gestures = runtime.gestures
     val twoFingers = enabled && HomeGesture.TWO_FINGERS.any { gestures[it] != GestureAction.None }
-    val doubleTap = enabled && gestures[HomeGesture.DoubleTap] != GestureAction.None
     val distance = with(LocalDensity.current) { GestureDistance.toPx() }
     val fingers =
         if (!twoFingers) {
@@ -115,35 +97,11 @@ internal fun Modifier.homeGestures(
                 }
             }
         }
-    val taps =
-        if (!doubleTap) {
-            Modifier
-        } else {
-            Modifier.pointerInput(runtime, state, empty) {
-                val taps = DoubleTaps(viewConfiguration.doubleTapTimeoutMillis, viewConfiguration.touchSlop * 4)
-                awaitEachGesture {
-                    // After everything under it: a tap a tile or a widget took (consumed) isn't one on home.
-                    val down = awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Final)
-                    if (down.isConsumed) return@awaitEachGesture taps.reset()
-                    while (true) {
-                        val event = awaitPointerEvent(PointerEventPass.Final)
-                        val c = event.changes.firstOrNull { it.id == down.id }
-                        val another = event.changes.any { it.id != down.id && it.pressed }
-                        if (c == null || another || c.isConsumed || (c.position - down.position).getDistance() > viewConfiguration.touchSlop) return@awaitEachGesture taps.reset()
-                        if (c.pressed) continue
-                        // Held long enough to open home's menu, or on a tile: not a tap on empty space.
-                        if (c.uptimeMillis - down.uptimeMillis >= viewConfiguration.longPressTimeoutMillis || !empty.wasEmpty(down.id)) return@awaitEachGesture taps.reset()
-                        if (taps.tap(c.position.x, c.position.y, down.uptimeMillis, c.uptimeMillis)) runtime.performOnHome(HomeGesture.DoubleTap, state)
-                        return@awaitEachGesture
-                    }
-                }
-            }
-        }
-    return then(fingers).then(taps)
+    return then(fingers)
 }
 
 /** Does what [gesture] is set to, made on home: not while the drawer, a panel or home's menu covers it, whose touches those are. */
-private fun Runtime.performOnHome(
+internal fun Runtime.performOnHome(
     gesture: HomeGesture,
     state: LauncherState,
 ) {

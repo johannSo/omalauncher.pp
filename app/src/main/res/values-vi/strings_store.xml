@@ -83,8 +83,11 @@
     <!-- An entry's page. %1$d is the version of the widget language it needs. -->
     <string name="store_needs_newer_detail">cần launcher mới hơn (owl %1$d); cập nhật launcher để cài đặt</string>
     <string name="store_ai_rating">điểm AI</string>
-    <string name="store_ai_rating_how">Đây không phải đánh giá của người dùng. Claude đã nhiều lần xem mục này cạnh các mục khác trong cửa hàng và mỗi lần chọn cái nào trông chỉn chu hơn và cái nào bạn muốn tiếp tục dùng hơn. Những lựa chọn đó xếp hạng toàn bộ cửa hàng: tốt nhất được 5,0 sao và cuối cùng được 3,8.</string>
+    <string name="store_ai_rating_how">Đây không phải đánh giá của người dùng. Mỗi mô hình AI bên dưới đã nhiều lần xem mục này cạnh các mục khác trong cửa hàng và mỗi lần chọn cái nào trông chỉn chu hơn và cái nào bạn muốn tiếp tục dùng hơn. Những lựa chọn đó xếp hạng toàn bộ cửa hàng, và số sao là trung bình điểm của chúng.</string>
     <string name="store_ai_rating_close">đóng</string>
+    <string name="store_ai_rating_by">xếp hạng bởi</string>
+    <string name="store_rating_claude">Claude</string>
+    <string name="store_rating_grok">Grok</string>
     <string name="store_ai_stars">điểm AI: %1$s trên 5 sao</string>
     <string name="store_may_have_changes">có thể có thay đổi của bạn, và cập nhật sẽ thay thế chúng</string>
     <string name="store_you_changed">bạn đã chỉnh sửa nó, và cập nhật sẽ thay thế thay đổi của bạn</string>
@@ -168,13 +171,19 @@
     <string name="store_share_get_code">lấy mã QR</string>
     <string name="store_something_wrong">đã xảy ra lỗi</string>
     <!-- %1$s is the site, like "dpaste.com"; %2$d how many days it keeps it. -->
-    <string name="store_share_uploads">tải lên công khai tới %1$s trong %2$d ngày</string>
-    <string name="store_share_send_link">Hoặc gửi liên kết: vĩnh viễn, toàn bộ tiện ích nằm trong đó.</string>
+    <plurals name="store_share_uploads">
+        <item quantity="other">tải lên công khai tới %1$s trong %2$d ngày</item>
+    </plurals>
+    <string name="store_share_send_link">Hoặc gửi liên kết: vĩnh viễn, toàn bộ tệp nằm trong đó.</string>
     <string name="store_share_too_big_link">Quá lớn để gửi dạng liên kết: chỉ chia sẻ được bằng mã QR.</string>
     <!-- %1$s is the site, like "dpaste.com"; %2$d how many days it keeps it. -->
-    <string name="store_share_pasted_permanent">Liên kết tới %1$s, hết hạn sau %2$d ngày. Liên kết bên dưới là vĩnh viễn.</string>
-    <string name="store_share_pasted">Liên kết tới %1$s, hết hạn sau %2$d ngày.</string>
-    <string name="store_share_permanent">Vĩnh viễn: toàn bộ tiện ích nằm trong hình ảnh.</string>
+    <plurals name="store_share_pasted_permanent">
+        <item quantity="other">Liên kết tới %1$s, hết hạn sau %2$d ngày. Liên kết bên dưới là vĩnh viễn.</item>
+    </plurals>
+    <plurals name="store_share_pasted">
+        <item quantity="other">Liên kết tới %1$s, hết hạn sau %2$d ngày.</item>
+    </plurals>
+    <string name="store_share_permanent">Vĩnh viễn: toàn bộ tệp nằm trong hình ảnh.</string>
     <string name="store_share_code">chia sẻ mã QR</string>
     <string name="store_share_link">chia sẻ liên kết</string>
     <string name="store_copied">đã sao chép</string>
@@ -207,7 +216,9 @@
 
     <!-- The community themes listed on omarchy.org/themes. -->
     <string name="store_theme_title">chủ đề cộng đồng</string>
-    <string name="store_theme_search">tìm trong %1$d chủ đề</string>
+    <plurals name="store_theme_search">
+        <item quantity="other">tìm trong %1$d chủ đề</item>
+    </plurals>
     <string name="store_theme_header">do cộng đồng tạo, có trên omarchy.org/themes · cài đặt từ GitHub</string>
     <string name="store_theme_sort">sắp xếp</string>
     <string name="store_theme_sort_listed">theo danh sách</string>
@@ -240,4 +251,10 @@
     <string name="store_theme_not_on_github">%1$s không có trên GitHub</string>
     <string name="store_theme_no_colors">không có colors.toml hay alacritty.toml</string>
     <string name="store_theme_cant_move">không chuyển được chủ đề vào đúng chỗ</string>
+    <string name="store_panels_title">cửa hàng bảng</string>
+    <string name="store_panel_gesture_title">mở %1$s bằng</string>
+    <string name="store_panel_instead">thay cho %1$s</string>
+    <string name="store_panel_not_now">để sau</string>
+    <string name="store_panel_on">✓ mở bằng: %1$s</string>
+    <string name="store_panel_pick">chọn cử chỉ</string>
 </resources>

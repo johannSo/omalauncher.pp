@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Hiding and renaming apps (AppTweakStore, ui/HiddenAppsScreen.kt): settings › hidden apps, and the apps' long-press menus. -->
+<resources>
+    <string name="app_tweaks_rename">zmień nazwę</string>
+    <string name="app_tweaks_hide">ukryj</string>
+    <string name="app_tweaks_unhide">pokaż</string>
+    <string name="app_tweaks_settings">ukryte aplikacje</string>
+    <plurals name="app_tweaks_settings_subtitle">
+        <item quantity="one">%1$d ukryta · ukrywaj aplikacje i zmieniaj ich nazwy</item>
+        <item quantity="few">%1$d ukryte · ukrywaj aplikacje i zmieniaj ich nazwy</item>
+        <item quantity="many">%1$d ukrytych · ukrywaj aplikacje i zmieniaj ich nazwy</item>
+        <item quantity="other">%1$d ukrytej · ukrywaj aplikacje i zmieniaj ich nazwy</item>
+    </plurals>
+    <string name="app_tweaks_settings_none">ukrywaj aplikacje i zmieniaj ich nazwy</string>
+    <string name="app_tweaks_title">ukryte aplikacje</string>
+    <string name="app_tweaks_search">szukaj aplikacji</string>
+    <string name="app_tweaks_intro">Ukryte aplikacje nie pojawiają się w szufladzie, ostatnich aplikacjach ani w wyszukiwaniu paska; ta na ekranie głównym tam zostaje. Aplikacja ze zmienioną nazwą wszędzie nosi nową. Agenci mogą zmieniać jedno i drugie w ~/.config/omalauncher/apps/apps.toml.</string>
+    <string name="app_tweaks_find_hidden">znajdź ukryte po pełnej nazwie</string>
+    <string name="app_tweaks_on">wł.</string>
+    <string name="app_tweaks_off">wył.</string>
+    <string name="app_tweaks_hidden_section">ukryte</string>
+    <string name="app_tweaks_shown_section">widoczne</string>
+    <string name="app_tweaks_show">pokaż</string>
+    <string name="app_tweaks_none">żadna aplikacja nie pasuje</string>
+    <string name="app_tweaks_own_name">wcześniej %1$s</string>
+    <string name="app_tweaks_kind_linux">linux</string>
+    <string name="app_tweaks_kind_owl">aplikacja owl</string>
+    <string name="app_tweaks_kind_shortcut">skrót</string>
+    <string name="app_tweaks_kind_work">służbowa</string>
+    <string name="app_tweaks_kind_clone">klon</string>
+    <string name="app_tweaks_rename_title">zmień nazwę: %1$s</string>
+    <string name="app_tweaks_rename_hint">używana wszędzie: na ekranie głównym, w szufladzie, ostatnich aplikacjach i wyszukiwaniu</string>
+    <string name="app_tweaks_rename_confirm">zmień nazwę</string>
+    <string name="app_tweaks_rename_reset">własna nazwa</string>
+</resources>

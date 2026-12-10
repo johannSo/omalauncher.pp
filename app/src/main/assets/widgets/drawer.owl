@@ -251,6 +251,38 @@ panel "app drawer" {
       rename: "تغییر نام"; hide: "پنهان کردن"; unhide: "نمایان کردن"
       timer: "زمان‌سنج برنامه"
     }
+    ko {
+      personal: "개인"; work: "업무"; apps: "앱"; linux: "linux"; shortcuts: "바로가기"; android: "android"
+      workApps: "업무용 앱"; workPaused: "업무용 앱 일시중지됨"; linuxApps: "linux 앱"; appStore: "앱 스토어"
+      pin: "홈 화면에 추가"; info: "앱 정보"; uninstall: "제거"; remove: "삭제"; edit: "수정"; voice: "음성으로 수정"; share: "공유"
+      settings: "설정"; turnOn: "사용"; pause: "일시중지"; installing: "설치 중…"; installLinux: "linux 설치"
+      open: "열기"; ask: "묻기"; askInstallLinux: "에이전트에게 묻기 · linux 설치"; askInstallAgent: "에이전트에게 묻기 · 에이전트 설치"
+      askAgent: (bin, text) => "${bin}에게 묻기: ${text}"
+      private: "비공개"; privateApps: "비공개 앱"; privateLocked: "비공개 스페이스 잠김"; privateSpace: "비공개 스페이스"
+      widgets: "위젯"; install: "설치"; lock: "잠금"; unlock: "잠금 해제"; unlockPrivate: "비공개 스페이스 잠금 해제"; hideWhileLocked: "잠겨 있을 때 숨기기"
+      shownOn: "켜짐"; shownOff: "꺼짐"; startLinux: "linux 시작"
+      copy: "복사"; call: "전화"; message: "메시지"; search: "검색"; webFor: (text) => "웹에서 ${text} 검색"
+      groupCalc: "계산기"; groupSettings: "android 설정"; groupShortcuts: "앱 바로가기"; groupContacts: "연락처"
+      groupFiles: "파일"; groupPackages: "패키지"; groupWeb: "웹"
+      rename: "이름 바꾸기"; hide: "숨기기"; unhide: "숨기기 해제"
+      timer: "앱 타이머"
+    }
+    pl {
+      personal: "osobiste"; work: "służbowe"; apps: "aplikacje"; linux: "linux"; shortcuts: "skróty"; android: "android"
+      workApps: "aplikacje służbowe"; workPaused: "aplikacje służbowe wstrzymane"; linuxApps: "aplikacje linux"; appStore: "sklep z aplikacjami"
+      pin: "dodaj do ekranu głównego"; info: "informacje o aplikacji"; uninstall: "odinstaluj"; remove: "usuń"; edit: "edytuj"; voice: "edytuj głosem"; share: "udostępnij"
+      settings: "ustawienia"; turnOn: "włącz"; pause: "wstrzymaj"; installing: "instalowanie…"; installLinux: "zainstaluj linux"
+      open: "otwórz"; ask: "zapytaj"; askInstallLinux: "zapytaj agenta · zainstaluj linux"; askInstallAgent: "zapytaj agenta · zainstaluj go"
+      askAgent: (bin, text) => "zapytaj ${bin}: ${text}"
+      private: "prywatne"; privateApps: "aplikacje prywatne"; privateLocked: "przestrzeń prywatna zablokowana"; privateSpace: "przestrzeń prywatna"
+      widgets: "widżety"; install: "zainstaluj"; lock: "zablokuj"; unlock: "odblokuj"; unlockPrivate: "odblokuj przestrzeń prywatną"; hideWhileLocked: "ukrywaj, gdy zablokowana"
+      shownOn: "wł."; shownOff: "wył."; startLinux: "uruchom linuksa"
+      copy: "kopiuj"; call: "zadzwoń"; message: "wiadomość"; search: "szukaj"; webFor: (text) => "szukaj w sieci: ${text}"
+      groupCalc: "kalkulator"; groupSettings: "ustawienia androida"; groupShortcuts: "skróty aplikacji"; groupContacts: "kontakty"
+      groupFiles: "pliki"; groupPackages: "pakiety"; groupWeb: "sieć"
+      rename: "zmień nazwę"; hide: "ukryj"; unhide: "pokaż"
+      timer: "minutnik aplikacji"
+    }
   }
   source d = android.drawer
   source ag = android.agents

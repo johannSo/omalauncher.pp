@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings › linux › snapshots: snapshots of the Linux system to roll back to. -->
+<resources>
+    <string name="snapshots_title">migawki</string>
+    <string name="snapshots_row_none">jeszcze brak · cofnij aktualizację, która coś zepsuła</string>
+    <plurals name="snapshots_row">
+        <item quantity="one">%d migawka do przywrócenia</item>
+        <item quantity="few">%d migawki do przywrócenia</item>
+        <item quantity="many">%d migawek do przywrócenia</item>
+        <item quantity="other">%d migawki do przywrócenia</item>
+    </plurals>
+    <string name="snapshots_body">Migawka zachowuje system linuksa taki, jaki jest: jego pakiety i wszystko w /etc, /usr, /var i /opt. Przywrócenie jej cofa aktualizację, która coś zepsuła. /root i /home, twoje własne pliki, zostają bez zmian, chyba że wybierzesz inaczej. Migawki współdzielą to, co się między nimi nie zmieniło, więc ta po aktualizacji zajmuje tylko tyle miejsca, ile ona zmieniła.</string>
+    <string name="snapshots_storage">wolne: %1$s · migawki zajmują %2$s</string>
+    <string name="snapshots_take">zrób migawkę teraz</string>
+    <string name="snapshots_low_space">mało miejsca: migawka przed aktualizacją jest pomijana, gdy się nie mieści</string>
+    <string name="snapshots_list">migawki</string>
+    <string name="snapshots_none">jeszcze brak</string>
+    <string name="snapshots_options">opcje</string>
+    <string name="snapshots_option_before_update">przed aktualizacjami</string>
+    <string name="snapshots_option_on">migawka</string>
+    <string name="snapshots_option_off">nie</string>
+    <string name="snapshots_option_keep">zachowaj</string>
+    <string name="snapshots_option_keep_hint">najnowsze; następna migawka usuwa starsze</string>
+    <string name="snapshots_option_home">/root, /home</string>
+    <string name="snapshots_option_home_in">w migawkach</string>
+    <string name="snapshots_option_home_out">pominięte</string>
+    <string name="snapshots_reason_update">przed aktualizacją</string>
+    <string name="snapshots_reason_manual">zrobiona ręcznie</string>
+    <string name="snapshots_details">%1$s · %2$s własne · %3$s systemu</string>
+    <string name="snapshots_restore">przywróć</string>
+    <string name="snapshots_delete">usuń</string>
+    <string name="snapshots_restore_ask">cofnąć linuksa do tej migawki?</string>
+    <string name="snapshots_restore_body">Linux wyłącza się, wraca do stanu z tamtej chwili i uruchamia się ponownie: pakiety zainstalowane lub zaktualizowane od tego czasu też wracają. /root i /home zostają bez zmian.</string>
+    <string name="snapshots_restore_body_home">Linux wyłącza się, wraca do stanu z tamtej chwili i uruchamia się ponownie: pakiety zainstalowane lub zaktualizowane od tego czasu też wracają, tak samo /root i /home. Pliki zmienione tam od tego czasu przepadną.</string>
+    <string name="snapshots_restore_home">/root, /home</string>
+    <string name="snapshots_restore_home_keep">zachowaj</string>
+    <string name="snapshots_restore_home_back">cofnij</string>
+    <string name="snapshots_delete_ask">usunąć tę migawkę?</string>
+    <string name="snapshots_job_taking">tworzenie migawki</string>
+    <string name="snapshots_job_restoring">przywracanie migawki</string>
+    <string name="snapshots_step_scanning">odczytywanie systemu…</string>
+    <string name="snapshots_step_storing">zapisano %1$s z %2$s</string>
+    <string name="snapshots_step_saving">zapisywanie…</string>
+    <string name="snapshots_step_unpacking">%1$d z %2$d plików</string>
+    <string name="snapshots_step_swapping">umieszczanie na miejscu…</string>
+    <string name="snapshots_no_room">brak migawki: potrzeba %1$s wolnego miejsca, a jest %2$s</string>
+    <string name="snapshots_no_room_restore">za mało miejsca na przywrócenie: potrzeba %1$s wolnego miejsca, a jest %2$s</string>
+    <string name="snapshots_ran_out">zabrakło miejsca, więc migawka została przerwana</string>
+    <string name="snapshots_gone">tej migawki już nie ma</string>
+    <string name="snapshots_damaged">plik migawki jest uszkodzony (%1$s); nic nie zostało zmienione</string>
+</resources>

@@ -137,6 +137,7 @@
     <string name="gestures_title">hareketler</string>
     <string name="gestures_swipe_up">yukarı kaydır</string>
     <string name="gestures_swipe_down">aşağı kaydır</string>
+    <string name="gestures_double_tap">çift dokunma</string>
     <string name="gestures_nothing">hiçbiri</string>
     <string name="gestures_has_errors">%1$s (hatalı)</string>
     <string name="gestures_missing">%1$s (eksik)</string>
@@ -155,4 +156,10 @@
     <string name="agents_remove">kaldır</string>
     <string name="agents_still_running">%1$s hâlâ çalışıyor: kapat, sonra tekrar kaldır</string>
     <string name="agents_install">yükle</string>
+    <string name="style_parallax">duvar kağıdı paralaksı</string>
+    <string name="gestures_store">mağazada daha fazla panel</string>
+    <string name="style_app_animation">uygulama açılış animasyonu</string>
+    <string name="gestures_share">paylaş</string>
+    <string name="gestures_app_drawer">uygulama çekmecesi</string>
+    <string name="style_terminal_splash">açılış animasyonu</string>
 </resources>

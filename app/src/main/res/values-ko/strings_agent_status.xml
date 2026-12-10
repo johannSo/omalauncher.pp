@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Coding agents reporting to Android (AgentStatus.kt): their notifications, and the switch in settings › agents. -->
+<resources>
+    <string name="agent_status_channel">코딩 에이전트</string>
+    <string name="agent_status_channel_description">터미널의 각 코딩 에이전트가 하는 일: 완료, 응답 대기 또는 권한 요청</string>
+    <string name="agent_status_title">%1$s · %2$s</string>
+    <string name="agent_status_line">%1$s · %2$s</string>
+    <string name="agent_status_running">작업 중</string>
+    <string name="agent_status_input">응답 대기 중</string>
+    <string name="agent_status_permission">권한 요청 중</string>
+    <string name="agent_status_permission_terminal">터미널에서 권한 요청 중</string>
+    <string name="agent_status_done">완료</string>
+    <string name="agent_status_allow">허용</string>
+    <string name="agent_status_deny">거부</string>
+    <string name="agent_status_setting">알림</string>
+    <string name="agent_status_setting_description">터미널의 각 세션은 작업이 끝났거나 응답을 기다릴 때 알림을 보냅니다. 권한 요청에는 알림에서 바로 답할 수 있습니다. 알림 소리는 알림 설정을 따릅니다.</string>
+    <string name="agent_status_on">켜짐</string>
+    <string name="agent_status_off">꺼짐</string>
+</resources>

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="owl_data_allow_location">현재 위치를 보여 주려면 권한에서 위치를 허용하세요</string>
+    <string name="owl_data_allow_steps">걸음 수를 세려면 권한에서 신체 활동을 허용하세요</string>
+</resources>

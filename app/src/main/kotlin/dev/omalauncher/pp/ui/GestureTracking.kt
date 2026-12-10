@@ -35,37 +35,3 @@ fun twoFingerMove(
         else -> TwoFingerMove.Sideways
     }
 }
-
-/**
- * Taps on empty space, told one at a time, and whether each finishes a double tap: the second down within [timeout] ms
- * of the first lifting and [slop] px of it. A third tap starts over, so tapping on doesn't fire on every other one.
- */
-class DoubleTaps(
-    private val timeout: Long,
-    private val slop: Float,
-) {
-    private var pending = false
-    private var upAt = 0L
-    private var x = 0f
-    private var y = 0f
-
-    /** A tap at ([x], [y]) that went down at [downTime] and lifted at [upTime]; true if it's a double tap's second. */
-    fun tap(
-        x: Float,
-        y: Float,
-        downTime: Long,
-        upTime: Long,
-    ): Boolean {
-        val second = pending && downTime - upAt in 0..timeout && hypot(x - this.x, y - this.y) <= slop
-        pending = !second
-        upAt = upTime
-        this.x = x
-        this.y = y
-        return second
-    }
-
-    /** Something other than a tap on empty space came between: the next tap is a first one. */
-    fun reset() {
-        pending = false
-    }
-}

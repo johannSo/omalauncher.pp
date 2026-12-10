@@ -135,6 +135,7 @@
     <string name="gestures_title">ジェスチャー</string>
     <string name="gestures_swipe_up">上にスワイプ</string>
     <string name="gestures_swipe_down">下にスワイプ</string>
+    <string name="gestures_double_tap">ダブルタップ</string>
     <string name="gestures_nothing">なし</string>
     <string name="gestures_has_errors">%1$s（エラーあり）</string>
     <string name="gestures_missing">%1$s（ファイルなし）</string>
@@ -153,4 +154,10 @@
     <string name="agents_remove">削除</string>
     <string name="agents_still_running">%1$s はまだ実行中です。閉じてから、もう一度削除してください</string>
     <string name="agents_install">インストール</string>
+    <string name="style_parallax">壁紙の視差効果</string>
+    <string name="gestures_store">ストアでパネルを探す</string>
+    <string name="style_app_animation">アプリを開くときのアニメーション</string>
+    <string name="gestures_share">共有</string>
+    <string name="gestures_app_drawer">アプリドロワー</string>
+    <string name="style_terminal_splash">起動アニメーション</string>
 </resources>

@@ -28,14 +28,9 @@ import dev.omalauncher.pp.ui.TextSize
 import dev.omalauncher.pp.ui.LauncherStyle
 import dev.omalauncher.pp.ui.iconScale
 
-/**
- * Asks before a shortcut an app made goes on the home screen: its icon and name, and the app that
- * asked, since that app is what opens it, whatever the shortcut calls itself.
- */
 @Composable
 internal fun PinShortcutDialog(
     label: String,
-    /** The app that asked; null if the drawer doesn't list it (yet). */
     from: String?,
     /** Blocks; called off the main thread. */
     loadIcon: () -> ImageBitmap?,

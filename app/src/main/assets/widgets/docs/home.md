@@ -41,7 +41,8 @@ tiles = [
   on the wallpaper. The MCP tool `set_widget_look` changes them for one widget.
 - `app` is an Android package (`"org.mozilla.firefox"`), an activity with its
   profile when there's more than one (`"com.android.chrome/.Main@10"`),
-  `"linux:<desktop id>"`, or `"owl:<file>"` for an owl app. Adding one pins it;
+  `"linux:<desktop id>"`, `"owl:<file>"` for an owl app, or `"shortcut:<id>"` for an app's shortcut pinned
+  from its long-press menu (leave those as they are: only the launcher knows the id). Adding one pins it;
   removing it takes it off home (it stays installed). The private space's apps
   can't go on home, which shows while the space is locked too.
 - A widget file left out of the file stays where it is, and a new file goes by

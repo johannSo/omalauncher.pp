@@ -33,27 +33,21 @@ import dev.omalauncher.pp.ui.SearchScreen
 import dev.omalauncher.pp.ui.SnapshotsScreen
 import dev.omalauncher.pp.ui.SshScreen
 
-/** The screens of the settings activity; each can also be opened on its own, from home or a widget. */
 enum class SettingsPage {
     Settings,
     Style,
 
-    /** Home's pages, to arrange, edit and remove. */
     Pages,
 
-    /** The community themes, over the style screen or from the home menu's theme strip. */
     Themes,
     Agents,
     Store,
 
-    /** The store on its faces, from the empty page left of page 1. */
     FaceStore,
 
-    /** The store on its apps alone, from the drawer's app store tile. */
     AppStore,
     Packages,
 
-    /** Install, progress, remove; opened by anything that needs Linux. */
     Linux,
 
     /** The SSH server and Linux's local servers, from settings › linux. */
@@ -73,30 +67,25 @@ enum class SettingsPage {
     Snapshots,
     /** Scheduled agent jobs, from the agents screen. */
     Jobs,
-    /** Every permission, to turn on or off. */
     Permissions,
 
-    /** The computers linked to the phone (the Omarchy plugin); see [dev.omalauncher.pp.linux.ComputerLink]. */
     Computers,
+
+    HallOfFame,
+
+    PanelStore,
 }
 
-/** Opens [page] over the ones in [stack]; one that's already open comes back to the top, closing what's over it. */
 fun SnapshotStateList<SettingsPage>.push(page: SettingsPage) {
     val at = indexOf(page)
     if (at >= 0) removeRange(at + 1, size) else add(page)
 }
 
-/** Closes [page] and whatever was opened over it. */
 fun SnapshotStateList<SettingsPage>.pop(page: SettingsPage) {
     val at = indexOf(page)
     if (at >= 0) removeRange(at, size)
 }
 
-/**
- * The open settings screens, each drawn over the one that opened it, as they were
- * over home. [homePage] is the home page the store puts widgets on. Closing the
- * first one calls [onClose] instead, so it stays drawn until the window goes.
- */
 @Composable
 fun SettingsPages(
     runtime: Runtime,
@@ -105,12 +94,11 @@ fun SettingsPages(
     onClose: () -> Unit,
 ) {
     val close = { page: SettingsPage -> if (stack.indexOf(page) == 0) onClose() else stack.pop(page) }
-    // The screens' own back handlers (a store page, a license) come later, so they go first.
+    // Compose runs the back handlers added later first: the screens' own (a store page, a license).
     BackHandler(enabled = stack.isNotEmpty()) { close(stack.last()) }
     Box(Modifier.fillMaxSize().background(Palette.background)) {
         stack.toList().forEachIndexed { i, page ->
             key(page) {
-                // One opened from another has a chevron back to it instead of the ✕.
                 CompositionLocalProvider(LocalPanelBack provides if (i == 0) null else ({ close(page) })) {
                     SettingsPage(runtime, page, stack, homePage, onDismiss = { close(page) })
                 }
@@ -130,7 +118,6 @@ private fun SettingsPage(
     val close = onDismiss
     val linuxInstalled = runtime.bootstrap.state.collectAsState().value == LinuxState.Installed
 
-    // Settings has no home underneath: the agent opens in its own terminal, or the agents screen offers one.
     fun agent(
         title: String,
         command: (String) -> String,
@@ -157,34 +144,15 @@ private fun SettingsPage(
                 onFocus = { stack.push(SettingsPage.Focus) },
                 onPermissions = { stack.push(SettingsPage.Permissions) },
                 onComputers = { stack.push(SettingsPage.Computers) },
+                onHallOfFame = { stack.push(SettingsPage.HallOfFame) },
             )
         SettingsPage.Style -> StyleScreen(runtime, onDismiss = close, onBrowse = { stack.push(SettingsPage.Themes) }, onAgent = ::agent)
         SettingsPage.Pages -> {
             var sharing by remember { mutableStateOf<WidgetSpec?>(null) }
             PagesScreen(runtime, onDismiss = close, onAgent = ::agent, onShare = { sharing = it })
-            sharing?.let { spec ->
-                ShareWidgetScreen(
-                    spec,
-                    // Only your own: one from the store or from someone else isn't yours to submit.
-                    onPublish =
-                        if (runtime.widgets.isOwnWidget(spec)) {
-                            {
-                                sharing = null
-                                agent("Publish ${spec.name}") { publishWidgetCommand(it, spec) }
-                            }
-                        } else {
-                            null
-                        },
-                    onCheck = {
-                        sharing = null
-                        agent("Check ${spec.name}") { checkSecretsCommand(it, spec) }
-                    },
-                    onDismiss = { sharing = null },
-                )
-            }
+            sharing?.let { spec -> ShareOwl(runtime, spec, ::agent) { sharing = null } }
         }
         SettingsPage.Themes -> ThemeCatalogScreen(runtime.themes, onDismiss = close)
-        // Agents install into Linux: every way here (a widget's edit, gestures, open("agents")) offers Linux first.
         SettingsPage.Agents ->
             if (!linuxInstalled) {
                 LinuxScreen(runtime, onDismiss = close)
@@ -199,14 +167,19 @@ private fun SettingsPage(
                     },
                 )
             }
-        SettingsPage.Store -> StoreScreen(runtime.widgets, runtime.agents.installed, homePage, runtime.themes.picked, onDismiss = close, onOpenApp = runtime::openOwlApp)
-        SettingsPage.FaceStore -> StoreScreen(runtime.widgets, runtime.agents.installed, homePage, runtime.themes.picked, onDismiss = close, initialKind = OwlKind.Face, onOpenApp = runtime::openOwlApp)
-        SettingsPage.AppStore -> StoreScreen(runtime.widgets, runtime.agents.installed, homePage, runtime.themes.picked, onDismiss = close, initialKind = OwlKind.App, onOpenApp = runtime::openOwlApp)
+        SettingsPage.Store -> StoreScreen(runtime.widgets, runtime.agents.installed, homePage, runtime.themes.picked, onDismiss = close, onOpenApp = runtime::openOwlApp, gestures = runtime.gestures)
+        SettingsPage.FaceStore -> StoreScreen(runtime.widgets, runtime.agents.installed, homePage, runtime.themes.picked, onDismiss = close, initialKind = OwlKind.Face, onOpenApp = runtime::openOwlApp, gestures = runtime.gestures)
+        SettingsPage.AppStore -> StoreScreen(runtime.widgets, runtime.agents.installed, homePage, runtime.themes.picked, onDismiss = close, initialKind = OwlKind.App, onOpenApp = runtime::openOwlApp, gestures = runtime.gestures)
+        SettingsPage.PanelStore -> StoreScreen(runtime.widgets, runtime.agents.installed, homePage, runtime.themes.picked, onDismiss = close, initialKind = OwlKind.Panel, onOpenApp = runtime::openOwlApp, gestures = runtime.gestures)
         SettingsPage.Packages -> PackagesScreen(runtime, onDismiss = close)
         SettingsPage.Linux -> LinuxScreen(runtime, onDismiss = close, onSsh = { stack.push(SettingsPage.Ssh) }, onSnapshots = { stack.push(SettingsPage.Snapshots) })
         SettingsPage.Ssh -> SshScreen(runtime, onDismiss = close)
         SettingsPage.Licenses -> LicensesScreen(onDismiss = close)
-        SettingsPage.Gestures -> GesturesScreen(runtime, onDismiss = close, onAgent = ::agent)
+        SettingsPage.Gestures -> {
+            var sharing by remember { mutableStateOf<WidgetSpec?>(null) }
+            GesturesScreen(runtime, onDismiss = close, onAgent = ::agent, onStore = { stack.push(SettingsPage.PanelStore) }, onShare = { sharing = it })
+            sharing?.let { spec -> ShareOwl(runtime, spec, ::agent) { sharing = null } }
+        }
         SettingsPage.Search -> SearchScreen(runtime, onDismiss = close)
         SettingsPage.HiddenApps -> HiddenAppsScreen(runtime, onDismiss = close)
         SettingsPage.QuickTiles -> QuickTilesScreen(runtime, onDismiss = close)
@@ -215,5 +188,32 @@ private fun SettingsPage(
         SettingsPage.Jobs -> JobsScreen(runtime, onDismiss = close)
         SettingsPage.Permissions -> PermissionsScreen(runtime, onDismiss = close)
         SettingsPage.Computers -> LinkedComputersScreen(runtime, onDismiss = close, onLinux = { stack.push(SettingsPage.Linux) })
+        SettingsPage.HallOfFame -> HallOfFameScreen(runtime.hallOfFame, onDismiss = close)
     }
+}
+
+@Composable
+private fun ShareOwl(
+    runtime: Runtime,
+    spec: WidgetSpec,
+    agent: (title: String, command: (String) -> String) -> Unit,
+    onDone: () -> Unit,
+) {
+    ShareWidgetScreen(
+        spec,
+        onPublish =
+            if (runtime.widgets.isOwnWidget(spec)) {
+                {
+                    onDone()
+                    agent("Publish ${spec.name}") { publishWidgetCommand(it, spec) }
+                }
+            } else {
+                null
+            },
+        onCheck = {
+            onDone()
+            agent("Check ${spec.name}") { checkSecretsCommand(it, spec) }
+        },
+        onDismiss = onDone,
+    )
 }

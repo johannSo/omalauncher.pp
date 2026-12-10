@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings › linux › snapshots: snapshots of the Linux system to roll back to. -->
+<resources>
+    <string name="snapshots_title">스냅숏</string>
+    <string name="snapshots_row_none">아직 없음 · 문제를 일으킨 업데이트를 되돌립니다</string>
+    <plurals name="snapshots_row">
+        <item quantity="other">되돌릴 수 있는 스냅숏 %d개</item>
+    </plurals>
+    <string name="snapshots_body">스냅숏은 Linux 시스템을 지금 상태 그대로 보관합니다. 패키지와 /etc, /usr, /var, /opt의 모든 것이 들어갑니다. 스냅숏을 복원하면 문제를 일으킨 업데이트를 되돌립니다. 내 파일이 있는 /root와 /home은 따로 고르지 않는 한 그대로 남습니다. 스냅숏끼리는 바뀌지 않은 부분을 공유하므로, 업데이트 뒤의 스냅숏은 바뀐 만큼의 공간만 차지합니다.</string>
+    <string name="snapshots_storage">%1$s 남음 · 스냅숏이 %2$s 사용</string>
+    <string name="snapshots_take">지금 스냅숏 만들기</string>
+    <string name="snapshots_low_space">저장공간이 부족합니다. 공간이 없으면 업데이트 전 스냅숏을 건너뜁니다</string>
+    <string name="snapshots_list">스냅숏</string>
+    <string name="snapshots_none">아직 없음</string>
+    <string name="snapshots_options">옵션</string>
+    <string name="snapshots_option_before_update">업데이트 전</string>
+    <string name="snapshots_option_on">스냅숏 만들기</string>
+    <string name="snapshots_option_off">안 함</string>
+    <string name="snapshots_option_keep">보관</string>
+    <string name="snapshots_option_keep_hint">가장 최근 것만 보관하며, 다음 스냅숏이 오래된 것을 지웁니다</string>
+    <string name="snapshots_option_home">/root, /home</string>
+    <string name="snapshots_option_home_in">스냅숏에 포함</string>
+    <string name="snapshots_option_home_out">제외</string>
+    <string name="snapshots_reason_update">업데이트 전</string>
+    <string name="snapshots_reason_manual">직접 만듦</string>
+    <string name="snapshots_details">%1$s · 고유 %2$s · 시스템 %3$s</string>
+    <string name="snapshots_restore">복원</string>
+    <string name="snapshots_delete">삭제</string>
+    <string name="snapshots_restore_ask">Linux를 이 스냅숏으로 되돌릴까요?</string>
+    <string name="snapshots_restore_body">Linux가 종료되고 그때 상태로 돌아간 뒤 다시 시작됩니다. 그 뒤에 설치하거나 업데이트한 패키지도 되돌아갑니다. /root와 /home은 그대로 남습니다.</string>
+    <string name="snapshots_restore_body_home">Linux가 종료되고 그때 상태로 돌아간 뒤 다시 시작됩니다. 그 뒤에 설치하거나 업데이트한 패키지와 /root, /home도 되돌아갑니다. 그 사이에 바뀐 파일은 사라집니다.</string>
+    <string name="snapshots_restore_home">/root, /home</string>
+    <string name="snapshots_restore_home_keep">유지</string>
+    <string name="snapshots_restore_home_back">되돌리기</string>
+    <string name="snapshots_delete_ask">이 스냅숏을 삭제할까요?</string>
+    <string name="snapshots_job_taking">스냅숏 만드는 중</string>
+    <string name="snapshots_job_restoring">스냅숏 복원 중</string>
+    <string name="snapshots_step_scanning">시스템 읽는 중…</string>
+    <string name="snapshots_step_storing">%2$s 중 %1$s 저장됨</string>
+    <string name="snapshots_step_saving">저장 중…</string>
+    <string name="snapshots_step_unpacking">파일 %2$d개 중 %1$d개</string>
+    <string name="snapshots_step_swapping">제자리에 놓는 중…</string>
+    <string name="snapshots_no_room">스냅숏 없음: %1$s의 여유 공간이 필요한데 %2$s만 남아 있습니다</string>
+    <string name="snapshots_no_room_restore">복원할 저장공간이 부족합니다: %1$s의 여유 공간이 필요한데 %2$s만 남아 있습니다</string>
+    <string name="snapshots_ran_out">저장공간이 부족해 스냅숏을 멈췄습니다</string>
+    <string name="snapshots_gone">이 스냅숏은 없어졌습니다</string>
+    <string name="snapshots_damaged">스냅숏 파일이 손상되었습니다(%1$s). 아무것도 바뀌지 않았습니다</string>
+</resources>

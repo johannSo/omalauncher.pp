@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- settings › values from other apps (ui/OtherAppsRow.kt, widgets/ExternalValues.kt). -->
+<resources>
+    <string name="owl_intents_setting">다른 앱의 값</string>
+    <string name="owl_intents_setting_off">꺼짐: 어떤 앱도 위젯에 표시되는 값을 설정할 수 없습니다</string>
+    <string name="owl_intents_setting_on">켜짐: Tasker 등 다른 앱이 값을 받는 위젯에 값을 설정할 수 있습니다</string>
+    <string name="owl_intents_allow">허용</string>
+    <string name="owl_intents_deny">꺼짐</string>
+</resources>

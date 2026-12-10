@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Linux apps' notifications (LinuxNotifications.kt, linux/NotificationServer.kt). -->
+<resources>
+    <string name="linux_notifications_channel">Linux 앱</string>
+    <string name="linux_notifications_channel_urgent">Linux 앱: 긴급</string>
+    <string name="linux_notifications_channel_quiet">Linux 앱: 낮은 우선순위</string>
+    <string name="linux_step_dbus">D-Bus 설치 중</string>
+</resources>

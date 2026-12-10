@@ -37,26 +37,4 @@ class GestureTrackingTest {
         // Diagonal fingers, drawn apart while drifting up a little.
         assertEquals(TwoFingerMove.PinchOut, twoFingerMove(200f, 400f, 300f, 600f, 150f, 280f, 350f, 700f, d))
     }
-
-    @Test fun doubleTapsOnce() {
-        val taps = DoubleTaps(timeout = 300, slop = 50f)
-        assertFalse(taps.tap(10f, 10f, 0, 80))
-        assertTrue(taps.tap(20f, 15f, 200, 260))
-        // A third starts over.
-        assertFalse(taps.tap(20f, 15f, 400, 450))
-        assertTrue(taps.tap(20f, 15f, 600, 650))
-    }
-
-    @Test fun doubleTapsCloseAndSoon() {
-        val taps = DoubleTaps(timeout = 300, slop = 50f)
-        taps.tap(10f, 10f, 0, 80)
-        // Too late: it's a first tap again, which the next one finishes.
-        assertFalse(taps.tap(10f, 10f, 500, 560))
-        assertTrue(taps.tap(10f, 10f, 700, 760))
-        taps.tap(10f, 10f, 1_000, 1_050)
-        // Too far.
-        assertFalse(taps.tap(200f, 10f, 1_100, 1_150))
-        taps.reset()
-        assertFalse(taps.tap(200f, 10f, 1_200, 1_250))
-    }
 }

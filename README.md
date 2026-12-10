@@ -12,20 +12,25 @@ with the features [below](#what-omalauncher-adds) on top. It's its own app
 Download the APK from the
 [releases](https://github.com/johannSo/omalauncher.pp/releases).
 
-![The home screen in twelve Omarchy themes, each with different widgets](art/collage.png)
+<p>
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/01.png" width="24%" alt="The manga face">
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/02.png" width="24%" alt="Arch Linux widgets and a terminal tile in Aetheria">
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/03.png" width="24%" alt="A rocket-launch home screen in Redshift">
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/04.png" width="24%" alt="Coding agent widgets in Tokyo Night">
+</p>
 
 <p>
-  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/01.png" width="24%" alt="Screenshot">
-  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/02.png" width="24%" alt="Screenshot">
-  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/03.png" width="24%" alt="Screenshot">
-  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/04.png" width="24%" alt="Screenshot">
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/05.png" width="24%" alt="Vantablack">
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/06.png" width="24%" alt="Voice: talk to your coding agent">
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/07.png" width="24%" alt="The terminal">
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/08.png" width="24%" alt="The widget store">
   <img src="art/fork/01.png" width="24%" alt="Android widgets next to owl widgets on home">
   <img src="art/fork/02.png" width="24%" alt="The drawer's letter rail showing the apps under C">
   <img src="art/fork/03.png" width="24%" alt="The private space on its own drawer tab">
   <img src="art/fork/04.png" width="24%" alt="Style › app icons with an icon pack and a tint">
 </p>
 
-- **Themes**: all 22 Omarchy themes, with their wallpapers, applied to the
+- **Themes**: all 23 Omarchy themes, with their wallpapers, applied to the
   launcher and to the Linux apps, plus the community themes from
   [omarchy.org/themes](https://omarchy.org/themes/), or your own in
   `~/.config/omarchy/themes`
@@ -165,9 +170,11 @@ omalauncher airpods anc       # the connected AirPods: read them, or change a mo
 omalauncher notify "build done" "all tests passed"
 omalauncher share report.pdf  # Android's share sheet, for you to pick an app
 omalauncher folders           # the phone folders you let Linux reach
+omalauncher ls Camera         # what's in one
 omalauncher get Camera/IMG_1.jpg .          # copy from one into Linux
 omalauncher put report.pdf Documents        # and back
 omalauncher pick              # Android's file picker; what you pick is copied to ~/Downloads
+omalauncher devices          # the other phones and Omarchy computers that sync with this one
 omalauncher version           # the launcher's version and the commands it has
 ```
 
@@ -224,7 +231,8 @@ itself, so Omarchy's Super+Space and Super+Enter can't be used.
 ## Building
 
 ```sh
-./scripts/fetch-proot.sh          # Termux's proot -> app/src/main/jniLibs (needs bsdtar)
+./scripts/fetch-proot.sh          # Termux's proot, built with patches/proot -> app/src/main/jniLibs (needs bsdtar, python3)
+JAVA_HOME=<JDK 17> ./scripts/fetch-sherpa.sh  # sherpa-onnx, voice's speech recognition -> app/libs (needs unzip)
 ./gradlew :app:installFossDebug
 # optional: skip the 830 MB download on the device
 adb push ArchLinuxARM-aarch64-latest.tar.gz /sdcard/Android/data/dev.omalauncher.pp/files/
@@ -260,9 +268,10 @@ MIT, see [LICENSE](LICENSE), for the code and artwork of Omalauncher and
 OmaLauncher++. The
 coding agents' logos, the symbol font and Omarchy's theme colors are not
 covered; [THIRD_PARTY.md](THIRD_PARTY.md) lists them with their sources and
-licenses. The app also ships proot, talloc and libandroid-shmem (GPL-2.0,
-LGPL-3.0 and BSD-3-Clause, prebuilt by Termux), listed in the app under
-settings › licenses.
+licenses. The app also ships proot (GPL-2.0, built from Termux's source with
+`patches/proot`), talloc and libandroid-shmem (LGPL-3.0 and BSD-3-Clause,
+built from source the way Termux builds them) and libghostty-vt (MIT) with what it builds in, listed in
+the app under settings › licenses.
 
 OmaLauncher++ is an fork, not affiliated with or endorsed by Simon
 Schubert's Omalauncher, Omarchy, Arch Linux, or the makers of the coding agents

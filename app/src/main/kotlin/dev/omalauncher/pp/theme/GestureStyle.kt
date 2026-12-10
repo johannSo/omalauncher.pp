@@ -6,7 +6,7 @@ package dev.omalauncher.pp.theme
  * [Style.SWIPE_UP]'s doc lists.
  */
 object GestureStyle {
-    val DOUBLE_TAP = GestureSetting("gestures.double-tap", GestureAction.None, "What double-tapping empty space on home does: an action as gestures.swipe-up takes; \"none\" by default.")
+    val DOUBLE_TAP = GestureSetting("gestures.double-tap", GestureAction.None, "What a double tap on home does where no tile or face takes the taps: an action as gestures.swipe-up takes; \"none\" by default.")
     val TWO_FINGER_UP = GestureSetting("gestures.two-finger-up", GestureAction.None, "What swiping up with two fingers on home does: an action as gestures.swipe-up takes; \"none\" by default.")
     val TWO_FINGER_DOWN = GestureSetting("gestures.two-finger-down", GestureAction.None, "What swiping down with two fingers on home does, \"quick-settings\" say; \"none\" by default.")
     val PINCH_IN = GestureSetting("gestures.pinch-in", GestureAction.None, "What pinching two fingers together on home does, \"pages\" say; \"none\" by default.")

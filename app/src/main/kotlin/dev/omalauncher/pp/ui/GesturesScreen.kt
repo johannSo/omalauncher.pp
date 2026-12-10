@@ -73,6 +73,8 @@ fun GesturesScreen(
     onDismiss: () -> Unit,
     /** Opens the agent on a panel, as settings › pages does on a face. */
     onAgent: (title: String, command: (bin: String) -> String) -> Unit,
+    onStore: () -> Unit,
+    onShare: (WidgetSpec) -> Unit,
 ) {
     val gestures = runtime.gestures
     val connected by GestureAccessibility.connected.collectAsState()
@@ -137,9 +139,13 @@ fun GesturesScreen(
                         else -> runtime.actionLabel(current)
                     }
                 GestureRow(stringResource(gesture.label), choices, selected, label) { pick(gesture, it) }
-                runtime.widgets.panels().firstOrNull { it.file.name == (current as? GestureAction.OpenPanel)?.file }?.let { EditFile(it, onAgent) }
+                runtime.widgets.panels().firstOrNull { it.file.name == (current as? GestureAction.OpenPanel)?.file }?.let { spec ->
+                    EditFile(spec, onAgent)
+                    BracketAction(stringResource(R.string.gestures_share), Palette.accent, Modifier.padding(start = 6.dp)) { onShare(spec) }
+                }
                 Spacer(Modifier.height(8.dp))
             }
+            BracketAction(stringResource(R.string.gestures_store), Palette.accent, Modifier.padding(start = 6.dp), onStore)
             BasicText(
                 stringResource(R.string.gestures_hint),
                 Modifier.padding(top = 4.dp, start = 14.dp, end = 14.dp),

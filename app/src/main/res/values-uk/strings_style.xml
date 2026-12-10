@@ -141,6 +141,7 @@
     <string name="gestures_title">жести</string>
     <string name="gestures_swipe_up">свайп угору</string>
     <string name="gestures_swipe_down">свайп униз</string>
+    <string name="gestures_double_tap">подвійний дотик</string>
     <string name="gestures_nothing">нічого</string>
     <string name="gestures_has_errors">%1$s (з помилками)</string>
     <string name="gestures_missing">%1$s (немає файлу)</string>
@@ -159,4 +160,10 @@
     <string name="agents_remove">видалити</string>
     <string name="agents_still_running">%1$s ще працює: закрийте його і спробуйте видалити знову</string>
     <string name="agents_install">встановити</string>
+    <string name="style_parallax">паралакс шпалер</string>
+    <string name="gestures_store">більше панелей у магазині</string>
+    <string name="style_app_animation">анімація відкриття застосунків</string>
+    <string name="gestures_share">поділитися</string>
+    <string name="gestures_app_drawer">список додатків</string>
+    <string name="style_terminal_splash">анімація запуску</string>
 </resources>

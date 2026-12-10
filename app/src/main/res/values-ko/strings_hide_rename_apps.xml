@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Hiding and renaming apps (AppTweakStore, ui/HiddenAppsScreen.kt): settings › hidden apps, and the apps' long-press menus. -->
+<resources>
+    <string name="app_tweaks_rename">이름 바꾸기</string>
+    <string name="app_tweaks_hide">숨기기</string>
+    <string name="app_tweaks_unhide">숨기기 해제</string>
+    <string name="app_tweaks_settings">숨긴 앱</string>
+    <plurals name="app_tweaks_settings_subtitle">
+        <item quantity="other">%1$d개 숨김 · 앱 숨기기 및 이름 바꾸기</item>
+    </plurals>
+    <string name="app_tweaks_settings_none">앱 숨기기 및 이름 바꾸기</string>
+    <string name="app_tweaks_title">숨긴 앱</string>
+    <string name="app_tweaks_search">앱 검색</string>
+    <string name="app_tweaks_intro">숨긴 앱은 앱 서랍, 최근 앱, 바 검색에 나오지 않습니다. 홈에 있는 앱은 그대로 남습니다. 이름을 바꾼 앱은 어디서나 새 이름으로 보입니다. 에이전트는 ~/.config/omalauncher/apps/apps.toml에서 둘 다 바꿀 수 있습니다.</string>
+    <string name="app_tweaks_find_hidden">전체 이름으로 숨긴 앱 찾기</string>
+    <string name="app_tweaks_on">켜짐</string>
+    <string name="app_tweaks_off">꺼짐</string>
+    <string name="app_tweaks_hidden_section">숨김</string>
+    <string name="app_tweaks_shown_section">표시</string>
+    <string name="app_tweaks_show">표시</string>
+    <string name="app_tweaks_none">일치하는 앱이 없습니다</string>
+    <string name="app_tweaks_own_name">원래 이름 %1$s</string>
+    <string name="app_tweaks_kind_linux">linux</string>
+    <string name="app_tweaks_kind_owl">owl 앱</string>
+    <string name="app_tweaks_kind_shortcut">바로가기</string>
+    <string name="app_tweaks_kind_work">업무</string>
+    <string name="app_tweaks_kind_clone">복제</string>
+    <string name="app_tweaks_rename_title">%1$s 이름 바꾸기</string>
+    <string name="app_tweaks_rename_hint">홈, 앱 서랍, 최근 앱, 검색 등 어디서나 쓰입니다</string>
+    <string name="app_tweaks_rename_confirm">이름 바꾸기</string>
+    <string name="app_tweaks_rename_reset">원래 이름</string>
+</resources>

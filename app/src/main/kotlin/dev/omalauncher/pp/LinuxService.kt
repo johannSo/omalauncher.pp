@@ -20,18 +20,12 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 
-/**
- * Keeps the process (and with it proot and the Wayland server) in the
- * foreground while Linux is installed or installing; never without Linux.
- * The notification shows the install's progress.
- */
 class LinuxService : Service() {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
     private var watch: Job? = null
 
     override fun onBind(intent: Intent?): IBinder? = null
 
-    /** The app's, so the notification is in the language picked in settings. */
     override fun getResources(): Resources = application?.resources ?: super.getResources()
 
     override fun onStartCommand(
@@ -44,7 +38,6 @@ class LinuxService : Service() {
         val state = (application as App).runtime.bootstrap.state
         startForeground(1, notification(state.value), ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE)
         pending = (pending - 1).coerceAtLeast(0)
-        // Stopped before it got here (see [set]): now it may go, unless a later start still has to come here too.
         if (!wanted) {
             if (pending == 0) stopSelf()
             return START_NOT_STICKY
@@ -58,8 +51,7 @@ class LinuxService : Service() {
                         .collect { (text, ssh) -> nm.notify(1, build(text, ssh)) }
                 }
         }
-        // Not restarted after the process dies: Linux only comes back with the launcher (Runtime.start),
-        // and Android 12+ may refuse startForeground() in a restart from the background.
+        // Android 12+ may refuse startForeground() in a restart from the background.
         return START_NOT_STICKY
     }
 
@@ -99,14 +91,9 @@ class LinuxService : Service() {
         // Main thread only, like onStartCommand.
         private var wanted = false
 
-        /** startForegroundService() calls whose onStartCommand hasn't run yet. */
         private var pending = 0
 
-        /**
-         * Starts or stops the service. Android kills the app when a service started with startForegroundService()
-         * is stopped before it calls startForeground(), as a setup that fails at once did on slow phones; a stop
-         * that early is left to onStartCommand.
-         */
+        /** Android kills the app when a service started with startForegroundService() is stopped before it calls startForeground(). */
         fun set(
             context: Context,
             on: Boolean,

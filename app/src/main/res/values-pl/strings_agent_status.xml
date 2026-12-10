@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Coding agents reporting to Android (AgentStatus.kt): their notifications, and the switch in settings › agents. -->
+<resources>
+    <string name="agent_status_channel">Agenci kodujący</string>
+    <string name="agent_status_channel_description">Co robi każdy agent kodujący w terminalu: skończył, czeka na ciebie albo prosi o zgodę</string>
+    <string name="agent_status_title">%1$s · %2$s</string>
+    <string name="agent_status_line">%1$s · %2$s</string>
+    <string name="agent_status_running">Pracuje</string>
+    <string name="agent_status_input">Czeka na ciebie</string>
+    <string name="agent_status_permission">Prosi o zgodę</string>
+    <string name="agent_status_permission_terminal">Prosi o zgodę w terminalu</string>
+    <string name="agent_status_done">Gotowe</string>
+    <string name="agent_status_allow">Zezwól</string>
+    <string name="agent_status_deny">Odmów</string>
+    <string name="agent_status_setting">powiadomienia</string>
+    <string name="agent_status_setting_description">Każda sesja w terminalu dostaje powiadomienie, gdy skończy albo czeka na ciebie; na prośbę o zgodę można odpowiedzieć od razu w nim. Dźwięk zależy od twoich ustawień powiadomień.</string>
+    <string name="agent_status_on">wł.</string>
+    <string name="agent_status_off">wył.</string>
+</resources>

@@ -135,6 +135,7 @@
     <string name="gestures_title">手势</string>
     <string name="gestures_swipe_up">上滑</string>
     <string name="gestures_swipe_down">下滑</string>
+    <string name="gestures_double_tap">双击</string>
     <string name="gestures_nothing">无</string>
     <string name="gestures_has_errors">%1$s（有错误）</string>
     <string name="gestures_missing">%1$s（缺失）</string>
@@ -153,4 +154,10 @@
     <string name="agents_remove">移除</string>
     <string name="agents_still_running">%1$s 仍在运行：请先关闭，再移除一次</string>
     <string name="agents_install">安装</string>
+    <string name="style_parallax">壁纸视差</string>
+    <string name="gestures_store">在商店中获取更多面板</string>
+    <string name="style_app_animation">打开应用动画</string>
+    <string name="gestures_share">分享</string>
+    <string name="gestures_app_drawer">应用抽屉</string>
+    <string name="style_terminal_splash">启动动画</string>
 </resources>

@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Focus mode and app timers (focus/): settings › focus, the time's-up screen, the bar's "focus …" and FocusGuard. -->
+<resources>
+    <string name="focus_title">집중</string>
+    <string name="focus_subtitle_on">켜짐: %1$s</string>
+    <plurals name="focus_timers_count">
+        <item quantity="other">앱 타이머 %1$d개</item>
+    </plurals>
+    <string name="focus_profiles">집중 모드</string>
+    <string name="focus_profiles_hint">프로필이 켜져 있는 동안 프로필에 없는 앱은 앱 서랍, 검색, 최근 앱, 홈에서 숨겨집니다. 바에 focus와 프로필 이름, 또는 focus off를 입력해도 됩니다. focus work 25m은 25분 동안 켜 둡니다.</string>
+    <string name="focus_new_profile">새 프로필</string>
+    <string name="focus_create">만들기</string>
+    <string name="focus_name_taken">다른 프로필이 이미 이 이름을 쓰거나, 바가 쓰는 단어입니다(off)</string>
+    <string name="focus_turn_on">켜기</string>
+    <string name="focus_turn_off">끄기</string>
+    <string name="focus_edit">수정</string>
+    <string name="focus_delete">삭제</string>
+    <string name="focus_delete_title">%1$s 삭제할까요?</string>
+    <string name="focus_delete_message">프로필이 앱 목록과 일정과 함께 삭제됩니다. 앱은 그대로 남습니다.</string>
+    <string name="focus_until_off">끌 때까지</string>
+    <string name="focus_for">%1$s 동안</string>
+    <string name="focus_status_off">꺼짐</string>
+    <string name="focus_status_on">켜짐</string>
+    <string name="focus_status_until">%1$s까지 켜짐</string>
+    <string name="focus_status_scheduled">일정에 따라 %1$s까지 켜짐</string>
+    <plurals name="focus_allows_apps">
+        <item quantity="other">앱 %1$d개 허용</item>
+    </plurals>
+    <plurals name="focus_blocks_apps">
+        <item quantity="other">앱 %1$d개 숨김</item>
+    </plurals>
+    <string name="focus_rename">이름 바꾸기</string>
+    <string name="focus_apps_mode">앱</string>
+    <string name="focus_apps_only">이 앱만</string>
+    <string name="focus_apps_except">이 앱 빼고 모두</string>
+    <string name="focus_dnd">방해 금지</string>
+    <string name="focus_yes">켜짐</string>
+    <string name="focus_no">꺼짐</string>
+    <string name="focus_dnd_needed">먼저 Android에서 런처가 방해 금지 모드를 바꿀 수 있도록 허용해야 합니다.</string>
+    <string name="focus_schedule">일정</string>
+    <string name="focus_schedule_none">없음</string>
+    <string name="focus_schedule_weekly">매주</string>
+    <string name="focus_schedule_from">시작</string>
+    <string name="focus_schedule_to">종료</string>
+    <string name="focus_schedule_no_days">켜질 요일을 고르세요.</string>
+    <string name="focus_apps">앱</string>
+    <string name="focus_search_apps">앱 찾기</string>
+    <string name="focus_kind_linux">linux</string>
+    <string name="focus_kind_owl">owl</string>
+    <string name="focus_kind_shortcut">바로가기</string>
+    <string name="focus_timers">앱 타이머</string>
+    <string name="focus_timers_hint">Android 앱마다 하루 사용 한도를 정합니다. 한도를 다 쓰면 런처에서 앱을 열 때 먼저 시간 종료 화면이 나옵니다. 앱을 길게 눌러도 타이머를 설정할 수 있습니다.</string>
+    <string name="focus_add_timer">타이머 추가</string>
+    <string name="focus_pick_app">앱 선택</string>
+    <string name="focus_limit_title">하루 %1$s</string>
+    <string name="focus_no_limit">한도 없음</string>
+    <string name="focus_remove">삭제</string>
+    <string name="focus_timer_used">오늘 %2$s 중 %1$s 사용</string>
+    <string name="focus_usage_needed">타이머는 각 앱의 화면 사용 시간을 세는데, Android는 사용 기록 접근 권한이 있어야만 이를 알려 줍니다.</string>
+    <string name="focus_allow">허용</string>
+    <string name="focus_action_timer">앱 타이머</string>
+    <string name="focus_outside">런처 밖에서</string>
+    <string name="focus_guard_explain">타이머와 집중 모드는 OmaLauncher++에서 연 앱을 막습니다. 알림, 다른 앱, 최근 앱 등 어디서 열든 막으려면 Android 접근성 설정에서 OmaLauncher++ focus를 켜세요. 어떤 앱이 앞에 오는지만 읽으며 화면 내용이나 입력하는 내용은 절대 읽지 않습니다. 설정, 전화 앱, 키보드는 막지 않습니다. 스토어에서 받지 않은 앱처럼 Android가 먼저 런처의 앱 정보에서 제한된 설정을 허용하라고 할 수 있습니다. 직접 켜기 전에는 꺼져 있습니다.</string>
+    <string name="focus_guard_on">켜짐</string>
+    <string name="focus_guard_off">꺼짐</string>
+    <string name="focus_guard_open">접근성 설정</string>
+    <string name="focus_file_hint">에이전트는 ~/.config/omalauncher/focus/focus.toml에서 이 모든 것을 수정할 수 있습니다.</string>
+    <string name="focus_guard_label">OmaLauncher++ focus</string>
+    <string name="focus_guard_summary">런처 밖에서 연 앱에 대한 집중 모드와 앱 타이머</string>
+    <string name="focus_guard_description">OmaLauncher++의 집중 모드와 앱 타이머가 알림, 다른 앱, 최근 앱 등 런처 밖에서 연 앱도 막을 수 있게 합니다. 어떤 앱이 앞에 오는지만 읽으며 화면 내용이나 입력하는 내용은 절대 읽지 않고, 아무것도 휴대전화 밖으로 나가지 않습니다. 설정, 전화 앱, 키보드는 막지 않습니다.</string>
+    <string name="focus_times_up_title">시간 종료</string>
+    <string name="focus_times_up_message">%1$s: 오늘 %2$s 사용, 하루 한도 %3$s</string>
+    <string name="focus_times_up_hint">그래도 열기를 누르면 오늘 남은 시간 동안 막지 않습니다</string>
+    <string name="focus_hidden_title">지금은 안 됨</string>
+    <string name="focus_hidden_message">%1$s 앱은 집중 프로필 %2$s에 없습니다</string>
+    <string name="focus_one_more_minute">1분 더</string>
+    <string name="focus_open_anyway">그래도 열기</string>
+    <string name="focus_close">닫기</string>
+    <string name="focus_duration_hours">%1$d시간 %2$d분</string>
+    <string name="focus_duration_minutes">%1$d분</string>
+    <string name="focus_toast_on">집중: %1$s</string>
+    <string name="focus_toast_until">집중: %2$s까지 %1$s</string>
+    <string name="focus_toast_off">집중 꺼짐</string>
+</resources>

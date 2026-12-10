@@ -4,7 +4,7 @@ Part of the widget docs: README.md, one folder up, comes first, and paths here a
 
 A panel is a file of its own that a swipe on home opens: swiping up opens the app drawer, above the prompt bar;
 swiping down brings one from the top. The app drawer is a panel too, `drawer.owl`: edit it to change the drawer, or
-read it to see how a whole drawer is put together. The launcher ships one more, `controls.owl`, for swiping down: the
+read it to see how a whole drawer is put together. The launcher ships one more, `controls.owl`, for swiping down (off until it's picked): the
 phone's switches, the volume, what's playing, the next alarm and the notifications. Which panel each swipe opens
 is picked in settings › gestures, or in style.toml as `panel:` and the panel's file name (see `defaults.toml`; a bare
 file name, as older files have it, works too):
@@ -13,7 +13,7 @@ file name, as older files have it, works too):
 [gestures]
 swipe-up = "panel:my-drawer.owl"     # panel:drawer.owl by default; "none" leaves the drawer to tapping the bar
 swipe-down = "panel:controls.owl"    # "none" by default
-double-tap = "lock"                  # on empty space
+double-tap = "lock"                  # where no tile takes the taps
 two-finger-up = "app:org.mozilla.firefox"
 two-finger-down = "quick-settings"
 pinch-in = "pages"
@@ -27,9 +27,13 @@ service, which settings › gestures explains and turns on); `panel:<file>.owl`;
 Linux app (`linux-app:firefox`, from firefox.desktop); `linux:<command>`, run in Linux without a window; `terminal:<command>`,
 in a terminal of its own; and `agent:<prompt>`, sent to the default coding agent as the bar sends one. A panel opened by
 any gesture but swiping up comes down from the top, as swiping down brings one; a value that's none of these is
-reported in errors.txt and leaves the gesture as it was. Double tap counts on empty space only; two-finger swipes and
-pinches anywhere on home's pages, and once two fingers land together the gesture is home's, not the widgets' under them.
+reported in errors.txt and leaves the gesture as it was. A double tap counts where no tile takes the taps: empty space,
+or a face whose touch handlers don't take them. Two-finger swipes and pinches count anywhere on home's pages, and once
+two fingers land together the gesture is home's, not the widgets' under them.
 
+The store has a section of panels too (settings › gestures › more panels in the store): installing one asks which
+gesture opens it. A store panel is `market-panel-<author>-<name>.owl`; docs/sharing.md says how to submit one.
+An app drawer goes in the store with `category: "drawer"` in its `meta`.
 The drawer is the panel picked for swiping up, else `drawer.owl`, else `.stock-drawer.owl`: the drawer as this
 launcher ships it, which it keeps that way. So a drawer that's removed or stops compiling never locks anyone out of
 their apps (a panel picked for swiping down that's broken opens nothing). Home's banner says which, and settings list it
@@ -41,7 +45,8 @@ through, to 1, solid; without one 0.97, so home barely shows (owl 13). `drawer.o
 a panel's outer node without a `background` of its own, or it covers home whatever `opacity` is; a background on the
 boxes inside it is fine.
 
-Opening the drawer brings up the keyboard, so search is ready. For a drawer that's more for scrolling, `keyboard: false`
+Opening the drawer brings up the keyboard, so search is ready; scrolling its list puts the keyboard away, and a tap on
+the bar brings it back. For a drawer that's more for scrolling, `keyboard: false`
 (owl 15) leaves it down: tap the prompt bar to search, and a hardware keyboard types into it as before. It's `true` or
 `false` in the file, not an expression; a panel from the top has no bar, so there it changes nothing.
 
@@ -81,8 +86,8 @@ panel opened by swiping up has the bar: in one from the top, `query` stays "" an
 Shift+Tab go to `onKey` with `value` set to `up`, `down`, `tab` or `shift-tab`, so a panel can move its own
 highlight (drawer.owl keeps a `pick`). Up and Down come only while what's typed is one line; in more, they move
 between its lines. Without `onKey`, the keys stay with the bar and do what they do in any text field. `open(...)` and `appAction(...)` leave the
-panel as opening an app from the drawer does, and `close()` slides it away. Besides `enter` and
-`opacity`, a panel has no properties, title or icon; like an app's, its nodes are the screen's. Give a long list `lazy: true`.
+panel as opening an app from the drawer does, and `close()` slides it away. Besides `enter`, `opacity`, `keyboard` and
+`fps`, a panel has no properties, title or icon; like an app's, its nodes are the screen's. Give a long list `lazy: true`.
 A node's `onSwipe` (owl 14) takes swipes sideways, so the drawer turns its tabs with them: right to left from
 personal to work to private, left to right back.
 

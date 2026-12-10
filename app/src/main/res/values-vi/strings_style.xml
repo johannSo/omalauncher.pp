@@ -164,6 +164,7 @@
     <string name="gestures_title">cử chỉ</string>
     <string name="gestures_swipe_up">vuốt lên</string>
     <string name="gestures_swipe_down">vuốt xuống</string>
+    <string name="gestures_double_tap">chạm hai lần</string>
     <!-- What a swipe opens when it opens no panel. -->
     <string name="gestures_nothing">không có gì</string>
     <!-- %1$s is a panel's name. -->
@@ -190,4 +191,10 @@
     <string name="agents_remove">gỡ</string>
     <string name="agents_still_running">%1$s vẫn đang chạy: đóng nó rồi gỡ lại</string>
     <string name="agents_install">cài đặt</string>
+    <string name="style_parallax">hiệu ứng thị sai hình nền</string>
+    <string name="gestures_store">thêm bảng trong cửa hàng</string>
+    <string name="style_app_animation">hiệu ứng mở ứng dụng</string>
+    <string name="gestures_share">chia sẻ</string>
+    <string name="gestures_app_drawer">danh sách ứng dụng</string>
+    <string name="style_terminal_splash">hiệu ứng khởi động</string>
 </resources>

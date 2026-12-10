@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Home's gestures beyond swiping up and down, their actions, and the accessibility service (ui/GesturesScreen.kt, ui/HomeGestures.kt, GestureAccessibility.kt). -->
+<resources>
+    <string name="gesture_double_tap">dwukrotne dotknięcie</string>
+    <string name="gesture_two_finger_up">dwa palce w górę</string>
+    <string name="gesture_two_finger_down">dwa palce w dół</string>
+    <string name="gesture_pinch_in">zsunięcie palców</string>
+    <string name="gesture_pinch_out">rozsunięcie palców</string>
+    <string name="gesture_opens_nothing">%1$s niczego nie otwiera</string>
+    <string name="gesture_action_drawer">szuflada aplikacji</string>
+    <string name="gesture_action_quick_settings">szybkie ustawienia</string>
+    <string name="gesture_action_pages">strony</string>
+    <string name="gesture_action_lock">zablokuj ekran</string>
+    <string name="gesture_action_recents">ostatnie aplikacje</string>
+    <string name="gesture_action_linux_label">uruchom: %1$s</string>
+    <string name="gesture_action_terminal_label">terminal: %1$s</string>
+    <string name="gesture_action_agent_label">zapytaj: %1$s</string>
+    <string name="gesture_ask_app">aplikacja…</string>
+    <string name="gesture_ask_linux">polecenie linuksa…</string>
+    <string name="gesture_ask_terminal">polecenie w terminalu…</string>
+    <string name="gesture_ask_agent">prompt dla agenta…</string>
+    <string name="gesture_linux_title">polecenie dla: %1$s</string>
+    <string name="gesture_linux_hint">działa w linuksie bez własnego okna; aplikacja z interfejsem, którą uruchomi, otworzy się jak zwykle</string>
+    <string name="gesture_terminal_title">polecenie terminala dla: %1$s</string>
+    <string name="gesture_terminal_hint">otwiera się we własnym terminalu, który zamyka się po zakończeniu polecenia: dopisz ; exec bash, żeby został otwarty</string>
+    <string name="gesture_agent_title">prompt dla: %1$s</string>
+    <string name="gesture_agent_hint">wysyłany do domyślnego agenta kodującego, tak jak z paska</string>
+    <string name="gesture_save">zapisz</string>
+    <string name="gesture_pick_app_title">aplikacja dla: %1$s</string>
+    <string name="gesture_search_apps">szukaj aplikacji</string>
+    <string name="gesture_app_android">android</string>
+    <string name="gesture_app_linux">linux</string>
+    <string name="gesture_no_apps">żadna aplikacja nie pasuje</string>
+    <string name="gesture_hint_more">dwukrotne dotknięcie działa na pustym miejscu; przesunięcia dwoma palcami i zsuwanie lub rozsuwanie palców w dowolnym miejscu stron ekranu głównego. style.toml przyjmuje to samo w [gestures], także dla agentów: defaults.toml wymienia wszystkie akcje</string>
+    <string name="gesture_panel_missing">%1$s nie jest działającym panelem</string>
+    <string name="gesture_app_missing">%1$s nie jest zainstalowana</string>
+    <string name="gesture_needs_accessibility">włącz do tego usługę ułatwień dostępu</string>
+    <string name="gesture_accessibility_off">blokada ekranu i ostatnie aplikacje wymagają usługi ułatwień dostępu, która jest wyłączona</string>
+    <string name="gesture_accessibility_turn_on">włącz</string>
+    <string name="gesture_accessibility_title">usługa ułatwień dostępu</string>
+    <string name="gesture_accessibility_on">● wł.: blokada ekranu i ostatnie aplikacje działają</string>
+    <string name="gesture_accessibility_is_off">○ wył.</string>
+    <string name="gesture_accessibility_what">Android pozwala aplikacji zablokować ekran albo pokazać ostatnie aplikacje tylko przez usługę ułatwień dostępu. OmaLauncher++ ma taką, która robi tylko to: gdy wykonasz gest ustawiony na blokadę ekranu albo ostatnie aplikacje, prosi o to Androida, tak jak zrobiłby przycisk zasilania albo przycisk ostatnich aplikacji.</string>
+    <string name="gesture_accessibility_not">Nie prosi Androida o żadne zdarzenia i nie może odczytać, co jest na ekranie ani co piszesz. Android ostrzeże, że usługi ułatwień dostępu mogą widzieć i sterować ekranem: to jest to, o co usługa mogłaby poprosić, a nie to, co robi ta. Pozostaje wyłączona, dopóki jej nie włączysz, i w każdej chwili możesz ją tam wyłączyć.</string>
+    <string name="gesture_accessibility_steps">Żeby ją włączyć, otwórz ustawienia ułatwień dostępu, znajdź OmaLauncher++ gestures wśród zainstalowanych aplikacji i włącz. Jeśli Android powie, że to ustawienie z ograniczeniami, otwórz informacje o aplikacji, dotknij ⋮, zezwól na ustawienia z ograniczeniami i spróbuj ponownie.</string>
+    <string name="gesture_accessibility_open">otwórz ustawienia ułatwień dostępu</string>
+    <string name="gesture_accessibility_app_info">informacje o aplikacji</string>
+    <string name="gesture_accessibility_done">gotowe</string>
+    <string name="gesture_accessibility_label">OmaLauncher++ gestures</string>
+    <string name="gesture_accessibility_description">Pozwala gestom ekranu głównego blokować ekran i pokazywać ostatnie aplikacje, i nic więcej. Nie odczytuje niczego z ekranu i nie widzi niczego, co piszesz.</string>
+</resources>

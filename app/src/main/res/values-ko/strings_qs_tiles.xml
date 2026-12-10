@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The quick settings tiles (tiles/) and their page in settings. Tile names are capitalized like Android's own tiles. -->
+<resources>
+    <string name="qs_tiles_linux">Linux</string>
+    <string name="qs_tiles_terminal">터미널</string>
+    <string name="qs_tiles_ask">에이전트에게 묻기</string>
+    <string name="qs_tiles_not_installed">설치되지 않음</string>
+    <string name="qs_tiles_installing">설치 중…</string>
+    <string name="qs_tiles_failed">설정 실패</string>
+    <string name="qs_tiles_removing">삭제 중…</string>
+    <string name="qs_tiles_off">꺼짐</string>
+    <string name="qs_tiles_starting">시작 중…</string>
+    <string name="qs_tiles_running">실행 중</string>
+    <string name="qs_tiles_stopping">종료 중…</string>
+    <string name="qs_tiles_starts_linux">Linux 시작</string>
+    <string name="qs_tiles_needs_linux">Linux 설정</string>
+    <string name="qs_tiles_starting_linux">Linux 시작 중…</string>
+    <string name="qs_tiles_shut_down_title">Linux를 종료할까요?</string>
+    <string name="qs_tiles_shut_down_body">Linux 앱과 터미널을 닫고 그 안에서 작업 중인 에이전트를 멈춥니다. 파일과 패키지는 그대로 남습니다. 다시 시작할 때까지 재부팅 후에도 꺼진 상태로 유지됩니다.</string>
+    <string name="qs_tiles_title">빠른 설정 타일</string>
+    <string name="qs_tiles_subtitle">Android 빠른 설정의 Linux, 터미널, 에이전트에게 묻기</string>
+    <string name="qs_tiles_linux_about">Linux가 실행 중인지 보여 줍니다. 탭하면 시작하거나 종료하고, 길게 누르면 설정 › Linux가 열립니다.</string>
+    <string name="qs_tiles_terminal_about">터미널을 엽니다. Linux가 꺼져 있으면 먼저 시작합니다.</string>
+    <string name="qs_tiles_ask_about">에이전트에게 보낼 프롬프트를 입력할 수 있도록 바를 준비한 채 홈을 엽니다.</string>
+    <string name="qs_tiles_add">추가</string>
+    <string name="qs_tiles_added">빠른 설정에 추가했습니다</string>
+    <string name="qs_tiles_already_added">이미 빠른 설정에 있습니다</string>
+    <string name="qs_tiles_add_failed">Android가 추가하지 않았습니다. 알림 창의 편집 모드에서 추가하세요</string>
+    <string name="qs_tiles_ask_opens">에이전트에게 묻기가 여는 것</string>
+    <string name="qs_tiles_ask_type">키보드</string>
+    <string name="qs_tiles_ask_voice">음성</string>
+    <string name="qs_tiles_ask_no_mic">마이크가 허용되지 않아 키보드가 열립니다</string>
+    <string name="qs_tiles_hint">또는 알림 창을 끝까지 내리고 연필을 탭한 뒤 타일을 끌어다 놓으세요.</string>
+</resources>
