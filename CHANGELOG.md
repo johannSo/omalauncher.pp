@@ -4,6 +4,44 @@ The most important changes in each release. From 1.0.0 on they're OmaLauncher++'
 dated when they were released on GitHub. The ones before are Omalauncher's, dated
 when they were uploaded to Play.
 
+## 2.8.0-beta.1 (versionCode 43) – 2026-12-10
+
+A pre-release with Omalauncher 1.14.0 to 1.19.0, and what its main branch has since, merged in.
+
+- OmaLauncher++'s own text comes in Korean and Polish too, with the launcher.
+- A double tap on home still runs any action settings › gestures offers, and now also counts on a
+  face whose touch handlers don't take taps, not only on empty space. Locking the screen, by gesture
+  or a widget's `launcher("lock")` (owl 30), goes through OmaLauncher++'s own accessibility service:
+  Omalauncher 1.17.0's separate screen lock service isn't taken over.
+
+### From Omalauncher 1.14.0 to 1.19.0 and since
+
+- New terminal windows open in omaterminal, the launcher's own terminal, on new and existing
+  installs; style › terminal goes back to foot. While an app starts there, a launch animation in the
+  theme's colours fills the screen until the app's first screen shows; style › terminal picks which
+  ones play.
+- The store has a panel section, with a drawer category for app drawers: installing a panel asks
+  which gesture opens it, and removing it puts that gesture back. Panels can be shared from
+  settings › gestures with the same link and QR code as widgets.
+- Widgets can read the phone's text messages by conversation and send a text on a tap
+  (`android.sms`, `sms(...)`), and a phone app (examples/phone.owl) lists calls by day, searches
+  contacts and has a keypad (`android.calls`, `calls(...)`, `paste()`, owl 29).
+- Android apps can open with an animation (style › home screen, off by default), and the
+  wallpaper's parallax can be turned off.
+- The store shows names and descriptions in the launcher's language where it translates them, has a
+  "new" tab, and a widget's store page shows its screen beside its tile.
+- Voice keeps the screen on while it listens, speaks or the agent works, and its text can be
+  selected and copied.
+- Settings end with chips for Omalauncher's author on X, its GitHub repo and a hall of fame of
+  community home screens and setups.
+- Linux: GPU acceleration works again on Mali GPUs like the Mali-G57 (PanVK on Mesa 26.3.1); setup
+  orders Arch Linux ARM's mirrors by the phone's country and retries a failed download on another
+  mirror; proot 5.1.107.105 makes tar about 1.7x faster; OpenCode updates again on installs that
+  got it from npm.
+- Fix: a widget's step budget could stay spent, failing every expression until the file was
+  recompiled; punctuation typed from a physical keyboard with a non-US layout came out wrong in the
+  terminal; and more, listed in Omalauncher's changelog.
+
 ## 2.7.0-beta.1 (versionCode 42) – 2026-11-29
 
 A pre-release with Omalauncher 1.8.1 to 1.13.0, and what its main branch has since, merged in.
