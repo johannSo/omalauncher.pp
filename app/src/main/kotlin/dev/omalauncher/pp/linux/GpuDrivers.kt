@@ -145,10 +145,10 @@ internal object GpuDrivers {
         probeId = "DRIVER_ID_MESA_PANVK",
         label = "Mali",
         packages = basePackages,
-        // PanVK-kbase 26.3.1, the glibc build. Mesa 26 Zink needs its VK_EXT_robustness2, which rc2 lacked (#404).
-        url = "https://github.com/zenithblue-oss/panvk-kbase-android/releases/download/panvk-kbase-v26.3.1/libvulkan_panfrost-glibc-aarch64.so",
+        // PanVK-kbase 0.1.0 rc3, glibc build. Has Zink's VK_EXT_robustness2 (#404); on a Mali-G715 26.3.1 fails vkCreateDevice.
+        url = "https://github.com/zenithblue-oss/panvk-kbase-android/releases/download/panvk-kbase-v0.1.0-rc3/libvulkan_panfrost-glibc-aarch64.so",
         payload = DriverPayload.RawLibrary(
-            sha256 = "063bcf0cacd6605458f01530e7fc4f4de43cda7d7a995d9518e1a6e38f5d0db6",
+            sha256 = "43d4783f664f21843b2fb2d5a3fdf4646fadb942e42d320ccb0e7449bd8e352f",
         ),
         driverPath = "/usr/local/lib64/libvulkan_panfrost.so",
         icdPath = "/usr/local/share/vulkan/icd.d/panfrost_icd.aarch64.json",
