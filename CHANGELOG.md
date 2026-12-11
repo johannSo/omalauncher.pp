@@ -4,6 +4,15 @@ The most important changes in each release. From 1.0.0 on they're OmaLauncher++'
 dated when they were released on GitHub. The ones before are Omalauncher's, dated
 when they were uploaded to Play.
 
+## 2.8.0-beta.2 (versionCode 44) – 2026-12-11
+
+A pre-release on top of 2.8.0-beta.1.
+
+- Linux: when the GPU check in settings › linux fails, its log shows the last lines of vulkaninfo's
+  output above "the driver did not load", not only that line. On some phones with a Mali-G715 the
+  pinned PanVK-kbase can't create a Vulkan device on their current kernel, and the log now says so;
+  apps there stay in software.
+
 ## 2.8.0-beta.1 (versionCode 43) – 2026-12-10
 
 A pre-release with Omalauncher 1.14.0 to 1.19.0, and what its main branch has since, merged in.
