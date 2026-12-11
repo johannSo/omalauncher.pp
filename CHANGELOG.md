@@ -4,6 +4,17 @@ The most important changes in each release. From 1.0.0 on they're OmaLauncher++'
 dated when they were released on GitHub. The ones before are Omalauncher's, dated
 when they were uploaded to Play.
 
+## 2.8.0-beta.3 (versionCode 45) – 2026-12-11
+
+A pre-release on top of 2.8.0-beta.2.
+
+- Linux: GPU acceleration works again on Mali GPUs like the Mali-G715. The pinned PanVK-kbase goes
+  back from 26.3.1, which can't create a Vulkan device there, to 0.1.0 RC3, the driver of every
+  release up to 2.7.0-beta.1; it also has the VK_EXT_robustness2 that Mesa 26's Zink needs. The cause
+  was 26.3.1 itself, not the phones' kernel as 2.8.0-beta.2 said. Older Mali GPUs like the Mali-G52,
+  which RC3 doesn't know, stay in software. If the GPU check failed under 2.8.0-beta.1 or -beta.2,
+  turn GPU acceleration on again in settings › linux.
+
 ## 2.8.0-beta.2 (versionCode 44) – 2026-12-11
 
 A pre-release on top of 2.8.0-beta.1.
