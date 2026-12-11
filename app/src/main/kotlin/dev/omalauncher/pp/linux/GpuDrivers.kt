@@ -221,8 +221,8 @@ internal object GpuDrivers {
         }
         val failure = shellQuote("Vulkan: the ${driver.label} driver did not load")
         return "{ unset LIBGL_ALWAYS_SOFTWARE VK_ICD_FILENAMES VK_DRIVER_FILES; " + exports +
-            " vk=\$(timeout 60 vulkaninfo --summary 2>/dev/null); echo \"\$vk\" | grep -E 'deviceName|driverID';" +
-            " { echo \"\$vk\" | grep -q ${shellQuote(driver.probeId)} || { echo $failure; false; }; } &&" +
+            " vk=\$(timeout 60 vulkaninfo --summary 2>&1); echo \"\$vk\" | grep -E 'deviceName|driverID';" +
+            " { echo \"\$vk\" | grep -q ${shellQuote(driver.probeId)} || { echo \"\$vk\" | tail -n 8; echo $failure; false; }; } &&" +
             " { timeout 60 eglinfo -B -p surfaceless 2>/dev/null | grep 'renderer: zink' || { echo 'OpenGL: zink did not start on the GPU'; false; }; }; }"
     }
 

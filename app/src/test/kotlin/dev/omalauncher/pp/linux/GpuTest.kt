@@ -95,6 +95,38 @@ class GpuTest {
         assertTrue(script.contains("tar -xJf '/usr/local/share/omalauncher/mesa-zink.tar.xz' -C / &&"))
     }
 
+    @Test fun failedProbeLogsTheEndOfVulkaninfosOutput() {
+        val bin = createTempDirectory("vk").toFile()
+        File(bin, "eglinfo").apply {
+            writeText("#!/bin/sh\necho 'OpenGL core profile renderer: zink Vulkan 1.4'\n")
+            setExecutable(true)
+        }
+        val vulkaninfo = File(bin, "vulkaninfo")
+        fun probe(stub: String): Pair<Int, String> {
+            vulkaninfo.writeText(stub)
+            vulkaninfo.setExecutable(true)
+            val builder = ProcessBuilder("sh", "-c", GpuDrivers.probeScript(GpuDrivers.of(GpuKind.MALI))).redirectErrorStream(true)
+            builder.environment()["PATH"] = "${bin.path}:${System.getenv("PATH")}"
+            val process = builder.start()
+            val output = process.inputStream.bufferedReader().readText()
+            return process.waitFor() to output
+        }
+        val (failed, log) = probe(
+            "#!/bin/sh\necho 'early noise' >&2\nprintf 'kbase: ring %s\\n' 1 2 3 4 5 6 7 8 >&2\n" +
+                "echo 'ERROR at vulkaninfo.h:1896:vkCreateDevice failed with ERROR_INITIALIZATION_FAILED' >&2\nexit 1\n",
+        )
+        assertTrue(failed != 0)
+        assertTrue(log, log.contains("vkCreateDevice failed with ERROR_INITIALIZATION_FAILED\nVulkan: the Mali driver did not load"))
+        assertFalse(log, log.contains("early noise"))
+        val (passed, quiet) = probe(
+            "#!/bin/sh\necho 'a warning' >&2\necho 'deviceName = Mali-G715'\necho 'driverID = DRIVER_ID_MESA_PANVK'\n",
+        )
+        assertEquals(quiet, 0, passed)
+        assertTrue(quiet, quiet.contains("driverID = DRIVER_ID_MESA_PANVK"))
+        assertFalse(quiet, quiet.contains("a warning"))
+        bin.deleteRecursively()
+    }
+
     /** A guest with an older pin gets the new blob and Mesa on recheck, without a pacman upgrade. */
     @Test fun updateScriptFetchesWithoutPacman() {
         for (kind in GpuKind.entries) {
