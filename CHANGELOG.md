@@ -4,6 +4,26 @@ The most important changes in each release. From 1.0.0 on they're OmaLauncher++'
 dated when they were released on GitHub. The ones before are Omalauncher's, dated
 when they were uploaded to Play.
 
+## 2.11.0-beta.1 (versionCode 54) – 2026-12-26
+
+A pre-release: Android's own colors follow the launcher, the drawer picks its own icons, and
+Omalauncher's Croatian is merged in. It takes in 2.10.1-beta.1 below.
+
+- Android's own colors (quick settings, notifications, the keyboard and apps with dynamic color)
+  follow the theme, or home's wallpaper: settings › style › system colors, on Android 12 or newer.
+  Allowed once from a computer over adb, the launcher recolors Android within about two seconds,
+  without being the live wallpaper or locking the phone. On Android 14 or newer, grey themes turn it
+  grey instead of blue.
+- The app drawer can have its own icons, in color or monochrome, whatever home's are: settings ›
+  style › drawer icons.
+- The launcher's screens stay open while Android's colors change.
+- The launcher comes in Croatian, OmaLauncher++'s own text too.
+
+### From Omalauncher since 2.10.1-beta.1
+
+- Croatian: the launcher's text, the stock widgets, and Voice takes Croatian answers such as da,
+  naravno, u redu and ne hvala.
+
 ## 2.10.1-beta.1 (versionCode 53) – 2026-12-26
 
 A pre-release with what Omalauncher changed since 2.3.0 merged in, up to 26 December.
