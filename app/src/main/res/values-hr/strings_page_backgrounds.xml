@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="style_page_backgrounds">pozadine stranica</string>
+    <string name="style_page_backgrounds_fade">pretapanje</string>
+    <string name="style_page_backgrounds_slide">klizanje</string>
+    <string name="page_background_title">pozadina stranice</string>
+    <string name="page_background_like_all">kao na svim stranicama</string>
+    <string name="pages_background">pozadina</string>
+</resources>

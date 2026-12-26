@@ -53,7 +53,7 @@ that language has, not English's `one` and `other`. Copy them from a
 | `other` | Japanese, Chinese (`zh` and Traditional), Korean, Vietnamese, Indonesian, Thai |
 | `one`, `other` | English, German, Dutch, Danish, Swedish, Norwegian, Finnish, Greek, Turkish, Hungarian, Persian |
 | `one`, `many`, `other` | Spanish, French, Italian, Portuguese, Catalan |
-| `one`, `few`, `other` | Romanian |
+| `one`, `few`, `other` | Romanian, Croatian |
 | `one`, `few`, `many`, `other` | Russian, Ukrainian, Polish, Czech, Slovak |
 | `zero`, `one`, `two`, `few`, `many`, `other` | Arabic |
 

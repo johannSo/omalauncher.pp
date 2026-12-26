@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="snapshots_title">snimke sustava</string>
+    <string name="snapshots_row_none">još nema nijedne · poništite ažuriranje koje je nešto pokvarilo</string>
+    <plurals name="snapshots_row">
+        <item quantity="one">%d snimka na koju se možete vratiti</item>
+        <item quantity="few">%d snimke na koje se možete vratiti</item>
+        <item quantity="other">%d snimki na koje se možete vratiti</item>
+    </plurals>
+    <string name="snapshots_body">Snimka čuva Linux sustav kakav jest: njegove pakete i sve u /etc, /usr, /var i /opt. Vraćanjem snimke poništavate ažuriranje koje je nešto pokvarilo. /root i /home, vaše vlastite datoteke, ostaju kakve jesu ako ne odaberete drukčije. Snimke dijele ono što se među njima nije promijenilo, pa ona nakon ažuriranja zauzima samo onoliko prostora koliko se promijenilo.</string>
+    <string name="snapshots_storage">slobodno: %1$s · snimke zauzimaju %2$s</string>
+    <string name="snapshots_take">snimi sada</string>
+    <string name="snapshots_low_space">ponestaje prostora: snimka prije ažuriranja preskače se kad za nju nema mjesta</string>
+    <string name="snapshots_list">snimke</string>
+    <string name="snapshots_none">još nema nijedne</string>
+    <string name="snapshots_options">opcije</string>
+    <string name="snapshots_option_before_update">prije ažuriranja</string>
+    <string name="snapshots_option_on">snimi</string>
+    <string name="snapshots_option_off">nemoj</string>
+    <string name="snapshots_option_keep">zadrži</string>
+    <string name="snapshots_option_keep_hint">najnovije; sljedeća snimka briše starije</string>
+    <string name="snapshots_option_home">/root, /home</string>
+    <string name="snapshots_option_home_in">u snimkama</string>
+    <string name="snapshots_option_home_out">izostavljeno</string>
+    <string name="snapshots_reason_update">prije ažuriranja</string>
+    <string name="snapshots_reason_manual">snimljeno ručno</string>
+    <string name="snapshots_details">%1$s · %2$s vlastitih podataka · sustav %3$s</string>
+    <string name="snapshots_restore">vrati</string>
+    <string name="snapshots_delete">izbriši</string>
+    <string name="snapshots_restore_ask">vratiti Linux na ovu snimku?</string>
+    <string name="snapshots_restore_body">Linux se gasi, vraća se na tadašnje stanje i ponovo pokreće: vraćaju se i paketi instalirani ili ažurirani nakon toga. /root i /home ostaju kakvi jesu.</string>
+    <string name="snapshots_restore_body_home">Linux se gasi, vraća se na tadašnje stanje i ponovo pokreće: vraćaju se i paketi instalirani ili ažurirani nakon toga, kao i /root i /home. Datoteke koje su se ondje u međuvremenu promijenile bit će izgubljene.</string>
+    <string name="snapshots_restore_home">/root, /home</string>
+    <string name="snapshots_restore_home_keep">zadrži</string>
+    <string name="snapshots_restore_home_back">vrati</string>
+    <string name="snapshots_delete_ask">izbrisati ovu snimku?</string>
+    <string name="snapshots_job_taking">izrada snimke</string>
+    <string name="snapshots_job_restoring">vraćanje snimke</string>
+    <string name="snapshots_step_scanning">čitanje sustava…</string>
+    <string name="snapshots_step_storing">pohranjeno %1$s od %2$s</string>
+    <string name="snapshots_step_saving">spremanje…</string>
+    <string name="snapshots_step_unpacking">datoteke: %1$d od %2$d</string>
+    <string name="snapshots_step_swapping">postavljanje na mjesto…</string>
+    <string name="snapshots_no_room">snimka nije izrađena: treba %1$s slobodnog prostora, a ima %2$s</string>
+    <string name="snapshots_no_room_restore">nema dovoljno prostora za vraćanje: treba %1$s slobodnog prostora, a ima %2$s</string>
+    <string name="snapshots_ran_out">ponestalo je prostora, pa je izrada snimke prekinuta</string>
+    <string name="snapshots_gone">ove snimke više nema</string>
+    <string name="snapshots_damaged">datoteka snimke je oštećena (%1$s); ništa nije promijenjeno</string>
+</resources>

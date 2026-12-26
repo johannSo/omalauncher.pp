@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="owl_data_allow_location">da bi se prikazalo gdje ste, dopustite lokaciju u dopuštenjima</string>
+    <string name="owl_data_allow_steps">da bi se brojili vaši koraci, dopustite tjelesnu aktivnost u dopuštenjima</string>
+</resources>

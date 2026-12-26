@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="owl_intents_setting">vrijednosti iz drugih aplikacija</string>
+    <string name="owl_intents_setting_off">isključeno: nijedna aplikacija ne može mijenjati što widgeti prikazuju</string>
+    <string name="owl_intents_setting_on">uključeno: tasker i druge aplikacije mogu postavljati vrijednosti u widgetima koji ih primaju</string>
+    <string name="owl_intents_allow">dopusti</string>
+    <string name="owl_intents_deny">isključi</string>
+</resources>

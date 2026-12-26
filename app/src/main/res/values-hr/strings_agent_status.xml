@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="agent_status_channel">Agenti za programiranje</string>
+    <string name="agent_status_channel_description">Što radi svaki agent za programiranje u terminalu: gotov je, čeka vas ili traži dopuštenje</string>
+    <string name="agent_status_title">%1$s · %2$s</string>
+    <string name="agent_status_line">%1$s · %2$s</string>
+    <string name="agent_status_running">Radi</string>
+    <string name="agent_status_input">Čeka vas</string>
+    <string name="agent_status_permission">Traži dopuštenje</string>
+    <string name="agent_status_permission_terminal">Traži dopuštenje u terminalu</string>
+    <string name="agent_status_done">Gotovo</string>
+    <string name="agent_status_allow">Dopusti</string>
+    <string name="agent_status_deny">Odbij</string>
+    <string name="agent_status_setting">obavijesti</string>
+    <string name="agent_status_setting_description">Svaka sesija u terminalu dobiva obavijest kad je gotova ili kad vas čeka; na zahtjev za dopuštenje možete odgovoriti ondje. Kako zvuče, određuju vaše postavke obavijesti.</string>
+    <string name="agent_status_on">uključeno</string>
+    <string name="agent_status_off">isključeno</string>
+</resources>

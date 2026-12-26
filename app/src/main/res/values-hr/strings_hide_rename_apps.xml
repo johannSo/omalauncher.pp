@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_tweaks_rename">preimenuj</string>
+    <string name="app_tweaks_hide">sakrij</string>
+    <string name="app_tweaks_unhide">otkrij</string>
+    <string name="app_tweaks_settings">skrivene aplikacije</string>
+    <plurals name="app_tweaks_settings_subtitle">
+        <item quantity="one">%1$d skrivena · sakrijte i preimenujte aplikacije</item>
+        <item quantity="few">%1$d skrivene · sakrijte i preimenujte aplikacije</item>
+        <item quantity="other">%1$d skrivenih · sakrijte i preimenujte aplikacije</item>
+    </plurals>
+    <string name="app_tweaks_settings_none">sakrijte i preimenujte aplikacije</string>
+    <string name="app_tweaks_title">skrivene aplikacije</string>
+    <string name="app_tweaks_search">pretraži aplikacije</string>
+    <string name="app_tweaks_intro">Skrivenih aplikacija nema u ladici, nedavnim aplikacijama ni u pretraživanju iz trake; ona na početnom zaslonu ondje i ostaje. Preimenovana aplikacija svugdje ima novi naziv. Agenti mogu mijenjati oboje u ~/.config/omalauncher/apps/apps.toml.</string>
+    <string name="app_tweaks_find_hidden">pronađi skrivene po punom nazivu</string>
+    <string name="app_tweaks_on">uključeno</string>
+    <string name="app_tweaks_off">isključeno</string>
+    <string name="app_tweaks_hidden_section">skrivene</string>
+    <string name="app_tweaks_shown_section">prikazane</string>
+    <string name="app_tweaks_show">prikaži</string>
+    <string name="app_tweaks_none">nema odgovarajućih aplikacija</string>
+    <string name="app_tweaks_own_name">izvorno %1$s</string>
+    <string name="app_tweaks_kind_linux">linux</string>
+    <string name="app_tweaks_kind_owl">owl aplikacija</string>
+    <string name="app_tweaks_kind_shortcut">prečac</string>
+    <string name="app_tweaks_kind_work">posao</string>
+    <string name="app_tweaks_kind_clone">klon</string>
+    <string name="app_tweaks_rename_title">preimenuj %1$s</string>
+    <string name="app_tweaks_rename_hint">koristi se svugdje: na početnom zaslonu, u ladici, nedavnim aplikacijama i pretraživanju</string>
+    <string name="app_tweaks_rename_confirm">preimenuj</string>
+    <string name="app_tweaks_rename_reset">izvorni naziv</string>
+</resources>

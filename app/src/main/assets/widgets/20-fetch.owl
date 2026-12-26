@@ -3,7 +3,7 @@ widget "fetch" {
   order: 2
   size: 3x3
   minSize: 2x2
-  meta { description: "Your phone at a glance, fastfetch style, with or without Linux: CPU, memory, storage, battery and theme, plus Arch's packages once Linux is installed. Tap it for every detail"; version: "1.17"; license: "MIT"; category: "system"; owl: 27 }
+  meta { description: "Your phone at a glance, fastfetch style, with or without Linux: CPU, memory, storage, battery and theme, plus Arch's packages once Linux is installed. Tap it for every detail"; version: "1.18"; license: "MIT"; category: "system"; owl: 27 }
 
   // What it says, in the phone's language where it has a set. Words fastfetch and Linux use as names (os, host,
   // kernel, cpu, shell) stay as they are. Android's battery words come in English, so a set names them itself.
@@ -559,6 +559,24 @@ widget "fetch" {
         "charging": "carregant", "plugged in": "endollat", "on battery": "amb bateria", "good": "bona",
         "overheating": "sobreescalfada", "dead": "inservible", "over voltage": "sobretensió", "cold": "freda",
         "failing": "falla", "wireless": "sense fil", "dock": "base"
+      }, w, w)
+    }
+    hr {
+      uptime: "u radu"; packages: "paketi"; display: "zaslon"; theme: "tema"; memory: "memorija"; disk: "disk"
+      battery: "baterija"; apps: "aplikacije"; byDefault: "zadano"; phone: "telefon"; device: "uređaj"; hardware: "hardver"
+      network: "mreža"; launcher: "pokretač"; security: "sigurnost"; build: "verzija sustava"; locale: "jezik"; cores: "jezgre"
+      storage: "pohrana"; speed: "brzina"; received: "primljeno"; sent: "poslano"; mobile: "mobilni podaci"
+      level: "razina"; temperature: "temperatura"; voltage: "napon"; health: "stanje"; cycles: "ciklusi punjenja"
+      technology: "tehnologija"; version: "verzija"; explicit: "ručno instalirano"; upgraded: "zadnje ažuriranje"; never: "nikad"
+      unknown: "nepoznato"; installLinux: "instaliraj linux"
+      notInstalled: "nije instaliran. arch linux arm dodaje pokretaču terminal, agente i pacman."
+      upTo: ghz => " · do ${ghz} GHz"
+      androidApps: n => "${n} android " + (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? "aplikacije" : "aplikacija")
+      appCount: n => "${n} " + (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? "aplikacije" : "aplikacija")
+      word: w => get({
+        "charging": "puni se", "plugged in": "priključeno", "on battery": "na bateriji", "good": "dobro",
+        "overheating": "pregrijavanje", "dead": "neispravna", "over voltage": "prenapon", "cold": "prehladna",
+        "failing": "kvar", "wireless": "bežično", "dock": "dok"
       }, w, w)
     }
   }

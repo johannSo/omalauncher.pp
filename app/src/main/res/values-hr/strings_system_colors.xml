@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="system_colors">boje sustava</string>
+    <string name="system_colors_grant">Da bi se Android odmah prebojio, jednom pokrenite ovo na računalu:</string>
+</resources>
