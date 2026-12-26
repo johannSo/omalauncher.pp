@@ -53,4 +53,6 @@
     <string name="fork_app_widget_restore">toca per tornar-lo a afegir</string>
     <string name="fork_settings_older_backup">còpia antiga</string>
     <string name="fork_settings_older_backup_subtitle">importa un zip d\'OmaLauncher++ 2.8 o anterior</string>
+    <string name="fork_style_drawer_icons">icones del calaix</string>
+    <string name="fork_style_drawer_icons_home">com a l\'inici</string>
 </resources>
