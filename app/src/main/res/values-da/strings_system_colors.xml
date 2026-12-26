@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="system_colors">systemfarver</string>
+    <string name="system_colors_grant">Kør denne kommando én gang på en computer, så skifter Android farver med det samme:</string>
+</resources>

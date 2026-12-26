@@ -79,7 +79,8 @@ internal object AgentGuide {
         The launcher's look (theme, the wallpapers of home and the lock screen, an image or an animated one each, tile
         spacing and borders, corners, the system bars' colors, the terminals' font) is ~/${StyleStore.GUEST_DIR}/${StyleStore.FILE}; ${StyleStore.DEFAULTS} next to it lists
         every setting with its default and range. Changes show within a second; ${StyleStore.ERRORS} there says what
-        was ignored and why.
+        was ignored and why. system-colors there picks what Android's own colors (quick settings, notifications, apps
+        with dynamic color) follow: the theme's accent, home's wallpaper, or off.
 
         Where everything on home is (pages in order, faces, widgets, pinned apps and folders, each tile's cell) is
         ~/${HomeStore.GUEST_DIR}/${HomeStore.FILE}; edit it to move, resize or pin things or reorder pages;

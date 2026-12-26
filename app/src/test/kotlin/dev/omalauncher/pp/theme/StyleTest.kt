@@ -135,6 +135,16 @@ class StyleTest {
         }
     }
 
+    @Test fun systemColorsFollowTheThemeUntilPicked() {
+        assertEquals("theme", Style()[ForkStyle.SYSTEM_COLORS])
+        for (choice in listOf("wallpaper", "off")) {
+            val decoded = StyleFile.decode(mapOf("system-colors" to choice))
+            assertEquals(emptyList<String>(), decoded.problems)
+            assertEquals(choice, decoded.style[ForkStyle.SYSTEM_COLORS])
+        }
+        assertEquals(1, StyleFile.decode(mapOf("system-colors" to "blue")).problems.size)
+    }
+
     @Test fun keyboardButtonShowsUnlessHidden() {
         assertTrue(Style()[Style.KEYBOARD_BUTTON])
         val decoded = StyleFile.decode(mapOf("window.keyboard-button" to false))

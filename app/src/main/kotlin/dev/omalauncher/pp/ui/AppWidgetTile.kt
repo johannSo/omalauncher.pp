@@ -17,11 +17,13 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import android.content.Context
+import android.os.Build
 import dev.omalauncher.pp.AddWidgetActivity
 import dev.omalauncher.pp.AppWidgetCatalog
 import dev.omalauncher.pp.R
@@ -68,7 +70,7 @@ internal fun AppWidgetTile(
         }
         return
     }
-    key(info) {
+    key(info, systemAccent()) {
         AndroidView(
             factory = { context ->
                 catalog.createView(context, widget.id, info).apply {
@@ -88,6 +90,9 @@ internal fun AppWidgetTile(
         )
     }
 }
+
+@Composable
+private fun systemAccent(): Int? = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) LocalResources.current.getColor(android.R.color.system_accent1_500, null) else null
 
 /** Adds [widget] again, in its cell, when it isn't bound on this phone (it came from a backup) and its app offers it. */
 internal fun restoreAndroidWidget(

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="system_colors">رنگ‌های سیستم</string>
+    <string name="system_colors_grant">برای اینکه رنگ‌های Android فوراً عوض شوند، این دستور را یک بار در کامپیوتر اجرا کنید:</string>
+</resources>
