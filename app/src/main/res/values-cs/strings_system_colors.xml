@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="system_colors">barvy systému</string>
+    <string name="system_colors_grant">Aby se Android přebarvil hned, spusťte jednou na počítači tento příkaz:</string>
+</resources>

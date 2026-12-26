@@ -134,6 +134,7 @@ class MainActivity : ComponentActivity() {
         runtime.androidApps.checkShortcutAccess()
         // The icon pack installed, updated or removed while away: its icons are drawn again.
         runtime.iconPacks.check(runtime.style.style[ForkStyle.ICON_PACK])
+        runtime.systemColors.checkPermission()
         lifecycleScope.launch { runtime.themes.refreshLiveWallpaper() }
     }
 

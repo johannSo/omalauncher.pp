@@ -73,7 +73,7 @@ object BackupContents {
             "private_space" to Prefs(BackupPart.Settings),
         )
 
-    val leftOutPrefs = setOf("app_usage", "github", "link", "calls", "steps", "screen_agent", "assistant", "permissions_refused", "app_widgets", "focus", "jobs")
+    val leftOutPrefs = setOf("app_usage", "github", "link", "calls", "steps", "screen_agent", "assistant", "permissions_refused", "app_widgets", "focus", "jobs", "system_colors")
 
     fun savesFile(path: String): Boolean {
         if (BackupPart.entries.any { path in it.singleFiles }) return true

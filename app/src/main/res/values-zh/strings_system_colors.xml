@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="system_colors">系统颜色</string>
+    <string name="system_colors_grant">想让 Android 立即换色，请在电脑上运行一次这条命令：</string>
+</resources>

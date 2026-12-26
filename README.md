@@ -64,6 +64,13 @@ has the themes, wallpapers, Android apps and the widgets that don't run commands
   squircle shape, the logo without its backdrop, grayscale, a tint from the
   theme or a gradient, labels on or off for home and the drawer, and
   silhouettes on home with colored icons in the drawer, or the other way round
+- **Android in the theme's colors** (Android 12+, style › system colors): quick
+  settings, notifications, the keyboard and apps with dynamic color follow the
+  theme's accent, or the main color of home's wallpaper. As Android's live
+  wallpaper the launcher reports the color. Allowed once from a computer, it
+  recolors Android at once, without being the wallpaper or locking the phone,
+  and grey themes turn Android grey instead of blue (Android 14+):
+  `adb shell pm grant dev.omalauncher.pp android.permission.WRITE_SECURE_SETTINGS`
 - **Swipe down** can pull down Android's notification shade (settings ›
   gestures › swipe down)
 - **Shut down Linux** in settings › linux: it ends every guest process and the
