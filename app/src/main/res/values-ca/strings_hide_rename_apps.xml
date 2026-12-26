@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_tweaks_rename">canvia el nom</string>
+    <string name="app_tweaks_hide">amaga</string>
+    <string name="app_tweaks_unhide">deixa d\'amagar</string>
+    <string name="app_tweaks_settings">aplicacions amagades</string>
+    <plurals name="app_tweaks_settings_subtitle">
+        <item quantity="one">%1$d amagada · amaga aplicacions i canvia\'ls el nom</item>
+        <item quantity="many">%1$d amagades · amaga aplicacions i canvia\'ls el nom</item>
+        <item quantity="other">%1$d amagades · amaga aplicacions i canvia\'ls el nom</item>
+    </plurals>
+    <string name="app_tweaks_settings_none">amaga aplicacions i canvia\'ls el nom</string>
+    <string name="app_tweaks_title">aplicacions amagades</string>
+    <string name="app_tweaks_search">cerca aplicacions</string>
+    <string name="app_tweaks_intro">Les aplicacions amagades no surten al calaix, a les aplicacions recents ni a la cerca de la barra; si n\'hi ha una a l\'inici, s\'hi queda. Una aplicació amb el nom canviat es diu així a tot arreu. Els agents poden canviar totes dues coses a ~/.config/omalauncher/apps/apps.toml.</string>
+    <string name="app_tweaks_find_hidden">troba les amagades pel nom complet</string>
+    <string name="app_tweaks_on">activat</string>
+    <string name="app_tweaks_off">desactivat</string>
+    <string name="app_tweaks_hidden_section">amagades</string>
+    <string name="app_tweaks_shown_section">visibles</string>
+    <string name="app_tweaks_show">mostra</string>
+    <string name="app_tweaks_none">cap aplicació coincideix</string>
+    <string name="app_tweaks_own_name">abans %1$s</string>
+    <string name="app_tweaks_kind_linux">linux</string>
+    <string name="app_tweaks_kind_owl">aplicació owl</string>
+    <string name="app_tweaks_kind_shortcut">drecera</string>
+    <string name="app_tweaks_kind_work">feina</string>
+    <string name="app_tweaks_kind_clone">clon</string>
+    <string name="app_tweaks_rename_title">canvia el nom de %1$s</string>
+    <string name="app_tweaks_rename_hint">s\'usa a tot arreu: l\'inici, el calaix, les aplicacions recents i la cerca</string>
+    <string name="app_tweaks_rename_confirm">canvia el nom</string>
+    <string name="app_tweaks_rename_reset">nom propi</string>
+</resources>

@@ -4,6 +4,26 @@ The most important changes in each release. From 1.0.0 on they're OmaLauncher++'
 dated when they were released on GitHub. The ones before are Omalauncher's, dated
 when they were uploaded to Play.
 
+## 2.10.1-beta.1 (versionCode 53) – 2026-12-26
+
+A pre-release with what Omalauncher changed since 2.3.0 merged in, up to 26 December.
+
+- The launcher comes in Catalan, OmaLauncher++'s own text too, and Voice takes Catalan answers.
+- Calendar apps' icons that show the date change with the day, with an icon pack, shape or tint too.
+
+### From Omalauncher since 2.3.0
+
+- Community themes are a tab in the store, next to widgets, apps, panels and wallpapers.
+- Holding an icon or widget on home shows its remove button even when the finger slips a little.
+- Naming a folder on home no longer brings the recent apps and the prompt bar up over its apps.
+- The built-in terminal: the key bar's copy and paste work, holding a word selects all of it, and
+  Gboard no longer corrects what's typed, such as /usr to /use.
+- A widget waiting for a package notices when settings' packages install or remove it.
+- Files keeps the dialog and the typed name when a name is refused.
+- Notifications from apps Android hides from the launcher show the app's name instead of its
+  package, settings' pages count the apps in a folder, and labels in settings › style get wider with
+  larger text.
+
 ## 2.10.0 (versionCode 52) – 2026-12-26
 
 OmaLauncher++ can be the phone's assistant, removing something from home can be undone, and the

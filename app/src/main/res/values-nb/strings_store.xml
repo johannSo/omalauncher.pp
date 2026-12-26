@@ -203,4 +203,5 @@
     <string name="store_wallpaper_needs_android_13">vises kanskje som én ensfarget flate her: bakgrunner som tegnes med en shader, trenger Android 13</string>
     <string name="store_tab_official">offisielle</string>
     <string name="store_official">offisielle %1$s som følger med OmaLauncher++, installert fra appen</string>
+    <string name="store_chip_themes">temaer</string>
 </resources>

@@ -196,4 +196,5 @@
     <string name="store_wallpaper_needs_android_13">บนโทรศัพท์นี้อาจแสดงเป็นสีพื้นสีเดียว: วอลเปเปอร์ที่วาดด้วย shader ต้องใช้ Android 13</string>
     <string name="store_tab_official">ทางการ</string>
     <string name="store_official">%1$s ทางการที่มาพร้อม OmaLauncher++ ติดตั้งจากแอป</string>
+    <string name="store_chip_themes">ธีม</string>
 </resources>

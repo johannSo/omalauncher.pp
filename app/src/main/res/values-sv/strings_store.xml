@@ -203,4 +203,5 @@
     <string name="store_wallpaper_needs_android_13">kan visas som en enda färg här: bakgrunder som ritas med en shader behöver Android 13</string>
     <string name="store_tab_official">officiella</string>
     <string name="store_official">officiella %1$s som följer med OmaLauncher++ och installeras från appen</string>
+    <string name="store_chip_themes">teman</string>
 </resources>

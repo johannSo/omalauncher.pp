@@ -218,4 +218,5 @@
     <string name="store_wallpaper_needs_android_13">voi näkyä tässä yhtenä tasaisena värinä: shaderilla piirretyt taustakuvat tarvitsevat Android 13:n</string>
     <string name="store_tab_official">viralliset</string>
     <string name="store_official">viralliset %1$s, jotka tulevat OmaLauncher++:n mukana ja asennetaan sovelluksesta</string>
+    <string name="store_chip_themes">teemat</string>
 </resources>

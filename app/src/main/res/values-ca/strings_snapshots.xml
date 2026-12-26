@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="snapshots_title">instantànies</string>
+    <string name="snapshots_row_none">encara cap · desfés una actualització que ha espatllat alguna cosa</string>
+    <plurals name="snapshots_row">
+        <item quantity="one">%d instantània per tornar enrere</item>
+        <item quantity="many">%d instantànies per tornar enrere</item>
+        <item quantity="other">%d instantànies per tornar enrere</item>
+    </plurals>
+    <string name="snapshots_body">Una instantània guarda el sistema Linux tal com està: els paquets i tot el que hi ha a /etc, /usr, /var i /opt. Restaurar-ne una desfà una actualització que ha espatllat alguna cosa. /root i /home, els teus fitxers, es queden com estan si no tries una altra cosa. Les instantànies comparteixen el que no ha canviat entre elles, així que una de feta després d\'una actualització només ocupa el que ha canviat.</string>
+    <string name="snapshots_storage">%1$s lliures · les instantànies ocupen %2$s</string>
+    <string name="snapshots_take">fes una instantània</string>
+    <string name="snapshots_low_space">queda poc espai: abans d\'una actualització no es fa cap instantània si no hi cap</string>
+    <string name="snapshots_list">instantànies</string>
+    <string name="snapshots_none">encara cap</string>
+    <string name="snapshots_options">opcions</string>
+    <string name="snapshots_option_before_update">abans d\'actualitzar</string>
+    <string name="snapshots_option_on">fes-ne una</string>
+    <string name="snapshots_option_off">no</string>
+    <string name="snapshots_option_keep">conserva</string>
+    <string name="snapshots_option_keep_hint">les més noves; la propera instantània elimina les més antigues</string>
+    <string name="snapshots_option_home">/root, /home</string>
+    <string name="snapshots_option_home_in">a les instantànies</string>
+    <string name="snapshots_option_home_out">fora</string>
+    <string name="snapshots_reason_update">abans d\'una actualització</string>
+    <string name="snapshots_reason_manual">feta a mà</string>
+    <string name="snapshots_details">%1$s · %2$s pròpies · sistema de %3$s</string>
+    <string name="snapshots_restore">restaura</string>
+    <string name="snapshots_delete">elimina</string>
+    <string name="snapshots_restore_ask">vols tornar Linux a aquesta instantània?</string>
+    <string name="snapshots_restore_body">Linux s\'apaga, torna a com estava llavors i s\'inicia de nou: els paquets instal·lats o actualitzats des d\'aleshores també tornen enrere. /root i /home es queden com estan.</string>
+    <string name="snapshots_restore_body_home">Linux s\'apaga, torna a com estava llavors i s\'inicia de nou: els paquets instal·lats o actualitzats des d\'aleshores també tornen enrere, igual que /root i /home. Els fitxers que hi hagis canviat des d\'aleshores es perden.</string>
+    <string name="snapshots_restore_home">/root, /home</string>
+    <string name="snapshots_restore_home_keep">conserva</string>
+    <string name="snapshots_restore_home_back">torna enrere</string>
+    <string name="snapshots_delete_ask">vols eliminar aquesta instantània?</string>
+    <string name="snapshots_job_taking">fent una instantània</string>
+    <string name="snapshots_job_restoring">restaurant una instantània</string>
+    <string name="snapshots_step_scanning">llegint el sistema…</string>
+    <string name="snapshots_step_storing">%1$s de %2$s desats</string>
+    <string name="snapshots_step_saving">desant…</string>
+    <string name="snapshots_step_unpacking">%1$d de %2$d fitxers</string>
+    <string name="snapshots_step_swapping">posant-la al seu lloc…</string>
+    <string name="snapshots_no_room">sense instantània: calen %1$s lliures, i n\'hi ha %2$s</string>
+    <string name="snapshots_no_room_restore">no hi ha prou espai per restaurar: calen %1$s lliures, i n\'hi ha %2$s</string>
+    <string name="snapshots_ran_out">quedava poc espai, així que la instantània s\'ha aturat</string>
+    <string name="snapshots_gone">aquesta instantània ja no hi és</string>
+    <string name="snapshots_damaged">un fitxer de la instantània està malmès (%1$s); no s\'ha canviat res</string>
+</resources>

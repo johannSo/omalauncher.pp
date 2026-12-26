@@ -217,4 +217,5 @@
     <string name="store_wallpaper_needs_android_13">tady se může zobrazit jen jako jedna barva: tapety kreslené shaderem vyžadují Android 13</string>
     <string name="store_tab_official">oficiální</string>
     <string name="store_official">oficiální %1$s, které jsou součástí OmaLauncher++, instalované z aplikace</string>
+    <string name="store_chip_themes">motivy</string>
 </resources>

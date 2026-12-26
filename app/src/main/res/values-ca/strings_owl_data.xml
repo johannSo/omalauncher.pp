@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="owl_data_allow_location">per mostrar on ets, permet la ubicació als permisos</string>
+    <string name="owl_data_allow_steps">per comptar els teus passos, permet l\'activitat física als permisos</string>
+</resources>

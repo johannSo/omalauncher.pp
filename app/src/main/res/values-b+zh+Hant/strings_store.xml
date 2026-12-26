@@ -212,4 +212,5 @@
     <string name="store_wallpaper_needs_android_13">在這支手機上可能只會顯示單一顏色：以著色器繪製的桌布需要 Android 13</string>
     <string name="store_tab_official">官方</string>
     <string name="store_official">OmaLauncher++ 內建的官方%1$s，從應用程式內安裝</string>
+    <string name="store_chip_themes">主題</string>
 </resources>
