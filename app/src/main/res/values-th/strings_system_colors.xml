@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="system_colors">สีของระบบ</string>
+    <string name="system_colors_grant">หากต้องการให้ Android เปลี่ยนสีทันที ให้รันคำสั่งนี้หนึ่งครั้งบนคอมพิวเตอร์:</string>
+</resources>

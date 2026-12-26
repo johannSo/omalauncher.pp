@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Style › under wallpaper: what Android takes its own colors from (Material You): theme, wallpaper or off. -->
+    <string name="system_colors">system colors</string>
+    <!-- Shown above an adb command to copy, until it was run. -->
+    <string name="system_colors_grant">To recolor Android at once, run this on a computer once:</string>
+</resources>

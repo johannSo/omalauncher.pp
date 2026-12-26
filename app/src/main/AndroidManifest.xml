@@ -179,7 +179,7 @@
         <activity
             android:name=".MainActivity"
             android:clearTaskOnLaunch="true"
-            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation|density|uiMode"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation|density|uiMode|assetsPaths"
             android:excludeFromRecents="true"
             android:exported="true"
             android:launchMode="singleTask"
@@ -204,7 +204,7 @@
         <!-- Opens a speech app's "speak now" screen for Speech and hands the words back; shows nothing itself. -->
         <activity
             android:name=".SpeakNowActivity"
-            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation|density|uiMode"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation|density|uiMode|assetsPaths"
             android:excludeFromRecents="true"
             android:exported="false"
             android:taskAffinity=""
@@ -212,7 +212,7 @@
         <!-- Android's file picker for `omalauncher pick` (PhoneBridge); shows nothing itself. -->
         <activity
             android:name=".PickActivity"
-            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation|density|uiMode"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation|density|uiMode|assetsPaths"
             android:excludeFromRecents="true"
             android:exported="false"
             android:taskAffinity=""
@@ -220,7 +220,7 @@
         <!-- The "Linux" destination in Android's share sheet. Only shows if a Linux environment is installed. -->
         <activity
             android:name=".ShareInActivity"
-            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation|density|uiMode"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation|density|uiMode|assetsPaths"
             android:excludeFromRecents="true"
             android:exported="false"
             android:taskAffinity=""
@@ -244,7 +244,7 @@
              gone once left. Not exported: the system starts it, and other apps have no reason to. -->
         <activity
             android:name=".PinShortcutActivity"
-            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation|density|uiMode"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation|density|uiMode|assetsPaths"
             android:excludeFromRecents="true"
             android:exported="false"
             android:noHistory="true"
@@ -259,7 +259,7 @@
              of its own. Its own task, like PinShortcutActivity's. -->
         <activity
             android:name=".AddWidgetActivity"
-            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation|density|uiMode"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation|density|uiMode|assetsPaths"
             android:excludeFromRecents="true"
             android:exported="false"
             android:taskAffinity=""
@@ -269,7 +269,7 @@
              (linux/Ssh.kt), so other shares don't offer it. -->
         <activity
             android:name=".SshKeyShareActivity"
-            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation|density|uiMode"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation|density|uiMode|assetsPaths"
             android:enabled="false"
             android:excludeFromRecents="true"
             android:exported="true"
@@ -290,7 +290,7 @@
             android:label="@string/activity_linux"
             android:theme="@style/Theme.Omalauncher.LinuxWindow"
             android:autoRemoveFromRecents="true"
-            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation|density|uiMode"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation|density|uiMode|assetsPaths"
             android:documentLaunchMode="always"
             android:exported="false"
             android:resizeableActivity="true"
@@ -467,7 +467,7 @@
         <!-- One task per owl app, named after it; launched with its file name in the intent's data. -->
         <activity
             android:name=".OwlAppActivity"
-            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation|density|uiMode"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation|density|uiMode|assetsPaths"
             android:documentLaunchMode="intoExisting"
             android:exported="false"
             android:label="@string/activity_app"
@@ -477,7 +477,7 @@
 
         <activity
             android:name=".FilesActivity"
-            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation|density|uiMode"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation|density|uiMode|assetsPaths"
             android:exported="false"
             android:icon="@drawable/files"
             android:label="@string/activity_files"
@@ -489,7 +489,7 @@
 
         <activity
             android:name=".VoiceActivity"
-            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation|density|uiMode"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation|density|uiMode|assetsPaths"
             android:exported="false"
             android:icon="@drawable/voice"
             android:label="@string/activity_voice"
@@ -500,7 +500,7 @@
 
         <activity
             android:name=".AssistActivity"
-            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation|density|uiMode"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation|density|uiMode|assetsPaths"
             android:excludeFromRecents="true"
             android:exported="true"
             android:label="@string/app_name"
@@ -515,7 +515,7 @@
 
         <activity
             android:name=".SettingsActivity"
-            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation|density|uiMode"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation|density|uiMode|assetsPaths"
             android:exported="false"
             android:label="@string/activity_settings"
             android:launchMode="singleTask"
@@ -527,7 +527,7 @@
         <!-- One task per file, named after it; launched with the file in the intent's data. -->
         <activity
             android:name=".EditorActivity"
-            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation|density|uiMode"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation|density|uiMode|assetsPaths"
             android:documentLaunchMode="intoExisting"
             android:exported="false"
             android:icon="@drawable/editor"
@@ -611,7 +611,7 @@
         <!-- Focus mode's time's-up screen, in place of an app it leaves out or one whose time is up; out of Recents. -->
         <activity
             android:name=".TimesUpActivity"
-            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation|density|uiMode"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation|density|uiMode|assetsPaths"
             android:excludeFromRecents="true"
             android:exported="false"
             android:launchMode="singleTask"
@@ -712,7 +712,7 @@
         <!-- The Linux tile's "shut down?" while Linux windows are open; only the dialog shows. -->
         <activity
             android:name=".LinuxPowerActivity"
-            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation|density|uiMode"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation|density|uiMode|assetsPaths"
             android:excludeFromRecents="true"
             android:exported="false"
             android:noHistory="true"

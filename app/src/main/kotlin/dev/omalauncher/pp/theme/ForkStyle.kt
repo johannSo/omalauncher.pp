@@ -13,6 +13,18 @@ object ForkStyle {
     const val FADE = "fade"
     const val SLIDE = "slide"
 
+    const val COLORS_FROM_THEME = "theme"
+    const val COLORS_FROM_WALLPAPER = "wallpaper"
+    const val COLORS_OFF = "off"
+
+    val SYSTEM_COLORS =
+        Setting.Choice(
+            "system-colors",
+            COLORS_FROM_THEME,
+            listOf(COLORS_FROM_THEME, COLORS_FROM_WALLPAPER, COLORS_OFF),
+            "What Android 12+ builds its own colors from (quick settings, notifications, the keyboard, apps with dynamic color): \"theme\" is the theme's accent, \"wallpaper\" the main color of home's wallpaper (an animated one's still picture). As Android's live wallpaper the launcher reports the color; allowed to write secure settings (adb), it sets it at once. \"off\" sets nothing and puts back what was there; the live wallpaper still reports the theme.",
+        )
+
     val ICON_PACK =
         Setting.Name(
             "icons.pack",

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="system_colors">colori di sistema</string>
+    <string name="system_colors_grant">Per far cambiare subito i colori di Android, esegui questo una volta su un computer:</string>
+</resources>

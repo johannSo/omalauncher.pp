@@ -42,6 +42,7 @@ import dev.omalauncher.pp.linux.OpenBridge
 import dev.omalauncher.pp.linux.PhoneBridge
 import dev.omalauncher.pp.linux.ScreenCommands
 import dev.omalauncher.pp.system.ScreenApps
+import dev.omalauncher.pp.system.SystemColorsWriter
 import dev.omalauncher.pp.linux.ComputerLink
 import dev.omalauncher.pp.linux.DeviceSync
 import dev.omalauncher.pp.linux.Pacman
@@ -266,6 +267,7 @@ class Runtime(
 
     /** What the bar finds besides apps: the drawer lists it as `android.drawer`'s `search`. */
     val search = dev.omalauncher.pp.search.BarSearch(context, this, scope)
+    val systemColors = SystemColorsWriter(context, themes, widgets, scope)
     val looks = ShortcutLooks(context, androidApps, linuxApps, widgets, appTweaks, scope)
 
     val terminalWindows = TerminalWindows(proot, scope, FontFilesCache { File(context.cacheDir, "terminal-fonts") })
@@ -397,6 +399,7 @@ class Runtime(
             widgets.start()
             themes.load()
             style.start()
+            systemColors.start()
             appTweaks.start()
             jobs.start()
             if (launcherReady) scope.launch { themes.ensureReleaseRetrying() }
