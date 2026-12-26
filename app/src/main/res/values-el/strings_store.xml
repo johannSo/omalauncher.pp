@@ -203,4 +203,5 @@
     <string name="store_wallpaper_needs_android_13">εδώ ίσως φαίνεται σαν ένα απλό χρώμα: οι ταπετσαρίες που σχεδιάζονται με shader χρειάζονται Android 13</string>
     <string name="store_tab_official">επίσημα</string>
     <string name="store_official">%1$s του OmaLauncher++: επίσημη έκδοση, εγκατάσταση από την εφαρμογή</string>
+    <string name="store_chip_themes">θέματα</string>
 </resources>

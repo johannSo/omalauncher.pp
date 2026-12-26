@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="agent_status_channel">Agents de programació</string>
+    <string name="agent_status_channel_description">Què fa cada agent de programació en un terminal: ha acabat, t\'espera o demana permís</string>
+    <string name="agent_status_title">%1$s · %2$s</string>
+    <string name="agent_status_line">%1$s · %2$s</string>
+    <string name="agent_status_running">Treballant</string>
+    <string name="agent_status_input">T\'espera</string>
+    <string name="agent_status_permission">Demana permís</string>
+    <string name="agent_status_permission_terminal">Demana permís al terminal</string>
+    <string name="agent_status_done">Fet</string>
+    <string name="agent_status_allow">Permet</string>
+    <string name="agent_status_deny">Denega</string>
+    <string name="agent_status_setting">notificacions</string>
+    <string name="agent_status_setting_description">Cada sessió en un terminal té una notificació que diu quan ha acabat o t\'espera; una petició de permís es pot respondre allà mateix. La configuració de notificacions decideix com sonen.</string>
+    <string name="agent_status_on">activades</string>
+    <string name="agent_status_off">desactivades</string>
+</resources>

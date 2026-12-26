@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="style_page_backgrounds">fons de les pàgines</string>
+    <string name="style_page_backgrounds_fade">esvaeix</string>
+    <string name="style_page_backgrounds_slide">llisca</string>
+    <string name="page_background_title">fons de la pàgina</string>
+    <string name="page_background_like_all">com totes les pàgines</string>
+    <string name="pages_background">fons</string>
+</resources>

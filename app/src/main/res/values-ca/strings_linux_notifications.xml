@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="linux_notifications_channel">Aplicacions de Linux</string>
+    <string name="linux_notifications_channel_urgent">Aplicacions de Linux: urgents</string>
+    <string name="linux_notifications_channel_quiet">Aplicacions de Linux: prioritat baixa</string>
+    <string name="linux_step_dbus">Instal·lant D-Bus</string>
+</resources>

@@ -203,4 +203,5 @@
     <string name="store_wallpaper_needs_android_13">itt lehet, hogy csak egyetlen szín látszik: a shaderrel rajzolt háttérképekhez Android 13 szükséges</string>
     <string name="store_tab_official">hivatalos</string>
     <string name="store_official">az OmaLauncher++-szal érkező hivatalos %1$s, az appból telepítve</string>
+    <string name="store_chip_themes">témák</string>
 </resources>
